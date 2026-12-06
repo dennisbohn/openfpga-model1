@@ -1,0 +1,17 @@
+<mamecheat version="1">
+  <!-- Virtua Fighter (vf). Found 2026-11-29 in MAME 0.289. Player 1 (the 1P side) is fighter 0: its record is at
+       400700 (pointer at 50130C; fighter 1 at 401F00); its energy is the 16-bit word at record-2E = 4006D2, its
+       maximum the word at 501182 (set from 501186 at each round start). The bar shows energy*C0h/maximum, so both
+       are held at the same value. A hit is subtracted by sub.h R16,-2E[R18] at FFBB96. -->
+  <cheat desc="No Damage">
+    <comment>Player 1 (1P side) keeps full energy: energy and maximum held at B0h = 176 in every frame. 176 is the
+    game's own full value in a 1-player game at energy level 0 (220 x 0.8, SUPER MEGALO cabinet), the level a fresh
+    backup RAM plays at; at higher levels (160/144/128) player 1 simply has more, in a 2-player game less than the
+    rival's 200/220. Hits, knock-downs, ring outs and the SUDDEN DEATH round (a knock-down there is a K.O.) still
+    count. Turn it off before the test menu's MEMORY TEST (it reports IC 19-22 BAD while the cheat writes).</comment>
+    <script state="run">
+      <action>maincpu.pw@4006D2=B0</action>
+      <action>maincpu.pw@501182=B0</action>
+    </script>
+  </cheat>
+</mamecheat>

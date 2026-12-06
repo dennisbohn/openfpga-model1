@@ -1,0 +1,118 @@
+{
+  "comment": "Virtua Formula's test-menu settings (MAME 2026-11-29, build/research_vr, independently checked). Byte 0x0A is ADVERTISE SOUND here (0 on, 1 off), not MONITOR as on Virtua Racing: this game has no 16:9 setting. The set has no EEPROM: eeprom_default.bin is the factory image the game writes on a blank one. 2026-12-03 (build/research_vr sweeps a-h, crafted images in MAME): the TEST MODE page is START CREDIT (byte 0x14, 1-5), COIN SETTING (0x11 = number - 1; 27 = FREEPLAY, the game acts on this byte alone: attract shows FREEPLAY, Start works without a coin), CAR NUMBER (0x23, 0-7), COURSE SELECT (0x20, 0-3), LINK ID, RACE MODE, COUNTRY, ADVERTISE SOUND, DIFFICULTY; the entries here are in that order. Free Play = COIN SETTING 27, unticked = 1. CAR NUMBER is NOT in the menu (taken out 2026-12-03 at the user's wish): in MAME the car has that color only with LINK ID = MASTER (byte 0x0D: 0 NO LINK, 1 MASTER, 2 SLAVE, 3 LIVE; SLAVE and LIVE wait at NETWORK CHECKING), with NO LINK it is always the red and white one - and the core has no link board. COURSE SELECT works without a link: a fixed course skips the choice, the wheel then chooses the transmission (middle and left AUTOMATIC, right MANUAL).",
+  "checksum": {
+    "blocks": 1,
+    "kind": "xmodem",
+    "order": "swapped",
+    "from": "0x0A",
+    "store": "be",
+    "start": "0x0000"
+  },
+  "default_image": "eeprom_default.bin",
+  "settings": [
+    {
+      "name": "Free Play",
+      "byte": "0x11",
+      "mask": "0xFF",
+      "check": {
+        "on": "0x1A",
+        "off": 0
+      },
+      "default": "off"
+    },
+    {
+      "name": "Course Select",
+      "byte": "0x20",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Majority Vote",
+          0
+        ],
+        [
+          "Beginner",
+          1
+        ],
+        [
+          "Middle",
+          2
+        ],
+        [
+          "Expert",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Race Mode",
+      "byte": "0x22",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Normal",
+          0
+        ],
+        [
+          "Grand Prix",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Country",
+      "byte": "0x1A",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Japan",
+          0
+        ],
+        [
+          "U.S",
+          1
+        ],
+        [
+          "Export",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "Advertise Sound",
+      "byte": "0x0A",
+      "mask": "0x01",
+      "check": {
+        "on": 0,
+        "off": 1
+      },
+      "default": "on"
+    },
+    {
+      "name": "Difficulty",
+      "byte": "0x21",
+      "mask": "0xFF",
+      "default": 1,
+      "options": [
+        [
+          "Easy",
+          0
+        ],
+        [
+          "Normal",
+          1
+        ],
+        [
+          "Hard",
+          2
+        ],
+        [
+          "Hardest",
+          3
+        ]
+      ]
+    }
+  ]
+}

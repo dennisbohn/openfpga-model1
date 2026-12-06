@@ -1,0 +1,123 @@
+{
+  "game": "Virtua Racing",
+  "comment": "The input helper's rules (rtl/m1/m1_inlayer.sv, tools/inlayer.py). Addresses and wheel values were measured in MAME. state (0x501138) is the game's own phase: 03/07 attract, 10 course select (also with a credit before Start), 12/14 race, 20 after the goal, 1C result, 1E name entry. test (0x501058) has bit 2 set from the test switch until the test menu's exit restarts the game. Keys (as labelled in games/vr/input.json; A and X swapped 2026-11-27 at the user's wish): X VR1 red, A VR4 green, d-pad up VR3 yellow, down VR2 blue (the test menu: red selects, green enters), in every mode; in a race X steps through the cameras instead, and A, up and down do nothing there (2026-11-27, the user's wish: the camera only on A). The test switch: L+R held half a second (rtl/m1/m1_pocket.sv), or the core menu. The d-pad's wheel goes to its end at once (\"ramp\" 6 / 12 counts a frame until 2026-12-03, then the core menu's Smooth Steering, which is gone since 2026-12-06). 2026-12-04 (the user): the camera steps on A in a race; X is no key any more. In the test menu the core itself gives the keys (rtl/m1/m1_pocket.sv tm_in): B red (select), A green (enter), left blue, right yellow; the way in is the core menu's Test button only.",
+  "inputs": {
+    "coin1": 0,
+    "coin2": 1,
+    "test": 2,
+    "service": 3,
+    "start": 4,
+    "vr1": 5,
+    "vr2": 6,
+    "vr3": 7,
+    "vr4": 8,
+    "shift_down": 12,
+    "shift_up": 13
+  },
+  "watches": {
+    "state": "0x501138",
+    "test": "0x501058",
+    "camera": "0x501D02"
+  },
+  "base": {
+    "start": "start",
+    "select": "coin1",
+    "l": "shift_down",
+    "r": "shift_up",
+    "a": "vr4",
+    "up": "vr3",
+    "down": "vr2"
+  },
+  "modes": [
+    {
+      "name": "name entry",
+      "when": [
+        {
+          "watch": "state",
+          "mask": "0xFF",
+          "value": "0x1E"
+        }
+      ],
+      "wheel": {
+        "start": 15,
+        "repeat": true,
+        "positions": [
+          48,
+          60,
+          64,
+          69,
+          74,
+          79,
+          84,
+          88,
+          93,
+          98,
+          102,
+          107,
+          112,
+          116,
+          121,
+          128,
+          141,
+          146,
+          150,
+          155,
+          160,
+          164,
+          169,
+          174,
+          179,
+          184,
+          188,
+          193,
+          206
+        ]
+      }
+    },
+    {
+      "name": "course select",
+      "when": [
+        {
+          "watch": "state",
+          "mask": "0xFF",
+          "value": "0x10"
+        }
+      ],
+      "wheel": {
+        "start": 0,
+        "repeat": false,
+        "positions": [
+          128,
+          168,
+          208
+        ]
+      }
+    },
+    {
+      "name": "race",
+      "when": [
+        {
+          "watch": "state",
+          "mask": "0xF0",
+          "value": "0x10"
+        }
+      ],
+      "cycle": {
+        "key": "a",
+        "watch": "camera",
+        "next": {
+          "0": "vr3",
+          "1": "vr2",
+          "2": "vr1",
+          "3": "vr4"
+        }
+      },
+      "block": [
+        "a",
+        "x",
+        "up",
+        "down"
+      ]
+    }
+  ]
+}

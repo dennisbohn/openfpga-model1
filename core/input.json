@@ -1,0 +1,52 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 0,
+                        "name": "Gas/Punch/Torpedo",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 1,
+                        "name": "Brake/Guard/Smoke",
+                        "key": "pad_btn_y"
+                    },
+                    {
+                        "id": 2,
+                        "name": "VR1 Red/Kick/Laser",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Camera/View",
+                        "key": "pad_btn_x"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Shift Up/Thrust +",
+                        "key": "pad_trig_r"
+                    },
+                    {
+                        "id": 5,
+                        "name": "Shift Dn/Thrust -",
+                        "key": "pad_trig_l"
+                    },
+                    {
+                        "id": 6,
+                        "name": "Start",
+                        "key": "pad_btn_start"
+                    },
+                    {
+                        "id": 7,
+                        "name": "Coin",
+                        "key": "pad_btn_select"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,59 @@
+{
+    "interact": {
+        "magic": "APF_VER_1",
+        "variables": [
+            {
+                "name": "Monitor",
+                "id": 2,
+                "type": "list",
+                "enabled": true,
+                "persist": true,
+                "address": "0x50000004",
+                "defaultval": 0,
+                "options": [
+                    {
+                        "value": 0,
+                        "name": "Auto"
+                    },
+                    {
+                        "value": 1,
+                        "name": "4:3 Normal"
+                    },
+                    {
+                        "value": 2,
+                        "name": "16:9 Wide"
+                    }
+                ]
+            },
+            {
+                "name": "Selection Helper",
+                "id": 8,
+                "type": "check",
+                "enabled": true,
+                "persist": true,
+                "writeonly": true,
+                "address": "0x5000000C",
+                "defaultval": 1,
+                "value": 3,
+                "value_off": 2
+            },
+            {
+                "name": "Reset Game",
+                "id": 11,
+                "type": "action",
+                "enabled": true,
+                "address": "0x50000014",
+                "value": 1
+            },
+            {
+                "name": "Test button",
+                "id": 1,
+                "type": "action",
+                "enabled": true,
+                "address": "0x50000000",
+                "value": 1
+            }
+        ],
+        "messages": []
+    }
+}

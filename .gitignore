@@ -1,0 +1,9 @@
+# build outputs and work folders (sources only in the repository)
+/build/
+/core/output/
+/core/src/fpga/db/
+/core/src/fpga/incremental_db/
+/core/src/fpga/output_files/
+__pycache__/
+/core/src/fpga/c5_pin_model_dump.txt
+/core/src/fpga/*.mem

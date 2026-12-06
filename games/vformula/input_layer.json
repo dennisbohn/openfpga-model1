@@ -1,0 +1,123 @@
+{
+  "game": "Virtua Formula",
+  "comment": "Virtua Racing's rules (games/vr/input_layer.json). Checked in MAME 2026-11-28: state 0x501138, test 0x501058 and camera 0x501D02 behave in vformula as in vr (same sequence 03, 0A, 0F, 10, 11, 12, 13, 14 from coin to race; the camera byte follows the view buttons). NOT measured for vformula: the wheel positions of the course select and the name entry (taken as Virtua Racing's). The d-pad's wheel goes to its end at once (\"ramp\" 6 / 12 counts a frame until 2026-12-03, then the core menu's Smooth Steering, which is gone since 2026-12-06). 2026-12-04 (the user): the camera steps on A in a race; X is no key any more. In the test menu the core itself gives the keys (rtl/m1/m1_pocket.sv tm_in): B red (select), A green (enter), left blue, right yellow; the way in is the core menu's Test button only.",
+  "inputs": {
+    "coin1": 0,
+    "coin2": 1,
+    "test": 2,
+    "service": 3,
+    "start": 4,
+    "vr1": 5,
+    "vr2": 6,
+    "vr3": 7,
+    "vr4": 8,
+    "shift_down": 12,
+    "shift_up": 13
+  },
+  "watches": {
+    "state": "0x501138",
+    "test": "0x501058",
+    "camera": "0x501D02"
+  },
+  "base": {
+    "start": "start",
+    "select": "coin1",
+    "l": "shift_down",
+    "r": "shift_up",
+    "a": "vr4",
+    "up": "vr3",
+    "down": "vr2"
+  },
+  "modes": [
+    {
+      "name": "name entry",
+      "when": [
+        {
+          "watch": "state",
+          "mask": "0xFF",
+          "value": "0x1E"
+        }
+      ],
+      "wheel": {
+        "start": 15,
+        "repeat": true,
+        "positions": [
+          48,
+          60,
+          64,
+          69,
+          74,
+          79,
+          84,
+          88,
+          93,
+          98,
+          102,
+          107,
+          112,
+          116,
+          121,
+          128,
+          141,
+          146,
+          150,
+          155,
+          160,
+          164,
+          169,
+          174,
+          179,
+          184,
+          188,
+          193,
+          206
+        ]
+      }
+    },
+    {
+      "name": "course select",
+      "when": [
+        {
+          "watch": "state",
+          "mask": "0xFF",
+          "value": "0x10"
+        }
+      ],
+      "wheel": {
+        "start": 0,
+        "repeat": false,
+        "positions": [
+          128,
+          168,
+          208
+        ]
+      }
+    },
+    {
+      "name": "race",
+      "when": [
+        {
+          "watch": "state",
+          "mask": "0xF0",
+          "value": "0x10"
+        }
+      ],
+      "cycle": {
+        "key": "a",
+        "watch": "camera",
+        "next": {
+          "0": "vr3",
+          "1": "vr2",
+          "2": "vr1",
+          "3": "vr4"
+        }
+      },
+      "block": [
+        "a",
+        "x",
+        "up",
+        "down"
+      ]
+    }
+  ]
+}

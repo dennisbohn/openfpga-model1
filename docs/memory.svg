@@ -1,0 +1,405 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 2000" width="1120" height="2000" role="img" aria-label="Where things live: the Pocket's memories, their contents and users, built and planned, and the planned 3D chain">
+<title>Where things live</title>
+<style>
+  svg {
+    --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --base: #c3c2b7;
+    --frame: #2a78d6;
+    --cpu: #eb6834;
+    --io: #1baf7a;
+    --v2d: #eda100;
+    --tgp: #e87ba4;
+    --snd: #008300;
+    --v3d: #6250d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --base: #383835;
+      --frame: #3987e5;
+      --cpu: #d95926;
+      --io: #199e70;
+      --v2d: #c98500;
+      --tgp: #d55181;
+      --snd: #0ca30c;
+      --v3d: #9085e9;
+    }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .h { font-size: 20px; font-weight: 700; fill: var(--ink); }
+  .t { font-size: 14px; font-weight: 600; fill: var(--ink); }
+  .bt { font-size: 13px; font-weight: 600; fill: var(--ink); }
+  .s { font-size: 12px; fill: var(--ink2); }
+  .v { font-size: 12px; fill: var(--ink); }
+  .m { font-size: 12px; fill: var(--muted); }
+  .mono { font-size: 12px; fill: var(--ink2); font-family: ui-monospace, Consolas, monospace; }
+  .bar { fill: none; stroke: var(--base); stroke-width: 1; }
+  .free { fill: var(--surface); stroke: var(--base); stroke-width: 1; }
+  .box-plan { fill: var(--surface); stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .box-built { fill: var(--surface); stroke-width: 1.5; }
+  .arrow { stroke: var(--ink2); stroke-width: 1.5; }
+  .head { fill: var(--ink2); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .base { stroke: var(--base); stroke-width: 1; }
+</style>
+<defs><pattern id="h-frame" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--frame)" stroke-width="2.5"/></pattern>
+<pattern id="h-cpu" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--cpu)" stroke-width="2.5"/></pattern>
+<pattern id="h-io" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--io)" stroke-width="2.5"/></pattern>
+<pattern id="h-v2d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--v2d)" stroke-width="2.5"/></pattern>
+<pattern id="h-tgp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--tgp)" stroke-width="2.5"/></pattern>
+<pattern id="h-snd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--snd)" stroke-width="2.5"/></pattern>
+<pattern id="h-v3d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--v3d)" stroke-width="2.5"/></pattern></defs>
+<rect width="1120" height="2000" fill="var(--surface)"/>
+<text x="40" y="40" class="h">Where things live</text>
+<text x="40" y="62" class="s">The Pocket's memories: what is in them, who uses them, what is built and what is planned · 5 Dec 2026</text>
+<text x="40" y="100" class="t">The 3D chain (stage 4)</text>
+<text x="40" y="126" class="s">in: display list, colour RAM, colour table (SDRAM); polygon ROM (PSRAM 0)</text>
+<rect x="40" y="140" width="160" height="96" rx="6" class="box-built" style="stroke: var(--v2d)"/>
+<text x="52" y="160" class="bt">A · List walker,</text>
+<text x="52" y="176" class="bt">two float engines</text>
+<text x="52" y="196" class="s">transform, light,</text>
+<text x="52" y="211" class="s">colour, clip</text>
+<text x="52" y="226" class="v">built</text>
+<line x1="204" y1="188.0" x2="254" y2="188.0" class="arrow"/>
+<path d="M254,184.0 l6,4 l-6,4 Z" class="head"/>
+<text x="230.0" y="180.0" class="m" text-anchor="middle">records</text>
+<rect x="260" y="140" width="160" height="96" rx="6" class="box-built" style="stroke: var(--v2d)"/>
+<text x="272" y="160" class="bt">B · Sort</text>
+<text x="272" y="180" class="s">larger key first, ties</text>
+<text x="272" y="195" class="s">in list order</text>
+<text x="272" y="226" class="v">built</text>
+<line x1="424" y1="188.0" x2="474" y2="188.0" class="arrow"/>
+<path d="M474,184.0 l6,4 l-6,4 Z" class="head"/>
+<text x="450.0" y="180.0" class="m" text-anchor="middle">order</text>
+<rect x="480" y="140" width="160" height="96" rx="6" class="box-built" style="stroke: var(--v2d)"/>
+<text x="492" y="160" class="bt">C · Edge walk</text>
+<text x="492" y="180" class="s">one span per quad and</text>
+<text x="492" y="195" class="s">row</text>
+<text x="492" y="226" class="v">built</text>
+<line x1="644" y1="188.0" x2="694" y2="188.0" class="arrow"/>
+<path d="M694,184.0 l6,4 l-6,4 Z" class="head"/>
+<text x="670.0" y="180.0" class="m" text-anchor="middle">spans</text>
+<rect x="700" y="140" width="160" height="96" rx="6" class="box-built" style="stroke: var(--v2d)"/>
+<text x="712" y="160" class="bt">D · Row fill</text>
+<text x="712" y="180" class="s">up to 7 rows ahead of</text>
+<text x="712" y="195" class="s">the beam, both PSRAMs</text>
+<text x="712" y="226" class="v">8 dots a clock</text>
+<line x1="864" y1="188.0" x2="914" y2="188.0" class="arrow"/>
+<path d="M914,184.0 l6,4 l-6,4 Z" class="head"/>
+<text x="890.0" y="180.0" class="m" text-anchor="middle">dots</text>
+<rect x="920" y="140" width="160" height="96" rx="6" class="box-built" style="stroke: var(--v2d)"/>
+<text x="932" y="160" class="bt">2D layer's mixer</text>
+<text x="932" y="176" class="bt">and the screen</text>
+<text x="932" y="196" class="s">tiles over and under</text>
+<text x="932" y="211" class="s">the 3D dots</text>
+<text x="932" y="226" class="v">built</text>
+<text x="40" y="266" class="s">Timing: at the end of frame f, when MAME draws the list, A starts on it; A, B and C have just under three frames. The picture is shown from the third</text>
+<text x="40" y="283" class="s">frame start after the list. Records, drawing order and span lists live in PSRAM 1 (Star Wars Arcade: partly in PSRAM 0), in two sets: two pictures are</text>
+<text x="40" y="300" class="s">in work at a time.</text>
+<line x1="40" y1="331" x2="1080" y2="331" class="base"/>
+<text x="40" y="361" class="t">SDRAM</text>
+<text x="130" y="361" class="s">64 MB, shared by the whole system. A game is one image file (&lt;game&gt;.bin, bytes 0 - 2BF FFFF) that the Pocket loads into it;</text>
+<text x="130" y="378" class="s">saves, settings and input rules come from files of their own and are never overwritten by it.</text>
+<rect x="40" y="392" width="1040" height="26" class="bar"/>
+<g><title>0000000, 16 MB: V60 address space: program, boot ROMs, work and backup RAM, display lists, character RAM, palette, colour table; in two holes of it (0A0 0000, 0C0 0000) the second halves of the samples of games with 4 MB a MultiPCM (V60; 2D layer (characters); sound board (the 3D layer reads its copies in PSRAM 1))</title><rect x="40.0" y="392" width="260.0" height="26" fill="var(--cpu)"/></g>
+<g><title>1000000, 4 MB: Banked data ROMs (V60)</title><rect x="300.0" y="392" width="65.0" height="26" fill="var(--cpu)"/></g>
+<g><title>1400000, 28 KB: I/O board firmware, its EEPROM, the settings as loaded, the input rules (I/O board (Z80), EEPROM fix, input rules)</title><rect x="365.0" y="392" width="3" height="26" fill="var(--io)"/></g>
+<g><title>1410000, 64 KB: TGP program (copied into the TGP at start) and the coprocessor's RAM (TGP)</title><rect x="366.0" y="392" width="3" height="26" fill="var(--tgp)"/></g>
+<g><title>1420000, 128 KB: Sound program (68000) (Sound board)</title><rect x="367.0" y="392" width="3" height="26" fill="var(--snd)"/></g>
+<g><title>1440000, 256 KB: TGP math tables (TGP)</title><rect x="369.1" y="392" width="4.1" height="26" fill="var(--tgp)"/></g>
+<g><title>1480000, 128 KB: Second sound program ROM (Sound board)</title><rect x="373.1" y="392" width="3" height="26" fill="var(--snd)"/></g>
+<g><title>14A0000, 64 KB: Music board: Z80 program and RAM (Star Wars Arcade) (Music board)</title><rect x="375.2" y="392" width="3" height="26" fill="var(--snd)"/></g>
+<g><title>1600000, 2 MB: TGP data ROM (TGP)</title><rect x="397.5" y="392" width="32.5" height="26" fill="var(--tgp)"/></g>
+<g><title>1800000, 4 MB: MultiPCM samples, two ROMs (Sound board)</title><rect x="430.0" y="392" width="65.0" height="26" fill="var(--snd)"/></g>
+<g><title>1C00000, 16 MB: Polygon ROM as the image brings it (copied to PSRAM 0 before the game starts); from 280 0000 the music board's MPEG stream (ROM copy; music board)</title><rect x="495.0" y="392" width="260.0" height="26" fill="var(--v3d)"/></g>
+<g><title>2C00000, 4 MB: Free</title><rect x="755.0" y="392" width="65.0" height="26" class="free"/></g>
+<g><title>3000000, 15.8 MB: Polygon RAM (list command 5) (3D walker writes, engines read)</title><rect x="820.0" y="392" width="255.9" height="26" fill="var(--v3d)"/></g>
+<g><title>3FC0000, 256 KB: The game's description as loaded (the core takes its configuration word) (Pocket side)</title><rect x="1075.9" y="392" width="4.1" height="26" fill="var(--frame)"/></g>
+<rect x="40" y="428" width="12" height="12" rx="2" fill="var(--cpu)"/>
+<text x="60" y="438" class="mono">0000000</text>
+<text x="144" y="438" class="v">16 MB</text>
+<text x="216" y="438" class="v">V60 address space: program, boot ROMs, work and backup RAM,</text>
+<text x="216" y="454" class="v">display lists, character RAM, palette, colour table; in two</text>
+<text x="216" y="470" class="v">holes of it (0A0 0000, 0C0 0000) the second halves of the</text>
+<text x="216" y="486" class="v">samples of games with 4 MB a MultiPCM</text>
+<text x="720" y="438" class="s">V60; 2D layer (characters); sound board</text>
+<text x="720" y="454" class="s">(the 3D layer reads its copies in PSRAM 1)</text>
+<text x="1080" y="438" class="v" text-anchor="end">built</text>
+<rect x="40" y="496" width="12" height="12" rx="2" fill="var(--cpu)"/>
+<text x="60" y="506" class="mono">1000000</text>
+<text x="144" y="506" class="v">4 MB</text>
+<text x="216" y="506" class="v">Banked data ROMs</text>
+<text x="720" y="506" class="s">V60</text>
+<text x="1080" y="506" class="v" text-anchor="end">built</text>
+<rect x="40" y="516" width="12" height="12" rx="2" fill="var(--io)"/>
+<text x="60" y="526" class="mono">1400000</text>
+<text x="144" y="526" class="v">28 KB</text>
+<text x="216" y="526" class="v">I/O board firmware, its EEPROM, the settings as loaded, the</text>
+<text x="216" y="542" class="v">input rules</text>
+<text x="720" y="526" class="s">I/O board (Z80), EEPROM fix, input rules</text>
+<text x="1080" y="526" class="v" text-anchor="end">built</text>
+<rect x="40" y="552" width="12" height="12" rx="2" fill="var(--tgp)"/>
+<text x="60" y="562" class="mono">1410000</text>
+<text x="144" y="562" class="v">64 KB</text>
+<text x="216" y="562" class="v">TGP program (copied into the TGP at start) and the</text>
+<text x="216" y="578" class="v">coprocessor's RAM</text>
+<text x="720" y="562" class="s">TGP</text>
+<text x="1080" y="562" class="v" text-anchor="end">built</text>
+<rect x="40" y="588" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="598" class="mono">1420000</text>
+<text x="144" y="598" class="v">128 KB</text>
+<text x="216" y="598" class="v">Sound program (68000)</text>
+<text x="720" y="598" class="s">Sound board</text>
+<text x="1080" y="598" class="v" text-anchor="end">built</text>
+<rect x="40" y="608" width="12" height="12" rx="2" fill="var(--tgp)"/>
+<text x="60" y="618" class="mono">1440000</text>
+<text x="144" y="618" class="v">256 KB</text>
+<text x="216" y="618" class="v">TGP math tables</text>
+<text x="720" y="618" class="s">TGP</text>
+<text x="1080" y="618" class="v" text-anchor="end">built</text>
+<rect x="40" y="628" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="638" class="mono">1480000</text>
+<text x="144" y="638" class="v">128 KB</text>
+<text x="216" y="638" class="v">Second sound program ROM</text>
+<text x="720" y="638" class="s">Sound board</text>
+<text x="1080" y="638" class="v" text-anchor="end">built</text>
+<rect x="40" y="648" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="658" class="mono">14A0000</text>
+<text x="144" y="658" class="v">64 KB</text>
+<text x="216" y="658" class="v">Music board: Z80 program and RAM (Star Wars Arcade)</text>
+<text x="720" y="658" class="s">Music board</text>
+<text x="1080" y="658" class="v" text-anchor="end">built</text>
+<rect x="40" y="668" width="12" height="12" rx="2" fill="var(--tgp)"/>
+<text x="60" y="678" class="mono">1600000</text>
+<text x="144" y="678" class="v">2 MB</text>
+<text x="216" y="678" class="v">TGP data ROM</text>
+<text x="720" y="678" class="s">TGP</text>
+<text x="1080" y="678" class="v" text-anchor="end">built</text>
+<rect x="40" y="688" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="698" class="mono">1800000</text>
+<text x="144" y="698" class="v">4 MB</text>
+<text x="216" y="698" class="v">MultiPCM samples, two ROMs</text>
+<text x="720" y="698" class="s">Sound board</text>
+<text x="1080" y="698" class="v" text-anchor="end">built</text>
+<rect x="40" y="708" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="718" class="mono">1C00000</text>
+<text x="144" y="718" class="v">16 MB</text>
+<text x="216" y="718" class="v">Polygon ROM as the image brings it (copied to PSRAM 0 before</text>
+<text x="216" y="734" class="v">the game starts); from 280 0000 the music board's MPEG stream</text>
+<text x="720" y="718" class="s">ROM copy; music board</text>
+<text x="1080" y="718" class="v" text-anchor="end">built</text>
+<rect x="40" y="744" width="12" height="12" rx="2" class="free"/>
+<text x="60" y="754" class="mono">2C00000</text>
+<text x="144" y="754" class="v">4 MB</text>
+<text x="216" y="754" class="m">Free</text>
+<text x="1080" y="754" class="m" text-anchor="end">free</text>
+<rect x="40" y="764" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="774" class="mono">3000000</text>
+<text x="144" y="774" class="v">15.8 MB</text>
+<text x="216" y="774" class="v">Polygon RAM (list command 5)</text>
+<text x="720" y="774" class="s">3D walker writes, engines read</text>
+<text x="1080" y="774" class="v" text-anchor="end">built</text>
+<rect x="40" y="784" width="12" height="12" rx="2" fill="var(--frame)"/>
+<text x="60" y="794" class="mono">3FC0000</text>
+<text x="144" y="794" class="v">256 KB</text>
+<text x="216" y="794" class="v">The game's description as loaded (the core takes its</text>
+<text x="216" y="810" class="v">configuration word)</text>
+<text x="720" y="794" class="s">Pocket side</text>
+<text x="1080" y="794" class="v" text-anchor="end">built</text>
+<line x1="40" y1="836" x2="1080" y2="836" class="grid"/>
+<text x="40" y="860" class="t">PSRAM 0</text>
+<text x="130" y="860" class="s">16 MB, synchronous burst mode at 74.25 MHz.</text>
+<rect x="40" y="874" width="1040" height="26" class="bar"/>
+<g><title>0000000, 12 MB: Polygon ROM, copied from the image in about a quarter of a second. Virtua Racing, Virtua Fighter, Wing War and Virtua Formula have 16 MB of it: there it fills the chip and the two areas below stay in PSRAM 1 (both geometry engines)</title><rect x="40.0" y="874" width="780.0" height="26" fill="var(--v3d)"/></g>
+<g><title>0C00000, 1 MB: Star Wars Arcade only (its polygon ROM is 12 MB; the game's description says so): the span blocks with an even number, one after another, so that the row fill reads a chunk's even and odd blocks from both chips at once (edge walk writes, row fill reads)</title><rect x="820.0" y="874" width="65.0" height="26" fill="var(--v3d)"/></g>
+<g><title>0D00000, 1 MB: Free</title><rect x="885.0" y="874" width="65.0" height="26" class="free"/></g>
+<g><title>0E00000, 2 MB: Star Wars Arcade only: the sort's work areas and the drawing order (sort writes and reads, edge walk reads)</title><rect x="950.0" y="874" width="130.0" height="26" fill="var(--v3d)"/></g>
+<rect x="40" y="910" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="920" class="mono">0000000</text>
+<text x="144" y="920" class="v">12 MB</text>
+<text x="216" y="920" class="v">Polygon ROM, copied from the image in about a quarter of a</text>
+<text x="216" y="936" class="v">second. Virtua Racing, Virtua Fighter, Wing War and Virtua</text>
+<text x="216" y="952" class="v">Formula have 16 MB of it: there it fills the chip and the two</text>
+<text x="216" y="968" class="v">areas below stay in PSRAM 1</text>
+<text x="720" y="920" class="s">both geometry engines</text>
+<text x="1080" y="920" class="v" text-anchor="end">built</text>
+<rect x="40" y="978" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="988" class="mono">0C00000</text>
+<text x="144" y="988" class="v">1 MB</text>
+<text x="216" y="988" class="v">Star Wars Arcade only (its polygon ROM is 12 MB; the game's</text>
+<text x="216" y="1004" class="v">description says so): the span blocks with an even number, one</text>
+<text x="216" y="1020" class="v">after another, so that the row fill reads a chunk's even and</text>
+<text x="216" y="1036" class="v">odd blocks from both chips at once</text>
+<text x="720" y="988" class="s">edge walk writes, row fill reads</text>
+<text x="1080" y="988" class="v" text-anchor="end">built</text>
+<rect x="40" y="1046" width="12" height="12" rx="2" class="free"/>
+<text x="60" y="1056" class="mono">0D00000</text>
+<text x="144" y="1056" class="v">1 MB</text>
+<text x="216" y="1056" class="m">Free</text>
+<text x="1080" y="1056" class="m" text-anchor="end">free</text>
+<rect x="40" y="1066" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1076" class="mono">0E00000</text>
+<text x="144" y="1076" class="v">2 MB</text>
+<text x="216" y="1076" class="v">Star Wars Arcade only: the sort's work areas and the drawing</text>
+<text x="216" y="1092" class="v">order</text>
+<text x="720" y="1076" class="s">sort writes and reads, edge walk reads</text>
+<text x="1080" y="1076" class="v" text-anchor="end">built</text>
+<line x1="40" y1="1118" x2="1080" y2="1118" class="grid"/>
+<text x="40" y="1142" class="t">PSRAM 1</text>
+<text x="130" y="1142" class="s">16 MB, the 3D chain's working data.</text>
+<rect x="40" y="1156" width="1040" height="26" class="bar"/>
+<g><title>0000000, 1.2 MB: Records of the two engines, a record written as one line of 8 words; sort work and drawing order behind them, where PSRAM 0 has no room for those (first set) (engines write, sort and edge walk read)</title><rect x="40.0" y="1156" width="81.2" height="26" fill="var(--v3d)"/></g>
+<g><title>0140000, 768 KB: Free</title><rect x="121.2" y="1156" width="48.8" height="26" class="free"/></g>
+<g><title>0200000, 1.2 MB: The same areas, second set (two pictures are in work at a time) (engines write, sort and edge walk read)</title><rect x="170.0" y="1156" width="81.2" height="26" fill="var(--v3d)"/></g>
+<g><title>0340000, 768 KB: Free</title><rect x="251.2" y="1156" width="48.8" height="26" class="free"/></g>
+<g><title>0400000, 1 MB: Colour RAM (list command 4) (3D walker writes, engines read)</title><rect x="300.0" y="1156" width="65.0" height="26" fill="var(--v3d)"/></g>
+<g><title>0500000, 256 KB: Copies of the display lists and the walker's copy of a list (since 2026-11-29: the 3D layer no longer reads the SDRAM; every V60 write into the lists is repeated here) (the V60's writes (mirror), 3D walker reads)</title><rect x="365.0" y="1156" width="16.2" height="26" fill="var(--v3d)"/></g>
+<g><title>0540000, 64 KB: Free</title><rect x="381.2" y="1156" width="4.1" height="26" class="free"/></g>
+<g><title>0550000, 48 KB: Copy of the colour table (V60 910000), kept up to date the same way (the V60's writes (mirror), the engines' colour unit reads)</title><rect x="385.3" y="1156" width="3.0" height="26" fill="var(--v3d)"/></g>
+<g><title>055C000, 656 KB: Free</title><rect x="388.4" y="1156" width="41.6" height="26" class="free"/></g>
+<g><title>0600000, 512 KB: Light parameters (list command 6) (3D walker writes, engines read)</title><rect x="430.0" y="1156" width="32.5" height="26" fill="var(--v3d)"/></g>
+<g><title>0680000, 1.5 MB: Free</title><rect x="462.5" y="1156" width="97.5" height="26" class="free"/></g>
+<g><title>0800000, 2 MB: Span lists of two pictures (the one shown, the one being made): the blocks with an even number in the first MB (Star Wars Arcade: in PSRAM 0), the odd ones in the second, each one after another; the edge walk writes a row's block as one line, the row fill reads a chunk of 8 blocks with two bursts (edge walk writes, row fill reads while the rows are shown)</title><rect x="560.0" y="1156" width="130.0" height="26" fill="var(--v3d)"/></g>
+<g><title>0A00000, 6 MB: Free</title><rect x="690.0" y="1156" width="390.0" height="26" class="free"/></g>
+<rect x="40" y="1192" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1202" class="mono">0000000</text>
+<text x="144" y="1202" class="v">1.2 MB</text>
+<text x="216" y="1202" class="v">Records of the two engines, a record written as one line of 8</text>
+<text x="216" y="1218" class="v">words; sort work and drawing order behind them, where PSRAM 0</text>
+<text x="216" y="1234" class="v">has no room for those (first set)</text>
+<text x="720" y="1202" class="s">engines write, sort and edge walk read</text>
+<text x="1080" y="1202" class="v" text-anchor="end">built</text>
+<rect x="40" y="1244" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1254" class="mono">0200000</text>
+<text x="144" y="1254" class="v">1.2 MB</text>
+<text x="216" y="1254" class="v">The same areas, second set (two pictures are in work at a</text>
+<text x="216" y="1270" class="v">time)</text>
+<text x="720" y="1254" class="s">engines write, sort and edge walk read</text>
+<text x="1080" y="1254" class="v" text-anchor="end">built</text>
+<rect x="40" y="1280" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1290" class="mono">0400000</text>
+<text x="144" y="1290" class="v">1 MB</text>
+<text x="216" y="1290" class="v">Colour RAM (list command 4)</text>
+<text x="720" y="1290" class="s">3D walker writes, engines read</text>
+<text x="1080" y="1290" class="v" text-anchor="end">built</text>
+<rect x="40" y="1300" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1310" class="mono">0500000</text>
+<text x="144" y="1310" class="v">256 KB</text>
+<text x="216" y="1310" class="v">Copies of the display lists and the walker's copy of a list</text>
+<text x="216" y="1326" class="v">(since 2026-11-29: the 3D layer no longer reads the SDRAM;</text>
+<text x="216" y="1342" class="v">every V60 write into the lists is repeated here)</text>
+<text x="720" y="1310" class="s">the V60's writes (mirror), 3D walker reads</text>
+<text x="1080" y="1310" class="v" text-anchor="end">built</text>
+<rect x="40" y="1352" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1362" class="mono">0550000</text>
+<text x="144" y="1362" class="v">48 KB</text>
+<text x="216" y="1362" class="v">Copy of the colour table (V60 910000), kept up to date the</text>
+<text x="216" y="1378" class="v">same way</text>
+<text x="720" y="1362" class="s">the V60's writes (mirror), the engines'</text>
+<text x="720" y="1378" class="s">colour unit reads</text>
+<text x="1080" y="1362" class="v" text-anchor="end">built</text>
+<rect x="40" y="1388" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1398" class="mono">0600000</text>
+<text x="144" y="1398" class="v">512 KB</text>
+<text x="216" y="1398" class="v">Light parameters (list command 6)</text>
+<text x="720" y="1398" class="s">3D walker writes, engines read</text>
+<text x="1080" y="1398" class="v" text-anchor="end">built</text>
+<rect x="40" y="1408" width="12" height="12" rx="2" class="free"/>
+<text x="60" y="1418" class="mono">0680000</text>
+<text x="144" y="1418" class="v">1.5 MB</text>
+<text x="216" y="1418" class="m">Free</text>
+<text x="1080" y="1418" class="m" text-anchor="end">free</text>
+<rect x="40" y="1428" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1438" class="mono">0800000</text>
+<text x="144" y="1438" class="v">2 MB</text>
+<text x="216" y="1438" class="v">Span lists of two pictures (the one shown, the one being</text>
+<text x="216" y="1454" class="v">made): the blocks with an even number in the first MB (Star</text>
+<text x="216" y="1470" class="v">Wars Arcade: in PSRAM 0), the odd ones in the second, each one</text>
+<text x="216" y="1486" class="v">after another; the edge walk writes a row's block as one line,</text>
+<text x="216" y="1502" class="v">the row fill reads a chunk of 8 blocks with two bursts</text>
+<text x="720" y="1438" class="s">edge walk writes, row fill reads while the</text>
+<text x="720" y="1454" class="s">rows are shown</text>
+<text x="1080" y="1438" class="v" text-anchor="end">built</text>
+<rect x="40" y="1512" width="12" height="12" rx="2" class="free"/>
+<text x="60" y="1522" class="mono">0A00000</text>
+<text x="144" y="1522" class="v">6 MB</text>
+<text x="216" y="1522" class="m">Free</text>
+<text x="1080" y="1522" class="m" text-anchor="end">free</text>
+<line x1="40" y1="1548" x2="1080" y2="1548" class="grid"/>
+<text x="40" y="1572" class="t">SRAM</text>
+<text x="130" y="1572" class="s">256 KB, on the sound board's 40 MHz clock.</text>
+<rect x="40" y="1586" width="1040" height="26" class="bar"/>
+<g><title>0000000, 256 KB: The sound board's 68000 program (copied from the image at start) (Sound board)</title><rect x="40.0" y="1586" width="1040.0" height="26" fill="var(--snd)"/></g>
+<rect x="40" y="1622" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="1632" class="mono">0000000</text>
+<text x="144" y="1632" class="v">256 KB</text>
+<text x="216" y="1632" class="v">The sound board's 68000 program (copied from the image at</text>
+<text x="216" y="1648" class="v">start)</text>
+<text x="720" y="1632" class="s">Sound board</text>
+<text x="1080" y="1632" class="v" text-anchor="end">built</text>
+<line x1="40" y1="1674" x2="1080" y2="1674" class="grid"/>
+<text x="40" y="1704" class="t">Block RAM</text>
+<text x="130" y="1704" class="s">308 blocks of 10 Kbit on the FPGA: 301 used (98 %).</text>
+<rect x="40" y="1718" width="1040" height="26" class="bar"/>
+<g><title>17 blocks: V60: register file, microprogram</title><rect x="40.0" y="1718" width="57.4" height="26" fill="var(--cpu)"/></g>
+<g><title>13 blocks: I/O board: Z80 RAM, dual-port RAM</title><rect x="97.4" y="1718" width="43.9" height="26" fill="var(--io)"/></g>
+<g><title>72 blocks: 2D layer: tile RAM, line scroll tables, palette, line buffers</title><rect x="141.3" y="1718" width="243.1" height="26" fill="var(--v2d)"/></g>
+<g><title>12 blocks: TGP: program RAM, registers, FIFOs</title><rect x="384.4" y="1718" width="40.5" height="26" fill="var(--tgp)"/></g>
+<g><title>73 blocks: Sound board: 68000 microprogram, YM3438, MultiPCM voices and sample cache</title><rect x="424.9" y="1718" width="246.5" height="26" fill="var(--snd)"/></g>
+<g><title>10 blocks: Music board: MPEG decoder tables and buffers</title><rect x="671.4" y="1718" width="33.8" height="26" fill="var(--snd)"/></g>
+<g><title>97 blocks: 3D layer: microprograms, registers, jobs, tables, 8 line buffers, the edge walk's span cache (21), small queues</title><rect x="705.2" y="1718" width="327.5" height="26" fill="var(--v3d)"/></g>
+<g><title>7 blocks: Pocket frame, PSRAM copy, input rules, cheats, settings table</title><rect x="1032.7" y="1718" width="23.6" height="26" fill="var(--frame)"/></g>
+<rect x="40" y="1754" width="12" height="12" rx="2" fill="var(--cpu)"/>
+<text x="60" y="1764" class="v">17</text>
+<text x="144" y="1764" class="v">V60: register file, microprogram</text>
+<text x="1080" y="1764" class="v" text-anchor="end">built</text>
+<rect x="40" y="1774" width="12" height="12" rx="2" fill="var(--io)"/>
+<text x="60" y="1784" class="v">13</text>
+<text x="144" y="1784" class="v">I/O board: Z80 RAM, dual-port RAM</text>
+<text x="1080" y="1784" class="v" text-anchor="end">built</text>
+<rect x="40" y="1794" width="12" height="12" rx="2" fill="var(--v2d)"/>
+<text x="60" y="1804" class="v">72</text>
+<text x="144" y="1804" class="v">2D layer: tile RAM, line scroll tables, palette, line buffers</text>
+<text x="1080" y="1804" class="v" text-anchor="end">built</text>
+<rect x="40" y="1814" width="12" height="12" rx="2" fill="var(--tgp)"/>
+<text x="60" y="1824" class="v">12</text>
+<text x="144" y="1824" class="v">TGP: program RAM, registers, FIFOs</text>
+<text x="1080" y="1824" class="v" text-anchor="end">built</text>
+<rect x="40" y="1834" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="1844" class="v">73</text>
+<text x="144" y="1844" class="v">Sound board: 68000 microprogram, YM3438, MultiPCM voices and sample cache</text>
+<text x="1080" y="1844" class="v" text-anchor="end">built</text>
+<rect x="40" y="1854" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="60" y="1864" class="v">10</text>
+<text x="144" y="1864" class="v">Music board: MPEG decoder tables and buffers</text>
+<text x="1080" y="1864" class="v" text-anchor="end">built</text>
+<rect x="40" y="1874" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="60" y="1884" class="v">97</text>
+<text x="144" y="1884" class="v">3D layer: microprograms, registers, jobs, tables, 8 line buffers, the edge walk's span cache (21), small queues</text>
+<text x="1080" y="1884" class="v" text-anchor="end">built</text>
+<rect x="40" y="1894" width="12" height="12" rx="2" fill="var(--frame)"/>
+<text x="60" y="1904" class="v">7</text>
+<text x="144" y="1904" class="v">Pocket frame, PSRAM copy, input rules, cheats, settings table</text>
+<text x="1080" y="1904" class="v" text-anchor="end">built</text>
+<rect x="40" y="1938" width="12" height="12" rx="2" fill="var(--frame)"/>
+<text x="58" y="1948" class="s">Pocket frame, SDRAM</text>
+<rect x="213" y="1938" width="12" height="12" rx="2" fill="var(--cpu)"/>
+<text x="231" y="1948" class="s">V60 (microprogrammed)</text>
+<rect x="400" y="1938" width="12" height="12" rx="2" fill="var(--io)"/>
+<text x="418" y="1948" class="s">Bus, I/O board</text>
+<rect x="538" y="1938" width="12" height="12" rx="2" fill="var(--v2d)"/>
+<text x="556" y="1948" class="s">2D layer</text>
+<rect x="634" y="1938" width="12" height="12" rx="2" fill="var(--tgp)"/>
+<text x="652" y="1948" class="s">TGP</text>
+<rect x="695" y="1938" width="12" height="12" rx="2" fill="var(--snd)"/>
+<text x="713" y="1948" class="s">Sound board</text>
+<rect x="812" y="1938" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="830" y="1948" class="s">3D layer</text>
+<rect x="40" y="1962" width="12" height="12" rx="2" fill="var(--v3d)"/>
+<text x="58" y="1972" class="s">built</text>
+<rect x="110" y="1962" width="12" height="12" rx="2" fill="url(#h-v3d)" stroke="var(--v3d)"/>
+<text x="128" y="1972" class="s">planned</text>
+<rect x="196" y="1962" width="12" height="12" rx="2" class="free"/>
+<text x="214" y="1972" class="s">free</text>
+<text x="270" y="1972" class="s">Addresses are byte addresses (hexadecimal). Regions listed in tools/make_memory_svg.py.</text>
+</svg>

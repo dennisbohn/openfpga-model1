@@ -1,0 +1,24 @@
+<mamecheat version="1">
+  <!-- Star Wars Arcade (swa). Found 2026-11-29 in MAME 0.289 (build/research_swa). The player's shields are the
+       halfword 40F772 (7772[R25]), its upper byte the digit on the panel; a new game sets it from GAME DIFFICULTY #1
+       (PLAYER): 0700 0680 0600 0580 0500 for 1/5..5/5 (routine 0C2B19). Every hit goes through the routine 0C7F48
+       (damage in R0: 40, 80, 100, or 40..C0 by the PLAYER difficulty): it leaves at once while the player's hit flag
+       is set (bne 0C7FCD at 0C7F64), otherwise sub.h R0,7772[R25] (0C7F66) and the explosion when the upper byte
+       reaches 0. The code runs from the boot ROM's copy at 080000.
+       Plain RAM writes were tried first and do not work: (1) the shields held at 0600 every frame keep them full,
+       but the game ends the mission time by setting the shields to 0 (0C4328) and acting on it a tick later, so the
+       game stayed at TIME 0 for good; (2) the player's hit flag (40BC8A) held at 1 blocks the damage, but the
+       screen stays red (the hit flash) all the time. Hence this one-byte code patch, undone by "off". -->
+  <cheat desc="No Damage">
+    <comment>A hit never lowers the shields: the hit routine leaves before its subtraction (bne -> br at 0C7F64).
+    The hit's red flash stays (the caller sets it). Untouched: the game's own direct writes of the shields (0 when
+    the mission time is up at 0C4328, FFFF at 0CA220/0CA3A9).</comment>
+    <script state="on">
+      <!-- 0C7F64: br 0C7FCD (was bne 0C7FCD) -->
+      <action>maincpu.mb@C7F64=6A</action>
+    </script>
+    <script state="off">
+      <action>maincpu.mb@C7F64=65</action>
+    </script>
+  </cheat>
+</mamecheat>

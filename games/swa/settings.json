@@ -1,0 +1,64 @@
+{
+  "comment": "Star Wars Arcade's test-menu settings (MAME 2026-11-29, build/research_swa). Two blocks (0x08-0x43 and a copy at 0x44-0x7F), the game's shift register (start 0xDEBD, first byte 0xEB: 0x9758 after it), bytes pairwise swapped, high byte first. eeprom_default.bin is the image the game means to write on a blank EEPROM (in MAME that write does not finish). Free Play (2026-12-03, build/research_vr cs_swa_*, sw_sf_*): the COIN ASSIGNMENT page's COIN/CREDIT SETTING #26 FREE PLAY is the default image with byte 0x13 = 1 and nothing else; the game then shows 'Push start button / Free play' and starts without a coin. (#2: byte 0x10 = 2; CREDIT TO PLAY: bytes 0x15-0x1B.)",
+  "checksum": {
+    "blocks": 2,
+    "kind": "shift",
+    "order": "swapped",
+    "from": "0x0A",
+    "store": "be",
+    "start": "0x9758"
+  },
+  "default_image": "eeprom_default.bin",
+  "settings": [
+    {
+      "name": "Difficulty (Player)",
+      "byte": "0x1C",
+      "mask": "0xFF",
+      "default": 3,
+      "slider": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    {
+      "name": "Difficulty (Enemy)",
+      "byte": "0x1F",
+      "mask": "0xFF",
+      "default": 3,
+      "slider": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    {
+      "name": "Difficulty (Timer)",
+      "byte": "0x1E",
+      "mask": "0xFF",
+      "default": 3,
+      "slider": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    {
+      "name": "Advertise Sound",
+      "byte": "0x0F",
+      "mask": "0x01",
+      "check": {
+        "on": 1,
+        "off": 0
+      },
+      "default": "off"
+    },
+    {
+      "name": "Free Play",
+      "byte": "0x13",
+      "mask": "0x01",
+      "check": {
+        "on": 1,
+        "off": 0
+      },
+      "default": "off"
+    }
+  ]
+}

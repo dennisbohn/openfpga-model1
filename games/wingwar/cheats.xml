@@ -1,0 +1,40 @@
+<mamecheat version="1">
+  <!-- Wing War (wingwar). The same file works in MAME (copy it as wingwar.xml into MAME's cheat folder, start with
+       -cheat) and, through tools/cheats.py, in the Pocket core's Cheats menu. The core understands a part of
+       MAME's format: scripts "on", "off" and "run" whose actions are plain writes maincpu.{p|m}{b|w|d}@ADDRESS=VALUE
+       (p: what the V60 addresses, m: the ROM), VALUE a number or another such memory reference.
+       Found on 2026-11-28: a machine's energy is the byte 56h of its record (40B400 the player's, 40B800 the
+       rival's; 24h = 36 at the start; 55h of the record is the machine's number, 0 the player's). The damage
+       routine subtracts a hit with sub.b R1,56[R24] at 01F1E2. -->
+  <cheat desc="No Damage">
+    <comment>The player's machine is never hit: no energy lost, and none of a hit's other effects (the DAMAGED!
+    state that takes the controls away, the recoil) - the first version of 2026-11-28 only kept the energy, and in
+    the U.F.O. stage the machine was thrown about without end. The hit routine (01F157...) leaves at 01F28D when
+    there is no hit; now it leaves there for machine 0 too.</comment>
+    <script state="on">
+      <!-- 040020 (unused ROM): test.b 55[R24]; be exit; test.b 7308[R25]; be on; nop; exit: jmp 01F28D; on: jmp 01F191 -->
+      <action>maincpu.md@40020=645518F0</action>
+      <action>maincpu.md@40024=0839F009</action>
+      <action>maincpu.md@40028=CD096473</action>
+      <action>maincpu.md@4002C=F28DF3D6</action>
+      <action>maincpu.md@40030=F3D60001</action>
+      <action>maincpu.md@40034=0001F191</action>
+      <!-- 01F18A: jmp 040020; nop  (was test.b 7308[R25]; bne 01F28D) -->
+      <action>maincpu.md@1F18A=0020F3D6</action>
+      <action>maincpu.mw@1F18E=0004</action>
+      <action>maincpu.mb@1F190=CD</action>
+    </script>
+    <script state="off">
+      <action>maincpu.md@1F18A=730839F0</action>
+      <action>maincpu.mw@1F18E=FF75</action>
+      <action>maincpu.mb@1F190=00</action>
+    </script>
+  </cheat>
+  <cheat desc="Weak Enemy">
+    <comment>The rival's energy is held at 1: the next hit wins the stage. (The byte 40B856 is written in every
+    frame, in the menus too - found and tried only in the dog fight, 2026-11-29.)</comment>
+    <script state="run">
+      <action>maincpu.pb@40B856=1</action>
+    </script>
+  </cheat>
+</mamecheat>

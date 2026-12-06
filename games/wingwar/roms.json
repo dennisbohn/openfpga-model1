@@ -1,0 +1,259 @@
+{
+  "game": "Wing War",
+  "set": "wingwar",
+  "config": 21,
+  "comment": "Wing War (2026-11-28). config 21: 4 MB of samples for each MultiPCM (bit 0), flight controls (bit 2), the second I/O board, MAME's model1io2, with its own control layout (bit 4). The TGP program 315-5711.bin is MAME's 6a21f304 (Star Wars Arcade's too). An older dump in circulation, c5ddb8fc, has bit 1 set in two words and is NOT taken: word 8B of the function table then enters its function two instructions late (59E instead of 59C, leaving 59C/59D unreachable), and 67E is 'lia #2' instead of the 'lia #0; addd; branch if zero' test the program uses elsewhere (6A8).",
+  "fills": [
+    {
+      "to": "0x000000",
+      "length": "0x100000",
+      "value": "0xff",
+      "comment": "no ROM here: reads as FF, as in MAME"
+    },
+    {
+      "to": "0x500000",
+      "length": "0x40000",
+      "comment": "work RAM"
+    },
+    {
+      "to": "0x600000",
+      "length": "0x20000",
+      "comment": "display lists"
+    },
+    {
+      "to": "0x700000",
+      "length": "0x10000",
+      "comment": "(tile RAM is on the chip; as the image has it)"
+    },
+    {
+      "to": "0x780000",
+      "length": "0x80000",
+      "comment": "characters"
+    },
+    {
+      "to": "0x900000",
+      "length": "0x4000",
+      "comment": "(palette is on the chip)"
+    },
+    {
+      "to": "0x910000",
+      "length": "0xc000",
+      "comment": "colour table"
+    },
+    {
+      "to": "0x1404000",
+      "length": "0x80",
+      "value": "0xff",
+      "comment": "an erased settings EEPROM (the set has none)"
+    },
+    {
+      "to": "0x1418000",
+      "length": "0x8000",
+      "comment": "the coprocessor's RAM (m1_copro_ifx): zeros, as MAME's reset leaves it"
+    },
+    {
+      "to": "0x14A8000",
+      "length": "0x8000",
+      "comment": "the music board's Z80 RAM"
+    }
+  ],
+  "files": [
+    {
+      "name": "epr-16891.6",
+      "in": "model1io2",
+      "crc": "0xa33f84d1",
+      "to": "0x1400000",
+      "length": "0x4000",
+      "comment": "the second I/O board's firmware (its first 16 KB; the rest of the file is empty)"
+    },
+    {
+      "name": "epr-16729.14",
+      "crc": "0x7edec2cc",
+      "to": "0x0200000",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-16730.15",
+      "crc": "0xbab24dee",
+      "to": "0x0200001",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-16953.4",
+      "crc": "0xc821a920",
+      "to": "0x0fc0000"
+    },
+    {
+      "name": "epr-16953.4",
+      "crc": "0xc821a920",
+      "to": "0x0000000",
+      "comment": "MAME's ROM_RELOAD"
+    },
+    {
+      "name": "epr-16952.5",
+      "crc": "0x03a3ecc5",
+      "to": "0x0fe0000"
+    },
+    {
+      "name": "epr-16952.5",
+      "crc": "0x03a3ecc5",
+      "to": "0x0020000",
+      "comment": "MAME's ROM_RELOAD"
+    },
+    {
+      "name": "mpr-16738.6",
+      "crc": "0x51518ffa",
+      "to": "0x1000000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16737.7",
+      "crc": "0x37b1379c",
+      "to": "0x1000001",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16736.8",
+      "crc": "0x10b6a025",
+      "to": "0x1100000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16735.9",
+      "crc": "0xc82fd198",
+      "to": "0x1100001",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16734.10",
+      "crc": "0xf76371c1",
+      "to": "0x1200000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16733.11",
+      "crc": "0xe105847b",
+      "to": "0x1200001",
+      "layout": "byte2"
+    },
+    {
+      "name": "315-5711.bin",
+      "crc": "0x6a21f304",
+      "to": "0x1410000"
+    },
+    {
+      "name": "opr14742.bin",
+      "crc": "0x446a1085",
+      "to": "0x1440000",
+      "layout": "half4"
+    },
+    {
+      "name": "opr14743.bin",
+      "crc": "0xe8953554",
+      "to": "0x1440002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16741.39",
+      "crc": "0x84b2ffd8",
+      "to": "0x1600000",
+      "layout": "byte4"
+    },
+    {
+      "name": "mpr-16742.40",
+      "crc": "0xe9cc12bb",
+      "to": "0x1600001",
+      "layout": "byte4"
+    },
+    {
+      "name": "mpr-16739.41",
+      "crc": "0x6c73e98f",
+      "to": "0x1600002",
+      "layout": "byte4"
+    },
+    {
+      "name": "mpr-16740.42",
+      "crc": "0x44b31007",
+      "to": "0x1600003",
+      "layout": "byte4"
+    },
+    {
+      "name": "epr-17126.7",
+      "crc": "0x50178e40",
+      "to": "0x1420000"
+    },
+    {
+      "name": "epr-16752.8",
+      "crc": "0x6541c48f",
+      "to": "0x1480000"
+    },
+    {
+      "name": "mpr-16753.32",
+      "crc": "0x324a8333",
+      "to": "0x1800000"
+    },
+    {
+      "name": "mpr-16754.33",
+      "crc": "0x144f3cf5",
+      "to": "0x0a00000"
+    },
+    {
+      "name": "mpr-16755.4",
+      "crc": "0x4baaf878",
+      "to": "0x1a00000"
+    },
+    {
+      "name": "mpr-16756.5",
+      "crc": "0xd9c40672",
+      "to": "0x0c00000"
+    },
+    {
+      "name": "mpr-16743.26",
+      "crc": "0xa710d33c",
+      "to": "0x1c00000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16744.27",
+      "crc": "0xde796e1f",
+      "to": "0x1c00002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16745.28",
+      "crc": "0x905b689c",
+      "to": "0x2000000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16746.29",
+      "crc": "0x163b312e",
+      "to": "0x2000002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16747.30",
+      "crc": "0x7353bb12",
+      "to": "0x2400000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16748.31",
+      "crc": "0x8ce98d3a",
+      "to": "0x2400002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16749.32",
+      "crc": "0x0e36dc1a",
+      "to": "0x2800000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16750.33",
+      "crc": "0xe4f0b98d",
+      "to": "0x2800002",
+      "layout": "half4"
+    }
+  ]
+}

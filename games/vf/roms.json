@@ -1,0 +1,232 @@
+{
+  "game": "Virtua Fighter",
+  "set": "vf",
+  "comment": "What the core's loader takes from the MAME set and where it goes (tools/gamefile.py). config 1: two sound program ROMs (the second at 1480000) and 4 MB of samples for each MultiPCM (the second halves at 0A00000 / 0C00000, holes of the V60's address space).",
+  "fills": [
+    {
+      "to": "0x000000",
+      "length": "0x100000",
+      "value": "0xff",
+      "comment": "no ROM here: reads as FF, as in MAME"
+    },
+    {
+      "to": "0x500000",
+      "length": "0x40000",
+      "comment": "work RAM"
+    },
+    {
+      "to": "0x600000",
+      "length": "0x20000",
+      "comment": "display lists"
+    },
+    {
+      "to": "0x700000",
+      "length": "0x10000",
+      "comment": "(tile RAM is on the chip; as the image has it)"
+    },
+    {
+      "to": "0x780000",
+      "length": "0x80000",
+      "comment": "characters"
+    },
+    {
+      "to": "0x900000",
+      "length": "0x4000",
+      "comment": "(palette is on the chip)"
+    },
+    {
+      "to": "0x910000",
+      "length": "0xc000",
+      "comment": "colour table"
+    },
+    {
+      "to": "0x1404000",
+      "length": "0x80",
+      "value": "0xff",
+      "comment": "an erased settings EEPROM (the set has none)"
+    },
+    {
+      "to": "0x1418000",
+      "length": "0x8000",
+      "comment": "the coprocessor's RAM (m1_copro_ifx): zeros, as MAME's reset leaves it"
+    }
+  ],
+  "files": [
+    {
+      "name": "epr-16082.14",
+      "crc": "0xb23f22ee",
+      "to": "0x0200000",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-16083.15",
+      "crc": "0xd12c77f8",
+      "to": "0x0200001",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-16080.4",
+      "crc": "0x3662e1a5",
+      "to": "0x0fc0000"
+    },
+    {
+      "name": "epr-16081.5",
+      "crc": "0x6dec06ce",
+      "to": "0x0fe0000"
+    },
+    {
+      "name": "mpr-16084.6",
+      "crc": "0x483f453b",
+      "to": "0x1000000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16085.7",
+      "crc": "0x5fa01277",
+      "to": "0x1000001",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16086.8",
+      "crc": "0xdeac47a1",
+      "to": "0x1100000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16087.9",
+      "crc": "0x7a64daac",
+      "to": "0x1100001",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16088.10",
+      "crc": "0xfcda2d1e",
+      "to": "0x1200000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16089.11",
+      "crc": "0x39befbe0",
+      "to": "0x1200001",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16090.12",
+      "crc": "0x90c76831",
+      "to": "0x1300000",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-16091.13",
+      "crc": "0x53115448",
+      "to": "0x1300001",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-14869b.25",
+      "crc": "0x2d093304",
+      "to": "0x1400000",
+      "length": "0x4000",
+      "shared": 19,
+      "in": "model1io"
+    },
+    {
+      "name": "315-5724.bin",
+      "crc": "0x4b4f330e",
+      "to": "0x1410000"
+    },
+    {
+      "name": "opr14742.bin",
+      "crc": "0x446a1085",
+      "to": "0x1440000",
+      "layout": "half4",
+      "shared": 17
+    },
+    {
+      "name": "opr14743.bin",
+      "crc": "0xe8953554",
+      "to": "0x1440002",
+      "layout": "half4",
+      "shared": 18
+    },
+    {
+      "name": "epr-16120.7",
+      "crc": "0x2bff8378",
+      "to": "0x1420000"
+    },
+    {
+      "name": "epr-16121.8",
+      "crc": "0xff6723f9",
+      "to": "0x1480000"
+    },
+    {
+      "name": "mpr-16122.32",
+      "crc": "0x568bc64e",
+      "to": "0x1800000"
+    },
+    {
+      "name": "mpr-16123.33",
+      "crc": "0x15d78844",
+      "to": "0x0a00000"
+    },
+    {
+      "name": "mpr-16124.4",
+      "crc": "0x45520ba1",
+      "to": "0x1a00000"
+    },
+    {
+      "name": "mpr-16125.5",
+      "crc": "0x9b4998b6",
+      "to": "0x0c00000"
+    },
+    {
+      "name": "mpr-16096.26",
+      "crc": "0xa92b0bf3",
+      "to": "0x1c00000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16097.27",
+      "crc": "0x0232955a",
+      "to": "0x1c00002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16098.28",
+      "crc": "0xcf2e1b84",
+      "to": "0x2000000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16099.29",
+      "crc": "0x20e46854",
+      "to": "0x2000002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16100.30",
+      "crc": "0xe13e983d",
+      "to": "0x2400000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16101.31",
+      "crc": "0x0dbed94d",
+      "to": "0x2400002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16102.32",
+      "crc": "0x4cb41fb6",
+      "to": "0x2800000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16103.33",
+      "crc": "0x526d1c76",
+      "to": "0x2800002",
+      "layout": "half4"
+    }
+  ],
+  "config": 3
+}

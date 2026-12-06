@@ -1,0 +1,3 @@
+# pll_cram (PSRAM test build): pll_sdram with the two PSRAM chip clocks added, see pll_cram/pll_cram.v
+set_global_assignment -library "pll_cram" -name VERILOG_FILE [file join $::quartus(qip_path) "pll_cram/pll_cram.v"]
+set_global_assignment -library "pll_cram" -name QIP_FILE [file join $::quartus(qip_path) "pll_cram/pll_cram.qip"]

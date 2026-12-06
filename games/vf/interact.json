@@ -1,0 +1,24 @@
+{
+    "interact": {
+        "magic": "APF_VER_1",
+        "variables": [
+            {
+                "name": "Reset Game",
+                "id": 11,
+                "type": "action",
+                "enabled": true,
+                "address": "0x50000014",
+                "value": 1
+            },
+            {
+                "name": "Test button",
+                "id": 1,
+                "type": "action",
+                "enabled": true,
+                "address": "0x50000000",
+                "value": 1
+            }
+        ],
+        "messages": []
+    }
+}

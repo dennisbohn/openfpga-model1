@@ -1,0 +1,7 @@
+{
+  "game": "Wing War",
+  "comment": "No rules (the input helper has none here, and its outputs are not used by a game with flight controls). The d-pad puts the stick from the middle (128) to its end (0 / 255) at once since 2026-12-06. History: MAME's rate for keys is 8 counts a frame, 16 frames - the user, 2026-11-29: 'steuert sich extrem träge'; then 32 a frame (\"ramp\"), 4 frames, from 2026-12-04 the core menu's Smooth Steering with 4 here; that menu entry is gone since 2026-12-06 (the user: take it out of all games).",
+  "inputs": {},
+  "watches": {},
+  "modes": []
+}

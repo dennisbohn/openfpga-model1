@@ -1,0 +1,67 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 0,
+                        "name": "Punch (Select)",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 1,
+                        "name": "Guard",
+                        "key": "pad_btn_y"
+                    },
+                    {
+                        "id": 2,
+                        "name": "Kick (Enter)",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Start",
+                        "key": "pad_btn_start"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Coin",
+                        "key": "pad_btn_select"
+                    }
+                ]
+            },
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 16,
+                        "name": "P2 Punch",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 17,
+                        "name": "P2 Guard",
+                        "key": "pad_btn_y"
+                    },
+                    {
+                        "id": 18,
+                        "name": "P2 Kick",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 19,
+                        "name": "P2 Start",
+                        "key": "pad_btn_start"
+                    },
+                    {
+                        "id": 20,
+                        "name": "P2 Coin",
+                        "key": "pad_btn_select"
+                    }
+                ]
+            }
+        ]
+    }
+}

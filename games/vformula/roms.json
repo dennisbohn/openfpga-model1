@@ -1,0 +1,271 @@
+{
+  "game": "Virtua Formula",
+  "set": "vformula",
+  "comment": "PREPARED 2026-11-28 from MAME's model1.cpp (ROM_START vformula), NOT YET RUN: the set was not at hand. Virtua Racing's board and files but for six: the program (epr-15638/15639), the boot ROMs (epr-15623/15622) and the first pair of data ROMs (epr-15641/15640); MAME's machine differs only in the comm board's ROM, which the core does not have. No input rules yet (games/vr/input_layer.json's addresses are Virtua Racing's).",
+  "fills": [
+    {
+      "to": "0x000000",
+      "length": "0x100000",
+      "value": "0xff",
+      "comment": "no ROM here: reads as FF, as in MAME"
+    },
+    {
+      "to": "0x500000",
+      "length": "0x40000",
+      "comment": "work RAM"
+    },
+    {
+      "to": "0x600000",
+      "length": "0x20000",
+      "comment": "display lists"
+    },
+    {
+      "to": "0x700000",
+      "length": "0x10000",
+      "comment": "(tile RAM is on the chip; as the image has it)"
+    },
+    {
+      "to": "0x780000",
+      "length": "0x80000",
+      "comment": "characters"
+    },
+    {
+      "to": "0x900000",
+      "length": "0x4000",
+      "comment": "(palette is on the chip)"
+    },
+    {
+      "to": "0x910000",
+      "length": "0xc000",
+      "comment": "colour table"
+    },
+    {
+      "to": "0x1404000",
+      "length": "0x80",
+      "value": "0xff",
+      "comment": "an erased settings EEPROM, when the set has no 93c45.bin"
+    },
+    {
+      "to": "0x1418000",
+      "length": "0x8000",
+      "comment": "the coprocessor's RAM (m1_copro_ifx): zeros, as MAME's reset leaves it"
+    }
+  ],
+  "files": [
+    {
+      "name": "epr-15638.14",
+      "crc": "0xb9db21a2",
+      "to": "0x0200000",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-15639.15",
+      "crc": "0x4c3796f5",
+      "to": "0x0200001",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-15623.4",
+      "crc": "0x155fa5be",
+      "to": "0x0fc0000"
+    },
+    {
+      "name": "epr-15622.5",
+      "crc": "0x18007f6f",
+      "to": "0x0fe0000"
+    },
+    {
+      "name": "epr-15641.6",
+      "crc": "0xbf01e4d5",
+      "to": "0x1000000",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-15640.7",
+      "crc": "0x3e6d83dc",
+      "to": "0x1000001",
+      "layout": "byte2"
+    },
+    {
+      "name": "mpr-14884.8",
+      "crc": "0x6cf9c026",
+      "to": "0x1100000",
+      "layout": "byte2",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14885.9",
+      "crc": "0xf65c9262",
+      "to": "0x1100001",
+      "layout": "byte2",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14886.10",
+      "crc": "0x92868734",
+      "to": "0x1200000",
+      "layout": "byte2",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14887.11",
+      "crc": "0x10c7c636",
+      "to": "0x1200001",
+      "layout": "byte2",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14888.12",
+      "crc": "0x04bfdc5b",
+      "to": "0x1300000",
+      "layout": "byte2",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14889.13",
+      "crc": "0xc49f0486",
+      "to": "0x1300001",
+      "layout": "byte2",
+      "in": "vr"
+    },
+    {
+      "name": "epr-14869.25",
+      "crc": "0x6187cd7a",
+      "to": "0x1400000",
+      "length": "0x4000",
+      "shared": 16,
+      "in": "model1io"
+    },
+    {
+      "name": "93c45.bin",
+      "crc": "0x65aac303",
+      "to": "0x1404000",
+      "optional": true,
+      "in": "vr"
+    },
+    {
+      "name": "315-5573.bin",
+      "crc": "0x3335a19b",
+      "to": "0x1410000",
+      "in": "vr"
+    },
+    {
+      "name": "opr14742.bin",
+      "crc": "0x446a1085",
+      "to": "0x1440000",
+      "layout": "half4",
+      "shared": 17,
+      "in": "vr"
+    },
+    {
+      "name": "opr14743.bin",
+      "crc": "0xe8953554",
+      "to": "0x1440002",
+      "layout": "half4",
+      "shared": 18,
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14898.39",
+      "crc": "0x61da2bb6",
+      "to": "0x1600000",
+      "layout": "byte4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14899.40",
+      "crc": "0x2cd58bee",
+      "to": "0x1600001",
+      "layout": "byte4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14900.41",
+      "crc": "0xaa7c017d",
+      "to": "0x1600002",
+      "layout": "byte4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14901.42",
+      "crc": "0x175b7a9a",
+      "to": "0x1600003",
+      "layout": "byte4",
+      "in": "vr"
+    },
+    {
+      "name": "epr-14870a.7",
+      "crc": "0x919d9b75",
+      "to": "0x1420000",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14873.32",
+      "crc": "0xb1965190",
+      "to": "0x1800000",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14876.4",
+      "crc": "0xba6b2327",
+      "to": "0x1a00000",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14890.26",
+      "crc": "0xdcbe006b",
+      "to": "0x1c00000",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14891.27",
+      "crc": "0x25832b38",
+      "to": "0x1c00002",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14892.28",
+      "crc": "0x5136f3ba",
+      "to": "0x2000000",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14893.29",
+      "crc": "0x1c531ada",
+      "to": "0x2000002",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14894.30",
+      "crc": "0x830a71bc",
+      "to": "0x2400000",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14895.31",
+      "crc": "0xaf027ac5",
+      "to": "0x2400002",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14896.32",
+      "crc": "0x382091dc",
+      "to": "0x2800000",
+      "layout": "half4",
+      "in": "vr"
+    },
+    {
+      "name": "mpr-14897.33",
+      "crc": "0x74873195",
+      "to": "0x2800002",
+      "layout": "half4",
+      "in": "vr"
+    }
+  ]
+}

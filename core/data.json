@@ -1,0 +1,94 @@
+{
+    "data": {
+        "magic": "APF_VER_1",
+        "data_slots": [
+            {
+                "name": "Game",
+                "id": 0,
+                "required": true,
+                "parameters": "0x093",
+                "extensions": [
+                    "json"
+                ]
+            },
+            {
+                "name": "Settings",
+                "id": 1,
+                "required": false,
+                "parameters": "0x20",
+                "nonvolatile": true,
+                "extensions": [
+                    "eep"
+                ],
+                "size_maximum": 128,
+                "address": "0x11405000"
+            },
+            {
+                "name": "Backup RAM",
+                "id": 2,
+                "required": false,
+                "parameters": "0x20",
+                "nonvolatile": true,
+                "extensions": [
+                    "sav"
+                ],
+                "size_maximum": 65536,
+                "address": "0x10400000"
+            },
+            {
+                "name": "Input rules",
+                "id": 3,
+                "required": false,
+                "parameters": "0x08",
+                "extensions": [
+                    "bin"
+                ],
+                "size_maximum": 256,
+                "address": "0x11406000"
+            },
+            {
+                "name": "Cheats",
+                "id": 4,
+                "required": false,
+                "parameters": "0x08",
+                "extensions": [
+                    "bin"
+                ],
+                "size_maximum": 512,
+                "address": "0x11407000"
+            },
+            {
+                "name": "Description",
+                "id": 5,
+                "required": true,
+                "parameters": "0x08",
+                "extensions": [
+                    "m1g"
+                ],
+                "size_maximum": 65536,
+                "address": "0x13FC0000"
+            },
+            {
+                "name": "Settings table",
+                "id": 6,
+                "required": false,
+                "parameters": "0x08",
+                "extensions": [
+                    "bin"
+                ],
+                "size_maximum": 256,
+                "address": "0x11407400"
+            },
+            {
+                "name": "ROM image",
+                "id": 7,
+                "required": true,
+                "parameters": "0x08",
+                "extensions": [
+                    "bin"
+                ],
+                "address": "0x14000000"
+            }
+        ]
+    }
+}

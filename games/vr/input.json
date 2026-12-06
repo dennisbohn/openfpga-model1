@@ -1,0 +1,47 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 0,
+                        "name": "Gas (Select)",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 1,
+                        "name": "Brake",
+                        "key": "pad_btn_y"
+                    },
+                    {
+                        "id": 2,
+                        "name": "Camera (Enter)",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Shift Up",
+                        "key": "pad_trig_r"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Shift Down",
+                        "key": "pad_trig_l"
+                    },
+                    {
+                        "id": 5,
+                        "name": "Start",
+                        "key": "pad_btn_start"
+                    },
+                    {
+                        "id": 6,
+                        "name": "Coin",
+                        "key": "pad_btn_select"
+                    }
+                ]
+            }
+        ]
+    }
+}

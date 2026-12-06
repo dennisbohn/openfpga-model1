@@ -1,0 +1,112 @@
+{
+  "comment": "Virtua Racing's test-menu settings in the I/O board's EEPROM (found and round-tripped in MAME 2026-11-29, build/research_vr, independently checked). The ROM set has its own EEPROM (93c45.bin), so no default image here. 2026-12-03 (build/research_vr sweeps a-h, crafted images in MAME): the TEST MODE page is START CREDIT (byte 0x14, 1-5), COIN SETTING (0x11 = number - 1; 27 = FREEPLAY, the game acts on this byte alone: attract shows FREEPLAY, Start works without a coin), CAR COLOR (0x23, 0-7), COURSE SELECT (0x20, 0-3), LINK ID, RACE MODE, COUNTRY, MONITOR, CABINET (0x1B: 1 STANDARD, 2 UPRIGHT), DIFFICULTY; the entries here are in that order. Free Play = COIN SETTING 27, unticked = 1. CAR COLOR is NOT in the menu (taken out 2026-12-03 at the user's wish): in MAME the car has that color only with LINK ID = MASTER (byte 0x0D: 0 NO LINK, 1 MASTER, 2 SLAVE, 3 LIVE; SLAVE and LIVE wait at NETWORK CHECKING), with NO LINK it is always the red and white one - and the core has no link board. COURSE SELECT works without a link: a fixed course skips the choice, the wheel then chooses the transmission (middle and left AUTOMATIC, right MANUAL).",
+  "checksum": {
+    "blocks": 1,
+    "kind": "xmodem",
+    "order": "swapped",
+    "from": "0x0A",
+    "store": "be",
+    "start": "0x0000"
+  },
+  "settings": [
+    {
+      "name": "Free Play",
+      "byte": "0x11",
+      "mask": "0xFF",
+      "check": {
+        "on": "0x1A",
+        "off": 0
+      },
+      "default": "off"
+    },
+    {
+      "name": "Course Select",
+      "byte": "0x20",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Majority Vote",
+          0
+        ],
+        [
+          "Beginner",
+          1
+        ],
+        [
+          "Middle",
+          2
+        ],
+        [
+          "Expert",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Race Mode",
+      "byte": "0x22",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Normal",
+          0
+        ],
+        [
+          "Grand Prix",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Country",
+      "byte": "0x1A",
+      "mask": "0xFF",
+      "default": 2,
+      "options": [
+        [
+          "Japan",
+          0
+        ],
+        [
+          "U.S",
+          1
+        ],
+        [
+          "Export",
+          2
+        ]
+      ]
+    },
+    {
+      "monitor": true,
+      "byte": "0x0A",
+      "mask": "0x01"
+    },
+    {
+      "name": "Difficulty",
+      "byte": "0x21",
+      "mask": "0xFF",
+      "default": 1,
+      "options": [
+        [
+          "Easy",
+          0
+        ],
+        [
+          "Normal",
+          1
+        ],
+        [
+          "Hard",
+          2
+        ],
+        [
+          "Hardest",
+          3
+        ]
+      ]
+    }
+  ]
+}

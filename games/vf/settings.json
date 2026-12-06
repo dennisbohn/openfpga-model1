@@ -1,0 +1,124 @@
+{
+  "comment": "Virtua Fighter's test-menu settings (MAME 2026-11-29, build/research_vf, independently checked). The checksum starts at 0x0C: bytes 0x0A/0x0B are a save counter. eeprom_default.bin is the image the game writes on a blank EEPROM. The entries are in the order of the game's GAME ASSIGNMENTS screen (2026-12-03): MATCH COUNT(1P), MATCH COUNT(VS), DIFFICULTY, ADVERTISE SOUND, CONTINUE, COUNTRY, CABINET TYPE. CONTINUE is byte 0x36 (1 on), CABINET TYPE byte 0x1B (0 SUPER MEGALO, 1 ASTRO CITY2): build/research_vf, runs r4_*, r6_* and the round trips rt_cont_off, rt_cab_astro. Free Play is the COIN ASSIGNMENTS page's setting #26: the game writes the number - 1 into byte 0x11 and what it means into further bytes, for #26 byte 0x15 = 1; the game acts on 0x15 alone (MAME 2026-12-03, runs chk_fp_flag, chk_fp_index, chk_fp_both: with only 0x15 set it shows FREE PLAY and starts without a coin, with only 0x11 = 0x19 it asks for coins). So the box sets 0x15; the game's coin page then names the chutes MANUAL SETTING beside its number. Credit to start is byte 0x14, to continue 0x17 (1-5) - not in the menu: the table has 8 fields. MATCH COUNT (1P) and (VS) are sliders (2-5) since 2026-12-03, the user's wish: the byte is the number of matches.",
+  "checksum": {
+    "blocks": 1,
+    "kind": "xmodem",
+    "order": "swapped",
+    "from": "0x0C",
+    "store": "be",
+    "start": "0x0000"
+  },
+  "default_image": "eeprom_default.bin",
+  "settings": [
+    {
+      "name": "Match Count (1P)",
+      "byte": "0x31",
+      "mask": "0xFF",
+      "default": 2,
+      "slider": {
+        "min": 2,
+        "max": 5
+      }
+    },
+    {
+      "name": "Match Count (Vs)",
+      "byte": "0x30",
+      "mask": "0xFF",
+      "default": 2,
+      "slider": {
+        "min": 2,
+        "max": 5
+      }
+    },
+    {
+      "name": "Difficulty",
+      "byte": "0x21",
+      "mask": "0xFF",
+      "default": 1,
+      "options": [
+        [
+          "Easy",
+          0
+        ],
+        [
+          "Normal",
+          1
+        ],
+        [
+          "Hard",
+          2
+        ],
+        [
+          "Hardest",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Advertise Sound",
+      "byte": "0x3B",
+      "mask": "0x01",
+      "check": {
+        "on": 1,
+        "off": 0
+      },
+      "default": "on"
+    },
+    {
+      "name": "Continue",
+      "byte": "0x36",
+      "mask": "0x01",
+      "check": {
+        "on": 1,
+        "off": 0
+      },
+      "default": "on"
+    },
+    {
+      "name": "Country",
+      "byte": "0x1A",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Japan",
+          0
+        ],
+        [
+          "USA",
+          1
+        ],
+        [
+          "Export",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "Cabinet Type",
+      "byte": "0x1B",
+      "mask": "0xFF",
+      "default": 0,
+      "options": [
+        [
+          "Super Megalo",
+          0
+        ],
+        [
+          "Astro City 2",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Free Play",
+      "byte": "0x15",
+      "mask": "0x01",
+      "check": {
+        "on": 1,
+        "off": 0
+      },
+      "default": "off"
+    }
+  ]
+}

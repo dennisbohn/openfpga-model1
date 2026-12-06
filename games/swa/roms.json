@@ -1,0 +1,230 @@
+{
+  "game": "Star Wars Arcade",
+  "set": "swa",
+  "config": 45,
+  "comment": "What the core's loader takes from the MAME set and where it goes (tools/gamefile.py). config 45: 4 MB of samples for each MultiPCM (bit 0; second halves at 0A00000 / 0C00000), flight controls (bit 2), the music board (bit 3), the polygon ROM is 12 MB (bit 5: three pairs, so the 3D layer uses the last 4 MB of its PSRAM). Not loaded: the DSB music board (epr-16471.2, mpr-16514.57, mpr-16515.58: a Z80 and an MPEG audio decoder), which the core does not have.",
+  "fills": [
+    {
+      "to": "0x000000",
+      "length": "0x100000",
+      "value": "0xff",
+      "comment": "no ROM here: reads as FF, as in MAME"
+    },
+    {
+      "to": "0x500000",
+      "length": "0x40000",
+      "comment": "work RAM"
+    },
+    {
+      "to": "0x600000",
+      "length": "0x20000",
+      "comment": "display lists"
+    },
+    {
+      "to": "0x700000",
+      "length": "0x10000",
+      "comment": "(tile RAM is on the chip; as the image has it)"
+    },
+    {
+      "to": "0x780000",
+      "length": "0x80000",
+      "comment": "characters"
+    },
+    {
+      "to": "0x900000",
+      "length": "0x4000",
+      "comment": "(palette is on the chip)"
+    },
+    {
+      "to": "0x910000",
+      "length": "0xc000",
+      "comment": "colour table"
+    },
+    {
+      "to": "0x1404000",
+      "length": "0x80",
+      "value": "0xff",
+      "comment": "an erased settings EEPROM (the set has none)"
+    },
+    {
+      "to": "0x1418000",
+      "length": "0x8000",
+      "comment": "the coprocessor's RAM (m1_copro_ifx): zeros, as MAME's reset leaves it"
+    },
+    {
+      "to": "0x14A8000",
+      "length": "0x8000",
+      "comment": "the music board's Z80 RAM"
+    }
+  ],
+  "files": [
+    {
+      "name": "epr-16669.14",
+      "crc": "0x52e5e7e4",
+      "to": "0x0200000",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-16670.15",
+      "crc": "0x1e7ecabd",
+      "to": "0x0200001",
+      "layout": "byte2"
+    },
+    {
+      "name": "epr-16668.5",
+      "crc": "0x9e112425",
+      "to": "0x0f80000"
+    },
+    {
+      "name": "epr-16668.5",
+      "crc": "0x9e112425",
+      "to": "0x0000000",
+      "comment": "MAME loads the boot ROM here too; the V60 starts with jmp 0FFF00"
+    },
+    {
+      "name": "epr-16668.5",
+      "crc": "0x9e112425",
+      "to": "0x0080000"
+    },
+    {
+      "name": "epr-14869b.25",
+      "crc": "0x2d093304",
+      "to": "0x1400000",
+      "length": "0x4000",
+      "shared": 19,
+      "in": "model1io"
+    },
+    {
+      "name": "315-5711.bin",
+      "crc": "0x6a21f304",
+      "to": "0x1410000"
+    },
+    {
+      "name": "opr14742.bin",
+      "crc": "0x446a1085",
+      "to": "0x1440000",
+      "layout": "half4",
+      "shared": 17
+    },
+    {
+      "name": "opr14743.bin",
+      "crc": "0xe8953554",
+      "to": "0x1440002",
+      "layout": "half4",
+      "shared": 18
+    },
+    {
+      "name": "mpr-16472.39",
+      "crc": "0x5a0d7553",
+      "to": "0x1600000",
+      "layout": "byte4"
+    },
+    {
+      "name": "mpr-16473.40",
+      "crc": "0x876c5399",
+      "to": "0x1600001",
+      "layout": "byte4"
+    },
+    {
+      "name": "mpr-16474.41",
+      "crc": "0x5864a26f",
+      "to": "0x1600002",
+      "layout": "byte4"
+    },
+    {
+      "name": "mpr-16475.42",
+      "crc": "0xb9266be9",
+      "to": "0x1600003",
+      "layout": "byte4"
+    },
+    {
+      "name": "epr-16470.7",
+      "crc": "0x7da18cf7",
+      "to": "0x1420000"
+    },
+    {
+      "name": "epr-16470.7",
+      "crc": "0x7da18cf7",
+      "to": "0x1480000",
+      "comment": "again at the 68000's 080000 (MAME's ROM_RELOAD)"
+    },
+    {
+      "name": "mpr-16486.32",
+      "crc": "0x7df50533",
+      "to": "0x1800000"
+    },
+    {
+      "name": "mpr-16487.33",
+      "crc": "0x31b28dfa",
+      "to": "0x0a00000"
+    },
+    {
+      "name": "mpr-16484.4",
+      "crc": "0x9d4c334d",
+      "to": "0x1a00000"
+    },
+    {
+      "name": "mpr-16485.5",
+      "crc": "0x95aadcad",
+      "to": "0x0c00000"
+    },
+    {
+      "name": "mpr-16476.26",
+      "crc": "0xd48609ae",
+      "to": "0x1c00000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16477.27",
+      "crc": "0xb979b082",
+      "to": "0x1c00002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16478.28",
+      "crc": "0x80c780f7",
+      "to": "0x2000000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16479.29",
+      "crc": "0xe43183b3",
+      "to": "0x2000002",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16480.30",
+      "crc": "0x3185547a",
+      "to": "0x2400000",
+      "layout": "half4"
+    },
+    {
+      "name": "mpr-16481.31",
+      "crc": "0xce8d76fe",
+      "to": "0x2400002",
+      "layout": "half4"
+    },
+    {
+      "name": "epr-16471.2",
+      "crc": "0xf4ee84a4",
+      "to": "0x14A0000",
+      "layout": "plain",
+      "length": "0x8000",
+      "comment": "the music board's Z80 program (its first 32 KB; RAM follows at 14A8000)"
+    },
+    {
+      "name": "mpr-16514.57",
+      "crc": "0x3175b0be",
+      "to": "0x2800000",
+      "layout": "plain",
+      "comment": "the music board's MPEG stream, first half (behind the polygon ROM's 12 MB)"
+    },
+    {
+      "name": "mpr-16515.58",
+      "crc": "0x3114d748",
+      "to": "0x2A00000",
+      "layout": "plain",
+      "comment": "... second half"
+    }
+  ]
+}

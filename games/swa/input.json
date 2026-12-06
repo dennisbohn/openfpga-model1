@@ -1,0 +1,67 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 0,
+                        "name": "Torpedo (Select)",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 1,
+                        "name": "Laser (Enter)",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 2,
+                        "name": "View",
+                        "key": "pad_btn_x"
+                    },
+                    {
+                        "id": 3,
+                        "name": "Throttle +",
+                        "key": "pad_trig_r"
+                    },
+                    {
+                        "id": 4,
+                        "name": "Throttle -",
+                        "key": "pad_trig_l"
+                    },
+                    {
+                        "id": 5,
+                        "name": "Start",
+                        "key": "pad_btn_start"
+                    },
+                    {
+                        "id": 6,
+                        "name": "Coin",
+                        "key": "pad_btn_select"
+                    }
+                ]
+            },
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 16,
+                        "name": "Gunner: Button 2",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 17,
+                        "name": "Gunner: Button 1",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 18,
+                        "name": "Gunner: Start",
+                        "key": "pad_btn_start"
+                    }
+                ]
+            }
+        ]
+    }
+}

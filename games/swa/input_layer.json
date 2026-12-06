@@ -1,0 +1,11 @@
+{
+  "game": "Star Wars Arcade",
+  "comment": "The thrust lever (rtl/m1/m1_pocket.sv takes word 32; the input helper has no rules here and its outputs are not used by a game with flight controls). STICK: the d-pad puts it to its end at once (MAME's rate for keys is 8 counts a frame, 13 frames; the user, 2026-11-28 and 2026-12-02: as fast as possible, a 1:1 transfer, the smoothing only adds inertia; the core menu's Smooth Steering, 0 here, is gone since 2026-12-06). The game's own turning stays as it is. LEVER (R opens, L closes; rtl/m1/m1_lever.sv): the game reads how fast the lever is pushed - thrown forward it starts the boost (speed 300, then 250), moved 4 or 8 counts a frame it never does (MAME, 2026-12-02, build/swa_thr_test.lua; the user could not reach full speed on the Pocket). And where it rests is the cruising speed: 200, MAME's rest for a key, is the slowest (96); 114, the middle, gives 168 - and the middle is where the cabinet's lever rests (control panel photo and instruction card with arrows both ways - push away SLOW, pull FAST; the user, who also finds normal speed the sensible neutral position). So: at once (255), and back to 114 when neither key is held. Change the numbers and pack again: no build needed.",
+  "inputs": {},
+  "watches": {},
+  "modes": [],
+  "lever": {
+    "rate": 255,
+    "rest": 114
+  }
+}

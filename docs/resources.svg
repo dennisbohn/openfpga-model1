@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 926" width="1120" height="926" role="img" aria-label="FPGA resource budget: logic 98 percent built, 98 percent with the parts still to come; block RAM 98 percent built; DSP 35 percent built.">
+<title>FPGA resource budget</title>
+<style>
+  svg {
+    --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --base: #c3c2b7;
+    --frame: #2a78d6;
+    --cpu: #eb6834;
+    --io: #1baf7a;
+    --v2d: #eda100;
+    --tgp: #e87ba4;
+    --snd: #008300;
+    --v3d: #6250d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --base: #383835;
+      --frame: #3987e5;
+      --cpu: #d95926;
+      --io: #199e70;
+      --v2d: #c98500;
+      --tgp: #d55181;
+      --snd: #0ca30c;
+      --v3d: #9085e9;
+    }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .h { font-size: 20px; font-weight: 700; fill: var(--ink); }
+  .t { font-size: 13px; font-weight: 600; fill: var(--ink); }
+  .s { font-size: 12px; fill: var(--ink2); }
+  .v { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .m { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .f-frame { fill: var(--frame); }
+  .p-frame { fill: url(#h-frame); stroke: var(--frame); stroke-width: 1; }
+  .f-cpu { fill: var(--cpu); }
+  .p-cpu { fill: url(#h-cpu); stroke: var(--cpu); stroke-width: 1; }
+  .f-io { fill: var(--io); }
+  .p-io { fill: url(#h-io); stroke: var(--io); stroke-width: 1; }
+  .f-v2d { fill: var(--v2d); }
+  .p-v2d { fill: url(#h-v2d); stroke: var(--v2d); stroke-width: 1; }
+  .f-tgp { fill: var(--tgp); }
+  .p-tgp { fill: url(#h-tgp); stroke: var(--tgp); stroke-width: 1; }
+  .f-snd { fill: var(--snd); }
+  .p-snd { fill: url(#h-snd); stroke: var(--snd); stroke-width: 1; }
+  .f-v3d { fill: var(--v3d); }
+  .p-v3d { fill: url(#h-v3d); stroke: var(--v3d); stroke-width: 1; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .base { stroke: var(--base); stroke-width: 1; }
+  .limit { stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+<defs>
+  <pattern id="h-frame" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--frame)"/></pattern>
+  <pattern id="h-cpu" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--cpu)"/></pattern>
+  <pattern id="h-io" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--io)"/></pattern>
+  <pattern id="h-v2d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--v2d)"/></pattern>
+  <pattern id="h-tgp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--tgp)"/></pattern>
+  <pattern id="h-snd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--snd)"/></pattern>
+  <pattern id="h-v3d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="3" height="6" fill="var(--v3d)"/></pattern>
+</defs>
+<rect width="1120" height="926" fill="var(--surface)"/>
+<line x1="940.0" y1="502" x2="940.0" y2="870" class="grid"/>
+<line x1="836.7" y1="502" x2="836.7" y2="870" class="grid"/>
+<line x1="733.3" y1="502" x2="733.3" y2="870" class="grid"/>
+<line x1="630.0" y1="502" x2="630.0" y2="870" class="grid"/>
+<line x1="526.7" y1="502" x2="526.7" y2="870" class="grid"/>
+<line x1="423.3" y1="502" x2="423.3" y2="870" class="grid"/>
+<line x1="320.0" y1="502" x2="320.0" y2="870" class="base"/>
+<line x1="940.0" y1="168" x2="940.0" y2="434" class="grid"/>
+<line x1="785.0" y1="168" x2="785.0" y2="434" class="grid"/>
+<line x1="630.0" y1="168" x2="630.0" y2="434" class="grid"/>
+<line x1="475.0" y1="168" x2="475.0" y2="434" class="grid"/>
+<line x1="320.0" y1="168" x2="320.0" y2="434" class="base"/>
+<text x="40.0" y="40.0" class="h">FPGA resource budget</text>
+<text x="40.0" y="62.0" class="s">Sega Model 1 on the Analogue Pocket · Cyclone V 5CEBA4 · Quartus build of 2026-12-06</text>
+<rect x="40" y="84" width="12" height="12" rx="3" class="f-frame"/>
+<text x="58.0" y="94.5" class="s">Pocket frame, SDRAM</text>
+<rect x="205.60000000000002" y="84" width="12" height="12" rx="3" class="f-cpu"/>
+<text x="223.6" y="94.5" class="s">V60 (microprogrammed)</text>
+<rect x="384.0" y="84" width="12" height="12" rx="3" class="f-io"/>
+<text x="402.0" y="94.5" class="s">Bus, I/O board</text>
+<rect x="517.6" y="84" width="12" height="12" rx="3" class="f-v2d"/>
+<text x="535.6" y="94.5" class="s">2D layer</text>
+<rect x="612.8000000000001" y="84" width="12" height="12" rx="3" class="f-tgp"/>
+<text x="630.8" y="94.5" class="s">TGP</text>
+<rect x="676.0000000000001" y="84" width="12" height="12" rx="3" class="f-snd"/>
+<text x="694.0" y="94.5" class="s">Sound board</text>
+<rect x="790.4000000000001" y="84" width="12" height="12" rx="3" class="f-v3d"/>
+<text x="808.4" y="94.5" class="s">3D layer</text>
+<rect x="885.6000000000001" y="84" width="12" height="12" rx="3" class="p-v3d"/>
+<text x="903.6" y="94.5" class="s">hatched: not built yet, estimate</text>
+<text x="40.0" y="134.0" class="t">Share of capacity</text>
+<text x="320.0" y="156.0" class="m" text-anchor="middle">0 %</text>
+<text x="475.0" y="156.0" class="m" text-anchor="middle">25 %</text>
+<text x="630.0" y="156.0" class="m" text-anchor="middle">50 %</text>
+<text x="785.0" y="156.0" class="m" text-anchor="middle">75 %</text>
+<text x="940.0" y="156.0" class="m" text-anchor="middle">100 %</text>
+<text x="40.0" y="189.0" class="t">Logic</text>
+<text x="88.0" y="189.0" class="m">18,480 ALMs</text>
+<text x="308.0" y="211.0" class="s" text-anchor="end">built</text>
+<rect x="320.0" y="198.0" width="65.6" height="18" class="f-frame"><title>Pocket frame, SDRAM: 2,015 (11 %) · built</title></rect>
+<rect x="387.6" y="198.0" width="33.5" height="18" class="f-cpu"><title>V60 (microprogrammed): 1,057 (6 %) · built</title></rect>
+<rect x="423.1" y="198.0" width="45.9" height="18" class="f-io"><title>Bus, I/O board: 1,429 (8 %) · built</title></rect>
+<rect x="471.0" y="198.0" width="23.0" height="18" class="f-v2d"><title>2D layer: 744 (4 %) · built</title></rect>
+<rect x="496.0" y="198.0" width="82.5" height="18" class="f-tgp"><title>TGP: 2,519 (14 %) · built</title></rect>
+<rect x="580.5" y="198.0" width="153.8" height="18" class="f-snd"><title>Sound board: 4,645 (25 %) · built</title></rect>
+<path d="M736.3,198.0 H922.2 A4,4 0 0 1 926.2,202.0 V212.0 A4,4 0 0 1 922.2,216.0 H736.3 Z" class="f-v3d"><title>3D layer: 5,660 (31 %) · built</title></path>
+<text x="934.2" y="211.0" class="v">18,069 · 98 %</text>
+<text x="308.0" y="237.0" class="s" text-anchor="end">with what is still to come</text>
+<rect x="320.0" y="224.0" width="65.6" height="18" class="f-frame"><title>Pocket frame, SDRAM: 2,015 (11 %) · built and planned</title></rect>
+<rect x="387.6" y="224.0" width="33.5" height="18" class="f-cpu"><title>V60 (microprogrammed): 1,057 (6 %) · built and planned</title></rect>
+<rect x="423.1" y="224.0" width="45.9" height="18" class="f-io"><title>Bus, I/O board: 1,429 (8 %) · built and planned</title></rect>
+<rect x="471.0" y="224.0" width="23.0" height="18" class="f-v2d"><title>2D layer: 744 (4 %) · built and planned</title></rect>
+<rect x="496.0" y="224.0" width="82.5" height="18" class="f-tgp"><title>TGP: 2,519 (14 %) · built and planned</title></rect>
+<rect x="580.5" y="224.0" width="153.8" height="18" class="f-snd"><title>Sound board: 4,645 (25 %) · built and planned</title></rect>
+<path d="M736.3,224.0 H922.2 A4,4 0 0 1 926.2,228.0 V238.0 A4,4 0 0 1 922.2,242.0 H736.3 Z" class="f-v3d"><title>3D layer: 5,660 (31 %) · built and planned</title></path>
+<text x="934.2" y="237.0" class="v">18,069 · 98 %</text>
+<line x1="816.0" y1="194" x2="816.0" y2="246" class="limit"/>
+<text x="810.0" y="260.0" class="m" text-anchor="end">above ~80 % timing closure gets hard</text>
+<text x="40.0" y="287.0" class="t">Block RAM</text>
+<text x="118.4" y="287.0" class="m">308 M10K</text>
+<text x="308.0" y="309.0" class="s" text-anchor="end">built</text>
+<rect x="320.0" y="296.0" width="12.1" height="18" class="f-frame"><title>Pocket frame, SDRAM: 7 (2 %) · built</title></rect>
+<rect x="334.1" y="296.0" width="32.2" height="18" class="f-cpu"><title>V60 (microprogrammed): 17 (6 %) · built</title></rect>
+<rect x="368.3" y="296.0" width="24.2" height="18" class="f-io"><title>Bus, I/O board: 13 (4 %) · built</title></rect>
+<rect x="394.5" y="296.0" width="142.9" height="18" class="f-v2d"><title>2D layer: 72 (23 %) · built</title></rect>
+<rect x="539.4" y="296.0" width="22.2" height="18" class="f-tgp"><title>TGP: 12 (4 %) · built</title></rect>
+<rect x="563.6" y="296.0" width="165.1" height="18" class="f-snd"><title>Sound board: 83 (27 %) · built</title></rect>
+<path d="M730.6,296.0 H921.9 A4,4 0 0 1 925.9,300.0 V310.0 A4,4 0 0 1 921.9,314.0 H730.6 Z" class="f-v3d"><title>3D layer: 97 (31 %) · built</title></path>
+<text x="933.9" y="309.0" class="v">301 · 98 %</text>
+<text x="308.0" y="335.0" class="s" text-anchor="end">with what is still to come</text>
+<rect x="320.0" y="322.0" width="12.1" height="18" class="f-frame"><title>Pocket frame, SDRAM: 7 (2 %) · built and planned</title></rect>
+<rect x="334.1" y="322.0" width="32.2" height="18" class="f-cpu"><title>V60 (microprogrammed): 17 (6 %) · built and planned</title></rect>
+<rect x="368.3" y="322.0" width="24.2" height="18" class="f-io"><title>Bus, I/O board: 13 (4 %) · built and planned</title></rect>
+<rect x="394.5" y="322.0" width="142.9" height="18" class="f-v2d"><title>2D layer: 72 (23 %) · built and planned</title></rect>
+<rect x="539.4" y="322.0" width="22.2" height="18" class="f-tgp"><title>TGP: 12 (4 %) · built and planned</title></rect>
+<rect x="563.6" y="322.0" width="165.1" height="18" class="f-snd"><title>Sound board: 83 (27 %) · built and planned</title></rect>
+<path d="M730.6,322.0 H921.9 A4,4 0 0 1 925.9,326.0 V336.0 A4,4 0 0 1 921.9,340.0 H730.6 Z" class="f-v3d"><title>3D layer: 97 (31 %) · built and planned</title></path>
+<text x="933.9" y="335.0" class="v">301 · 98 %</text>
+<text x="40.0" y="371.0" class="t">DSP blocks</text>
+<text x="126.0" y="371.0" class="m">66</text>
+<text x="308.0" y="393.0" class="s" text-anchor="end">built</text>
+<rect x="320.0" y="380.0" width="45.0" height="18" class="f-frame"><title>Pocket frame, SDRAM: 5 (8 %) · built</title></rect>
+<rect x="367.0" y="380.0" width="26.2" height="18" class="f-cpu"><title>V60 (microprogrammed): 3 (5 %) · built</title></rect>
+<rect x="395.2" y="380.0" width="7.4" height="18" class="f-tgp"><title>TGP: 1 (2 %) · built</title></rect>
+<rect x="404.5" y="380.0" width="101.3" height="18" class="f-snd"><title>Sound board: 11 (17 %) · built</title></rect>
+<path d="M507.9,380.0 H532.1 A4,4 0 0 1 536.1,384.0 V394.0 A4,4 0 0 1 532.1,398.0 H507.9 Z" class="f-v3d"><title>3D layer: 3 (5 %) · built</title></path>
+<text x="544.1" y="393.0" class="v">23 · 35 %</text>
+<text x="308.0" y="419.0" class="s" text-anchor="end">with what is still to come</text>
+<rect x="320.0" y="406.0" width="45.0" height="18" class="f-frame"><title>Pocket frame, SDRAM: 5 (8 %) · built and planned</title></rect>
+<rect x="367.0" y="406.0" width="26.2" height="18" class="f-cpu"><title>V60 (microprogrammed): 3 (5 %) · built and planned</title></rect>
+<rect x="395.2" y="406.0" width="7.4" height="18" class="f-tgp"><title>TGP: 1 (2 %) · built and planned</title></rect>
+<rect x="404.5" y="406.0" width="101.3" height="18" class="f-snd"><title>Sound board: 11 (17 %) · built and planned</title></rect>
+<path d="M507.9,406.0 H532.1 A4,4 0 0 1 536.1,410.0 V420.0 A4,4 0 0 1 532.1,424.0 H507.9 Z" class="f-v3d"><title>3D layer: 3 (5 %) · built and planned</title></path>
+<text x="544.1" y="419.0" class="v">23 · 35 %</text>
+<text x="40.0" y="468.0" class="t">Logic per component</text>
+<text x="190.6" y="468.0" class="m">ALMs</text>
+<text x="320.0" y="490.0" class="m" text-anchor="middle">0</text>
+<text x="423.3" y="490.0" class="m" text-anchor="middle">1,000</text>
+<text x="526.7" y="490.0" class="m" text-anchor="middle">2,000</text>
+<text x="630.0" y="490.0" class="m" text-anchor="middle">3,000</text>
+<text x="733.3" y="490.0" class="m" text-anchor="middle">4,000</text>
+<text x="836.7" y="490.0" class="m" text-anchor="middle">5,000</text>
+<text x="940.0" y="490.0" class="m" text-anchor="middle">6,000</text>
+<text x="308.0" y="519.0" class="s" text-anchor="end">3D layer: walker, engines, sort, edges, row fill</text>
+<path d="M320.0,507.0 H850.8 A4,4 0 0 1 854.8,511.0 V519.0 A4,4 0 0 1 850.8,523.0 H320.0 Z" class="f-v3d"><title>3D layer: walker, engines, sort, edges, row fill: 5,175 ALMs</title></path>
+<text x="862.8" y="519.0" class="v">5,175</text>
+<text x="308.0" y="545.0" class="s" text-anchor="end">Sound board (68000, YM3438, 2 MultiPCM in one)</text>
+<path d="M320.0,533.0 H713.3 A4,4 0 0 1 717.3,537.0 V545.0 A4,4 0 0 1 713.3,549.0 H320.0 Z" class="f-snd"><title>Sound board (68000, YM3438, 2 MultiPCM in one): 3,845 ALMs</title></path>
+<text x="725.3" y="545.0" class="v">3,845</text>
+<text x="308.0" y="571.0" class="s" text-anchor="end">TGP (MB86233)</text>
+<path d="M320.0,559.0 H560.4 A4,4 0 0 1 564.4,563.0 V571.0 A4,4 0 0 1 560.4,575.0 H320.0 Z" class="f-tgp"><title>TGP (MB86233): 2,365 ALMs</title></path>
+<text x="572.4" y="571.0" class="v">2,365</text>
+<text x="308.0" y="597.0" class="s" text-anchor="end">Analogue frame (bridge, PLLs, video out)</text>
+<path d="M320.0,585.0 H436.7 A4,4 0 0 1 440.7,589.0 V597.0 A4,4 0 0 1 436.7,601.0 H320.0 Z" class="f-frame"><title>Analogue frame (bridge, PLLs, video out): 1,168 ALMs</title></path>
+<text x="448.7" y="597.0" class="v">1,168</text>
+<text x="308.0" y="623.0" class="s" text-anchor="end">V60</text>
+<path d="M320.0,611.0 H425.2 A4,4 0 0 1 429.2,615.0 V623.0 A4,4 0 0 1 425.2,627.0 H320.0 Z" class="f-cpu"><title>V60: 1,057 ALMs</title></path>
+<text x="437.2" y="623.0" class="v">1,057</text>
+<text x="308.0" y="649.0" class="s" text-anchor="end">Music board (Star Wars: Z80 part, MPEG decoder)</text>
+<path d="M320.0,637.0 H398.7 A4,4 0 0 1 402.7,641.0 V649.0 A4,4 0 0 1 398.7,653.0 H320.0 Z" class="f-snd"><title>Music board (Star Wars: Z80 part, MPEG decoder): 800 ALMs</title></path>
+<text x="410.7" y="649.0" class="v">800</text>
+<text x="308.0" y="675.0" class="s" text-anchor="end">2D layer with tile RAM, palette</text>
+<path d="M320.0,663.0 H392.9 A4,4 0 0 1 396.9,667.0 V675.0 A4,4 0 0 1 392.9,679.0 H320.0 Z" class="f-v2d"><title>2D layer with tile RAM, palette: 744 ALMs</title></path>
+<text x="404.9" y="675.0" class="v">744</text>
+<text x="308.0" y="701.0" class="s" text-anchor="end">I/O board (Z80, firmware)</text>
+<path d="M320.0,689.0 H392.1 A4,4 0 0 1 396.1,693.0 V701.0 A4,4 0 0 1 392.1,705.0 H320.0 Z" class="f-io"><title>I/O board (Z80, firmware): 736 ALMs</title></path>
+<text x="404.1" y="701.0" class="v">736</text>
+<text x="308.0" y="727.0" class="s" text-anchor="end">Bus, interrupts, memory arbiter</text>
+<path d="M320.0,715.0 H387.6 A4,4 0 0 1 391.6,719.0 V727.0 A4,4 0 0 1 387.6,731.0 H320.0 Z" class="f-io"><title>Bus, interrupts, memory arbiter: 693 ALMs</title></path>
+<text x="399.6" y="727.0" class="v">693</text>
+<text x="308.0" y="753.0" class="s" text-anchor="end">3D memory arbiter</text>
+<path d="M320.0,741.0 H366.1 A4,4 0 0 1 370.1,745.0 V753.0 A4,4 0 0 1 366.1,757.0 H320.0 Z" class="f-v3d"><title>3D memory arbiter: 485 ALMs</title></path>
+<text x="378.1" y="753.0" class="v">485</text>
+<text x="308.0" y="779.0" class="s" text-anchor="end">PSRAM controllers, ROM copy</text>
+<path d="M320.0,767.0 H356.5 A4,4 0 0 1 360.5,771.0 V779.0 A4,4 0 0 1 356.5,783.0 H320.0 Z" class="f-frame"><title>PSRAM controllers, ROM copy: 392 ALMs</title></path>
+<text x="368.5" y="779.0" class="v">392</text>
+<text x="308.0" y="805.0" class="s" text-anchor="end">Input rules (menu help, camera key), EEPROM fix</text>
+<path d="M320.0,793.0 H342.6 A4,4 0 0 1 346.6,797.0 V805.0 A4,4 0 0 1 342.6,809.0 H320.0 Z" class="f-frame"><title>Input rules (menu help, camera key), EEPROM fix: 257 ALMs</title></path>
+<text x="354.6" y="805.0" class="v">257</text>
+<text x="308.0" y="831.0" class="s" text-anchor="end">SDRAM controller</text>
+<path d="M320.0,819.0 H336.5 A4,4 0 0 1 340.5,823.0 V831.0 A4,4 0 0 1 336.5,835.0 H320.0 Z" class="f-frame"><title>SDRAM controller: 198 ALMs</title></path>
+<text x="348.5" y="831.0" class="v">198</text>
+<text x="308.0" y="857.0" class="s" text-anchor="end">TGP registers, RAM, FIFOs</text>
+<path d="M320.0,845.0 H331.9 A4,4 0 0 1 335.9,849.0 V857.0 A4,4 0 0 1 331.9,861.0 H320.0 Z" class="f-tgp"><title>TGP registers, RAM, FIFOs: 154 ALMs</title></path>
+<text x="343.9" y="857.0" class="v">154</text>
+<text x="40.0" y="902.0" class="s">Built numbers read by tools/make_budget_svg.py from the fitter report; estimates are listed in that file.</text>
+</svg>
