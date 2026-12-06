@@ -1,7 +1,5 @@
 #
 # The two PSRAM chips of the Model 1 core (rtl/m1/m1_pocket.sv, rtl/psram/psram_burst.sv).
-# Normal build only: the PSRAM test build (tools/build_psramtest.sh) leaves this file out and
-# brings core/psram_test.sdc.
 #
 # Each chip clock (cram0_clk, cram1_clk) is an output of the SDRAM PLL (pll_sdram, instance
 # pll_sd: counter 1 and 2, 11111 ps) forwarded through a DDIO register. All other cram pins are

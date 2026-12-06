@@ -710,9 +710,6 @@ module m1_pocket (
   assign p_rdata[0]  = c0_rd;
   assign cp_wtake    = !rom_done && c0_take;
 
-  // DIAGNOSTIC: before the system starts, one whole-chip pass of the PSRAM test build's tester
-  // (rtl/psram/psram_tester.sv: bursts, random lengths, single words; about a second) on
-  // PSRAM 1, the 3D layer's work area; then the chip is the 3D layer's. Again after reset_n low.
   // Before the system starts, PSRAM 1's words 100000-19FFFF (the 3D layer's colour RAM and light
   // parameters, g3d_mem) are written with zeros, as MAME starts with them: 10,240 bursts of 64
   // words, about 18 ms. Again after reset_n low.

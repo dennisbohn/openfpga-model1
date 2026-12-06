@@ -260,7 +260,7 @@ assign port_tran_sck_dir = 1'b0;    // clock direction can change
 assign port_tran_sd = 1'bz;
 assign port_tran_sd_dir = 1'b0;     // SD is input and not used
 
-// the PSRAMs (cram0, cram1) are driven below, by the Model 1 (3D layer) or the PSRAM test build;
+// the PSRAMs (cram0, cram1) are driven below, by the Model 1 (the 3D layer);
 // the SRAM is not used
 assign dbg_tx = 1'bZ;
 assign user1 = 1'bZ;
@@ -477,162 +477,6 @@ assign video_rgb_clock = clk_core_vid;
 assign video_rgb_clock_90 = clk_core_vid_90deg;
 assign video_skip = 0;
 
-`ifdef PSRAM_TEST
-
-// The PSRAM test build (rtl/psram/psram_test.sv, tools/build_psramtest.sh): both PSRAM chips
-// tested and the result on the screen; no Model 1, the SDRAM idle. The chip clocks are outputs
-// 1 and 2 of the clk_74a PLL (pll_cram: pll_sdram with two more outputs whose phase the test
-// moves at run time), each forwarded through a DDIO register whose high half is the
-// controller's clock enable. A/DQ come in through DDIO input registers on clk_74a.
-
-    wire            sdram_pll_locked, clk_sdram, clk_cram0, clk_cram1;
-    wire    [4:0]   cram_cntsel;
-    wire            cram_updn, cram_phase_en, cram_phase_done;
-    wire            cr0_ck_en, cr1_ck_en, cr0_dq_oe, cr1_dq_oe;
-    wire    [15:0]  cr0_dq_out, cr1_dq_out, cr0_dq_h, cr0_dq_l, cr1_dq_h, cr1_dq_l;
-
-    assign sdram_ready = 1'b1;
-    assign dram_a = 0;
-    assign dram_ba = 0;
-    assign dram_dq = {16{1'bZ}};
-    assign dram_dqm = 2'b11;
-    assign dram_cke = 0;
-    assign dram_ras_n = 1;
-    assign dram_cas_n = 1;
-    assign dram_we_n = 1;
-
-    assign sram_a = 0;
-    assign sram_dq = {16{1'bZ}};
-    assign sram_oe_n = 1;
-    assign sram_we_n = 1;
-    assign sram_ub_n = 1;
-    assign sram_lb_n = 1;
-
-// named pll_sd like the normal build's PLL, so that core_constraints.sdc finds its output 0
-pll_cram pll_sd (
-    .refclk         ( clk_74a ),
-    .rst            ( 1'b0 ),
-    .outclk_0       ( clk_sdram ),
-    .outclk_1       ( clk_cram0 ),
-    .outclk_2       ( clk_cram1 ),
-    .locked         ( sdram_pll_locked ),
-    .phase_en       ( cram_phase_en ),
-    .scanclk        ( clk_74a ),
-    .updn           ( cram_updn ),
-    .cntsel         ( cram_cntsel ),
-    .phase_done     ( cram_phase_done )
-);
-
-pin_ddio_clk dram_clk_ddio (
-    .datain_h       ( 1'b1 ),
-    .datain_l       ( 1'b0 ),
-    .outclock       ( clk_sdram ),
-    .dataout        ( dram_clk )
-);
-pin_ddio_clk cram0_clk_ddio (
-    .datain_h       ( cr0_ck_en ),
-    .datain_l       ( 1'b0 ),
-    .outclock       ( clk_cram0 ),
-    .dataout        ( cram0_clk )
-);
-pin_ddio_clk cram1_clk_ddio (
-    .datain_h       ( cr1_ck_en ),
-    .datain_l       ( 1'b0 ),
-    .outclock       ( clk_cram1 ),
-    .dataout        ( cram1_clk )
-);
-
-    assign cram0_dq = cr0_dq_oe ? cr0_dq_out : {16{1'bZ}};
-    assign cram1_dq = cr1_dq_oe ? cr1_dq_out : {16{1'bZ}};
-
-altddio_in #(
-    .intended_device_family ( "Cyclone V" ),
-    .invert_input_clocks    ( "OFF" ),
-    .lpm_hint               ( "UNUSED" ),
-    .lpm_type               ( "altddio_in" ),
-    .power_up_high          ( "OFF" ),
-    .width                  ( 16 )
-) cram0_dq_ddio (
-    .datain         ( cram0_dq ),
-    .inclock        ( clk_74a ),
-    .dataout_h      ( cr0_dq_h ),
-    .dataout_l      ( cr0_dq_l ),
-    .aclr           ( 1'b0 ),
-    .aset           ( 1'b0 ),
-    .inclocken      ( 1'b1 ),
-    .sclr           ( 1'b0 ),
-    .sset           ( 1'b0 )
-);
-altddio_in #(
-    .intended_device_family ( "Cyclone V" ),
-    .invert_input_clocks    ( "OFF" ),
-    .lpm_hint               ( "UNUSED" ),
-    .lpm_type               ( "altddio_in" ),
-    .power_up_high          ( "OFF" ),
-    .width                  ( 16 )
-) cram1_dq_ddio (
-    .datain         ( cram1_dq ),
-    .inclock        ( clk_74a ),
-    .dataout_h      ( cr1_dq_h ),
-    .dataout_l      ( cr1_dq_l ),
-    .aclr           ( 1'b0 ),
-    .aset           ( 1'b0 ),
-    .inclocken      ( 1'b1 ),
-    .sclr           ( 1'b0 ),
-    .sset           ( 1'b0 )
-);
-
-assign m1_bridge_rd_data = 32'd0;
-
-psram_test pt (
-    .clk            ( clk_74a ),
-    .reset_n        ( reset_n ),
-    .pll_locked     ( sdram_pll_locked ),
-    .cont1_key      ( cont1_key ),
-    .pll_cntsel     ( cram_cntsel ),
-    .pll_updn       ( cram_updn ),
-    .pll_phase_en   ( cram_phase_en ),
-    .pll_phase_done ( cram_phase_done ),
-    .cr0_ck_en      ( cr0_ck_en ),
-    .cr0_a          ( cram0_a ),
-    .cr0_dq_out     ( cr0_dq_out ),
-    .cr0_dq_oe      ( cr0_dq_oe ),
-    .cr0_dq_h       ( cr0_dq_h ),
-    .cr0_dq_l       ( cr0_dq_l ),
-    .cr0_adv_n      ( cram0_adv_n ),
-    .cr0_cre        ( cram0_cre ),
-    .cr0_ce0_n      ( cram0_ce0_n ),
-    .cr0_ce1_n      ( cram0_ce1_n ),
-    .cr0_oe_n       ( cram0_oe_n ),
-    .cr0_we_n       ( cram0_we_n ),
-    .cr0_ub_n       ( cram0_ub_n ),
-    .cr0_lb_n       ( cram0_lb_n ),
-    .cr1_ck_en      ( cr1_ck_en ),
-    .cr1_a          ( cram1_a ),
-    .cr1_dq_out     ( cr1_dq_out ),
-    .cr1_dq_oe      ( cr1_dq_oe ),
-    .cr1_dq_h       ( cr1_dq_h ),
-    .cr1_dq_l       ( cr1_dq_l ),
-    .cr1_adv_n      ( cram1_adv_n ),
-    .cr1_cre        ( cram1_cre ),
-    .cr1_ce0_n      ( cram1_ce0_n ),
-    .cr1_ce1_n      ( cram1_ce1_n ),
-    .cr1_oe_n       ( cram1_oe_n ),
-    .cr1_we_n       ( cram1_we_n ),
-    .cr1_ub_n       ( cram1_ub_n ),
-    .cr1_lb_n       ( cram1_lb_n ),
-    .clk_vid        ( clk_core_vid ),
-    .video_rgb      ( video_rgb ),
-    .video_de       ( video_de ),
-    .video_hs       ( video_hs ),
-    .video_vs       ( video_vs ),
-    .audio_mclk     ( audio_mclk ),
-    .audio_lrck     ( audio_lrck ),
-    .audio_dac      ( audio_dac )
-);
-
-`else
-
 // The Sega Model 1 (rtl/m1/m1_pocket.sv): the system, the SDRAM and the two PSRAMs behind it,
 // the image the APF loads, the picture and the buttons. Everything but the last stage of the
 // picture runs on clk_74a; the dots go out on 14.85 MHz, 632 x 408 in all, 57.6 Hz.
@@ -811,8 +655,6 @@ m1_pocket m1 (
     .audio_lrck         ( audio_lrck ),
     .audio_dac          ( audio_dac )
 );
-
-`endif
 
 ///////////////////////////////////////////////
 
