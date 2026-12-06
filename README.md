@@ -89,7 +89,6 @@ d-pad left = blue, d-pad right = yellow.
 - **Star Wars Arcade, reactor corridor:** the passage stutters. Its heaviest pictures need more geometry time
   than the game gives them, so not every picture can be shown. The original board was probably not smooth there
   either; MAME, which draws in zero time, is.
-- **Star Wars Arcade, jump to light speed:** one 3D picture comes a frame late.
 - **No link board:** Virtua Racing and Virtua Formula run with LINK ID = NO LINK only. There is no linked play,
   and CAR COLOR / CAR NUMBER in the test menu have no effect (the game colours the car only as link MASTER).
   SLAVE and LIVE wait for ever at NETWORK CHECKING.
