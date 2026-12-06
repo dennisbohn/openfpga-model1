@@ -2,6 +2,10 @@
 //
 // Sega Model 1 core for MiSTer FPGA
 //
+// Adapted in November 2026 from sim/sound/tb_multipcm_replay.cpp of alphanu1's sega-model1-mister
+// (https://github.com/alphanu1/sega-model1-mister, commit 0d062e0, GPL-3.0-or-later): the same bench,
+// with this core's shared MultiPCM pair (rtl/m1/m1_mpcm_pair.sv) in place of one m2_multipcm.
+//
 // ONE MULTIPCM, DRIVEN BY THE REFERENCE'S OWN REGISTER TRAFFIC.
 //
 // The full sound-board bench needs a 68000, a command stream and minutes of

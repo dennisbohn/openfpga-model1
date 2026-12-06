@@ -1,5 +1,7 @@
 -- Print every light parameter upload (display list command 6) and every mode word (command
 -- 7) the game issues, once per distinct content, up to frame LP_UNTIL (default 6000).
+-- The display list walk follows tools/mame_vr_drive.lua of alphanu1's sega-model1-mister
+-- (https://github.com/alphanu1/sega-model1-mister, GPL-3.0-or-later).
 local last = tonumber(os.getenv("LP_UNTIL") or "6000")
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local seen = {}
