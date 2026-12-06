@@ -22,7 +22,7 @@ in the core's memory (the layout in rtl/m1/m1_sys.sv's header):
              "half4" two bytes of every four (one of two 16-bit ROMs of a 32-bit bus)
     offset, length   the part of the file to load (default: all of it)
     shared   the data slot of core/data.json through which the file can also come loose from
-             Assets/model1/common (files that all Model 1 games share)
+             Assets/segamodel1/common (files that all Model 1 games share)
     optional true: the game starts without it ("fill" says what is there instead)
     alt      other CRC-32s that are taken as this file too (another dump of the same chip)
     in       the MAME zip the file is in, when not the game's own (model1io: the I/O board) - for messages
@@ -88,7 +88,13 @@ def pack(desc):
     # behind all that, for people and tools (the loader does not read it; tools/build_roms.py names what is
     # missing with it): "M1GN", the game's title and the files' names by CRC
     lf = chr(10)
-    text = lf + "M1GN" + lf + "game=" + desc.get("game", "") + lf + "".join(
+    # the save files the game needs (names as in its instance JSON below, sizes from core/data.json's slots 1 and 2): the
+    # plugin makes them empty where there are none, as the Pocket saves only into files it loaded ("savefile=" lines,
+    # 2026-12-06; the 9th character is no space, so older readers do not take them for file names)
+    slots = {d["id"]: d for d in json.load(open(os.path.join(ROOT, "core", "data.json")))["data"]["data_slots"]}
+    saves = "".join(f"savefile={slots[i]['size_maximum']} {desc.get('game', '')}.{slots[i]['extensions'][0]}" + lf
+                    for i in (1, 2))
+    text = lf + "M1GN" + lf + "game=" + desc.get("game", "") + lf + saves + "".join(
         f"{num(f['crc']):08x} {f['name']}  (MAME: {f.get('in', desc.get('set', '?'))}.zip)" + lf for f in desc["files"]) + "".join(
         f"alt {num(f['crc']):08x} {num(a):08x}" + lf for f in desc["files"] for a in f.get("alt", []))
     return (b"M1G2" + struct.pack("<II", len(e), num(desc.get("config", 0))) +
@@ -154,9 +160,9 @@ def main():
     with open(out, "wb") as o:
         o.write(m1g)
     print(f"{len(m1g)} bytes, {(len(m1g) - 12) // 32} entries, {out}")
-    # the instance JSON the Pocket's file browser shows (Assets/model1/Chainy.Model1/): which
-    # files of Assets/model1/common this game's data slots take (core/data.json). The saves are
-    # named here too (Saves/model1/common/<name>.eep, .sav): without their names the Pocket never
+    # the instance JSON the Pocket's file browser shows (Assets/segamodel1/Chainy.Model1/): which
+    # files of Assets/segamodel1/common this game's data slots take (core/data.json). The saves are
+    # named here too (Saves/segamodel1/common/<name>.eep, .sav): without their names the Pocket never
     # wrote a save of this core back (found 2026-11-22; jotego's arcade cores name them the same way).
     title = desc.get("game", game)
     inst = {"instance": {"magic": "APF_VER_1", "variant_select": {"id": 666, "select": False}, "data_path": "",

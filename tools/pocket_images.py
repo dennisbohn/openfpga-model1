@@ -3,7 +3,7 @@
 icon (36 x 36). The platform image is core/art/platform.png (the user's picture, 2026-12-05;
 sega-model-1.png in the project folder), the icon plain lettering for now.
 
-    tools/pocket_images.py      writes core/dist/platforms/_images/model1.bin and core/dist/icon.bin
+    tools/pocket_images.py      writes core/dist/platforms/_images/segamodel1.bin and core/dist/icon.bin
 
 Analogue's format: 2 bytes a pixel, the brightness in the first byte and 0 in the second, the
 picture turned 90 degrees counter-clockwise, the brightness stored inverted (255 is black).

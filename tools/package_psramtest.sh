@@ -23,7 +23,7 @@ for f in audio.json interact.json variants.json video.json; do
 done
 cp "$core/dist/icon.bin" "$out/Cores/$name/"
 cp "$root/build/psram/bitstream.rbf_r" "$out/Cores/$name/"
-cp "$core/dist/platforms/_images/model1.bin" "$out/Platforms/_images/psramtest.bin"
+cp "$core/dist/platforms/_images/segamodel1.bin" "$out/Platforms/_images/psramtest.bin"
 
 python - "$out" "$name" <<'EOF'
 import json, os, sys

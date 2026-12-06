@@ -42,7 +42,7 @@ board. See [How this core was made](#how-this-core-was-made) and [How the core w
 The core does not load MAME ZIPs directly. Each game is one file, `<game>.bin`, which is built once from your
 MAME sets. No ROMs are included in this core.
 
-1. Copy your MAME ZIPs to `Assets/model1/common/` on the SD card: the game's set and the sets in the table at the
+1. Copy your MAME ZIPs to `Assets/segamodel1/common/` on the SD card: the game's set and the sets in the table at the
    top (`model1io.zip`, for Wing War `model1io2.zip`; for Virtua Formula also `vr.zip`).
 2. Run the [**Sega Model 1 ROMs**](https://github.com/dennisbohn/pocket-plugin-model1) plugin in
    [pupdate](https://github.com/mattpannella/pupdate) or in Pocket Sync. To add it:
@@ -53,8 +53,18 @@ MAME sets. No ROMs are included in this core.
 
 The plugin finds every file by its CRC, so merged, split and non-merged sets all work and file names do not
 matter. It checks the result and never writes an incomplete file. If something is missing, it names the file,
-its CRC and the ZIP it normally comes in. A command-line version with the same logic is in the plugin repository.
-<!-- TODO: the plugin should also create the empty save files, so an update cannot overwrite saves -->
+its CRC and the ZIP it normally comes in. It also makes each game's empty save files, which the Pocket needs before
+it can save; existing saves are never touched.
+
+**Without the plugin:** `build_roms.py` (in the release; Python 3.8 or newer, nothing else to install) does the same
+on a PC. With the card in a card reader and the ZIPs in `Assets/segamodel1/common/`:
+
+```
+python build_roms.py <SD card>/Assets/segamodel1/common
+```
+
+`python build_roms.py --help` shows the options (other places to look for ROM files, one game only, replacing
+differing images).
 
 ## Controls
 
@@ -160,6 +170,9 @@ work step by step, in a fraction of the space.
 - **GuardianSoul**, openFPGA PlayStation core: the PSRAM burst-mode configuration that the PSRAM controller here
   follows (MIT)
 - **Analogue**: the openFPGA core template and documentation
+- **mmnbass**, [openfpga-System32](https://github.com/mmnbass/openfpga-System32): the idea of building the game
+  files from MAME sets with a pupdate / Pocket Sync plugin and a Python script (`build_roms.py` here is a script
+  of its own)
 - Written with **Claude** (Anthropic)
 
 The V60 CPU, the 68000 and Z80 of the sound and I/O boards, the 3D pipeline and the PSRAM controller are new

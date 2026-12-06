@@ -3,14 +3,14 @@
         "magic": "APF_VER_1",
         "metadata": {
             "platform_ids": [
-                "model1"
+                "segamodel1"
             ],
             "shortname": "Model1",
             "description": "Sega Model 1 arcade board: Virtua Racing, Virtua Formula, Virtua Fighter, Star Wars Arcade, Wing War",
             "author": "Chainy",
             "url": "https://github.com/dennisbohn/openfpga-model1",
-            "version": "0.1.0",
-            "date_release": "2026-11-15"
+            "version": "1.0.0",
+            "date_release": "2026-12-06"
         },
         "framework": {
             "target_product": "Analogue Pocket",

@@ -16,7 +16,7 @@ import json
 import os
 import sys
 
-PLATFORM = "model1"
+PLATFORM = "segamodel1"
 
 
 def main():
