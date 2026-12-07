@@ -110,9 +110,11 @@ Most of the real work behind it was done by other people:
   started from and still takes parts from;
 - the authors of the other projects listed under [Credits](#credits).
 
-**I do not own an original Model 1 board.** Nothing in this core was compared with real hardware. Everything was
-checked against MAME: CPU traces in lockstep with MAME, recorded MAME sessions replayed frame by frame, and pictures
-compared dot for dot with MAME's. Where MAME is wrong, this core is most likely wrong in the same way.
+**I do not own an original Model 1 board.** Most of the checking was done against MAME: CPU traces in lockstep with
+MAME, recorded MAME sessions replayed frame by frame, and pictures compared dot for dot with MAME's. Where something
+looked odd, such as a graphics glitch, I looked at videos of real machines online to see whether the original shows it
+too. That is as close to real hardware as this core has come. Where MAME is wrong and no video shows it, this core is
+most likely wrong in the same way.
 
 ## How the core works
 
