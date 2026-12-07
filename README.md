@@ -112,9 +112,9 @@ Most of the real work behind it was done by other people:
 
 **I do not own an original Model 1 board.** Most of the checking was done against MAME: CPU traces in lockstep with
 MAME, recorded MAME sessions replayed frame by frame, and pictures compared dot for dot with MAME's. Where something
-looked odd, such as a graphics glitch, I looked at videos of real machines online to see whether the original shows it
-too. That is as close to real hardware as this core has come. Where MAME is wrong and no video shows it, this core is
-most likely wrong in the same way.
+looked odd, such as a graphics glitch, I looked at videos of real machines online (see [Credits](#credits)) to see
+whether the original shows it too. That is as close to real hardware as this core has come. Where MAME is wrong and
+no video shows it, this core is most likely wrong in the same way.
 
 ## How the core works
 
@@ -171,6 +171,9 @@ work step by step, in a fraction of the space.
 - **mmnbass**, [openfpga-System32](https://github.com/mmnbass/openfpga-System32): the idea of building the game
   files from MAME sets with a pupdate / Pocket Sync plugin and a Python script (`build_roms.py` here is a script
   of its own)
+- The YouTube channels [@segamodelking2307](https://www.youtube.com/@segamodelking2307) and
+  [@retromuel](https://www.youtube.com/@retromuel): recordings of real Model 1 machines, used to check whether
+  graphics glitches seen in the core also appear on the original
 - Written with **Claude** (Anthropic)
 
 The V60 CPU, the 68000 and Z80 of the sound and I/O boards, the 3D pipeline and the PSRAM controller are new
