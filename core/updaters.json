@@ -1,0 +1,4 @@
+{
+    "plugins": ["https://github.com/dennisbohn/pocket-plugin-model1"],
+    "declare_ai": ["Claude"]
+}

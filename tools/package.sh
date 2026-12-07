@@ -1,6 +1,8 @@
 #!/bin/sh
 # Assemble the SD card layout in build/sdcard/ from core/:
-#   Cores/Chainy.Model1/              core JSONs, bitstream.rbf_r, icon.bin, info.txt
+#   Cores/Chainy.Model1/              core JSONs, bitstream.rbf_r, icon.bin, info.txt, updaters.json (the
+#                                     plugin that builds the game files, which pupdate offers when the core
+#                                     is first installed, and the AI tools the core was built with)
 #   Platforms/segamodel1.json             platform definition
 #   Platforms/_images/segamodel1.bin      platform image
 #   Assets/segamodel1/Chainy.Model1/      per game "<name>.json" (what the file browser shows: which files the
@@ -34,7 +36,7 @@ done
 
 rm -rf "$out"
 mkdir -p "$out/Cores/$name" "$out/Platforms/_images" "$out/Assets/segamodel1/$name" "$out/Assets/segamodel1/common"
-for f in audio.json core.json data.json input.json interact.json variants.json video.json info.txt; do
+for f in audio.json core.json data.json input.json interact.json variants.json video.json info.txt updaters.json; do
     cp "$core/$f" "$out/Cores/$name/"
 done
 cp "$core/dist/icon.bin" "$out/Cores/$name/"
