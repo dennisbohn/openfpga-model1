@@ -782,6 +782,8 @@ set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_sndrom.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_inlayer.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_lever.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_testkey.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_savesize.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_image.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_cheat.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_log.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../../../rtl/m1/m1_sys.sv

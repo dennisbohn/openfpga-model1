@@ -15,7 +15,7 @@ mkdir -p "$t"
 python tools/geo_ucode.py > /dev/null && python tools/g3d_sortedge_ucode.py > /dev/null
 for f in geo_um.mem geo_rf.mem geo_um0.mem geo_um1.mem geo_um2.mem geo_um3.mem g3d_div255.mem; do cp build/geo/$f core/src/fpga/$f; done
 cp rtl/g3d/g3d_sortedge_ucode.mem core/src/fpga/
-python tools/mpeg_hw.py rtl > /dev/null && cp rtl/dsb/mpeg_tab.mem core/src/fpga/
+cp rtl/dsb/mpeg_tab.mem core/src/fpga/     # (made by tools/mpeg_hw.py, which needs MAME's mpeg_audio.cpp)
 for f in um0.mem um1.mem um2.mem um3.mem optab.mem rf.mem; do cp rtl/v60u/$f core/src/fpga/$f; done
 for f in m68u_um0.mem m68u_um1.mem m68u_um2.mem m68u_um3.mem m68u_dtab.mem m68u_sync.mem; do cp rtl/m68u/$f core/src/fpga/$f; done
 for f in core/src/fpga/*; do

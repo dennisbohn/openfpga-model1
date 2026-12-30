@@ -3,8 +3,9 @@
 JSON) of every Model 1 core folder (Cores/Chainy.Model1*) against that core's data.json, by the rules of Analogue's
 data.json / instance JSON docs (read 2026-11-22):
 
-  - a nonvolatile slot is written back on Quit / power off / sleep ONLY into the file it was loaded from, with the
-    size it had when loaded (the core's size table) - so the file must exist where the Pocket looks for it;
+  - a nonvolatile slot is written back on Quit / power off / sleep with the size in the core's size table. Core 1.0.0
+    left the table as the Pocket filled it, so the file had to exist; from 1.1.0 on the core enters the sizes itself
+    (rtl/m1/m1_savesize.sv) and the Pocket makes a missing file;
   - parameter bit 2 set: the name is cloned from slot 0 (the instance JSON, in the core's folder) - not what we
     want; bit 2 clear: the name the instance JSON gives; bit 1 clear: Saves/<platform>/common, set: the core's folder;
   - a file larger than size_maximum is not loaded.
@@ -28,6 +29,8 @@ def main():
         return 1
     for core in cores:
         data = json.load(open(os.path.join(card, "Cores", core, "data.json"), encoding="utf-8"))
+        meta = json.load(open(os.path.join(card, "Cores", core, "core.json"), encoding="utf-8"))["core"]["metadata"]
+        makes_saves = tuple(int(x) for x in meta["version"].split(".")[:2]) >= (1, 1)
         slots = {s["id"]: s for s in data["data"]["data_slots"]}
         nv = {i: s for i, s in slots.items() if s.get("nonvolatile")}
         print(f"== {core}: nonvolatile slots " + ", ".join(f"{i} {s['name']} ({s['parameters']})" for i, s in nv.items()))
@@ -57,6 +60,9 @@ def main():
                 folder = core if p & 0x2 else "common"
                 top = "Saves" if s.get("nonvolatile") else "Assets"
                 path = os.path.join(card, top, PLATFORM, folder, name)
+                if not os.path.exists(path) and s.get("nonvolatile") and makes_saves:
+                    notes.append(f"{s['name']} -> {top}/{PLATFORM}/{folder}/{name} (made at the first Quit)")
+                    continue
                 if not os.path.exists(path):
                     notes.append(f"PROBLEM: slot {i} file missing: {top}/{PLATFORM}/{folder}/{name}")
                     continue

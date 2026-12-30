@@ -189,7 +189,10 @@ module g3d_sortedge #(
   logic [4:0]  sq_n;                                 // spans in the queue
   logic        e_wr;                                 // the emitter wants to write a block
   logic [23:0] e_addr;
-  wire         ej_free = sq_n != 5'd16;              // the span queue can take a span
+  // (a register of its own, worked out with the count, since 2026-12-30: count -> comparison -> stall -> done_x ->
+  // rb's read address was the Pocket build's slowest path)
+  logic        sq_full;                              // sq_n == 16
+  wire         ej_free = !sq_full;                   // the span queue can take a span
 
   // ================================================================== sort: reads and writes
   // The reader asks for two single reads a record (w0, w1) of a segment, or for the lines of
@@ -301,6 +304,7 @@ module g3d_sortedge #(
 
   logic [44:0] uw, ux;                               // fetched word; executing word
   logic [3:0]  x_tt;                                 // ux's condition over {n, z}: x_ok = x_tt[{fl_n, fl_z}]
+  logic        x_s32 = 1'b1, x_s31 = 1'b0;           // ux's result is the adder's, whole / wrapped to 32 bits
   logic [9:0]  pc_f, raddr, link;
   logic        fl_n, fl_z;                           // flags
   logic        stall;
@@ -358,6 +362,11 @@ module g3d_sortedge #(
   wire       x_setf = ux[38];
   wire [5:0] x_spec = ux[44:39];
   // (the condition is decoded with the fetch: one level less from the flags to stall)
+  // A CONDITION ONLY GATES THE REGISTER WRITE (2026-12-30, for the Pocket build's timing; nothing changes for the
+  // microprogram). A word with a condition has no special function and sets no flags: x_ok is 1 for every word
+  // that does (one that reads a quotient waits for it, its condition true or not). So the stall, the memory's request and the special functions do not look
+  // at it - from the flags through them into g3d_mem's address was the slowest path of e27n's seeds 17 and 1.
+  // tools/g3d_sortedge_ucode.py refuses other words, and the simulation stops at one.
   wire       x_ok   = x_tt[{fl_n, fl_z}];
   function automatic logic [3:0] cond_tt(input logic [44:0] w);
     for (int i = 0; i < 4; i++)
@@ -377,7 +386,9 @@ module g3d_sortedge #(
   logic [3:0]  rb_ra;                                // the MLAB's read address
   logic        done_x;
   wire  [4:0]  f_rb = uw[29:25];
-  wire  [5:0]  f_xs = done_x ? x_spec : 6'd0;
+  // THE WORDS THAT NEVER WAIT do not look at the stall either (2026-12-30, the same): SCAN, QD, PS1DEC, PS2INC and
+  // the histogram's (HRD, HRDS, HWR, HWRD, HWA) - no quotient, no queue word, no memory in them (checked likewise).
+  wire  [5:0]  f_xs = x_spec;
   wire  [1:0]  ps1_n = (f_xs == SP_QD) ? pmin : (f_xs == SP_PS1DEC) ? ps1 - 2'd1 : ps1;
   wire  [1:0]  ps2_n = (f_xs == SP_QD) ? pmin : (f_xs == SP_PS2INC) ? ps2 + 2'd1 : ps2;
   logic [2:0]  widx_n;
@@ -427,10 +438,10 @@ module g3d_sortedge #(
   logic [9:0]  h_ra;
   always_comb begin
     h_ra = h_last;
-    if (done_x && (x_spec == SP_HRD || x_spec == SP_HWRD)) h_ra = {kk, kbyte};
-    if (done_x && x_spec == SP_HRDS) h_ra = {pk, ra_v[7:0]};
+    if (x_spec == SP_HRD || x_spec == SP_HWRD) h_ra = {kk, kbyte};
+    if (x_spec == SP_HRDS) h_ra = {pk, ra_v[7:0]};
   end
-  wire        h_we = !eng_rst && done_x && (x_spec == SP_HWR || x_spec == SP_HWRD || x_spec == SP_HWA);
+  wire        h_we = !eng_rst && (x_spec == SP_HWR || x_spec == SP_HWRD || x_spec == SP_HWA);
   wire  [9:0] h_wa = (x_spec == SP_HWA) ? ra_v[9:0] : h_last;
   logic [14:0] h_wd;
   always @(posedge clk) begin
@@ -505,8 +516,9 @@ module g3d_sortedge #(
   end
 
   // the ALU
-  logic [33:0] ax, bx, res;
   logic        cin;
+  logic [33:0] ax, bx, res;
+  wire  [33:0] sum = ax + bx + 34'(cin);
   // transformed_key of the model: -0 counts as +0, positive floats inverted, negatives kept
   // THE KEY COMES FROM THE REGISTER FILE ITSELF (2026-12-04, for the Pocket build's timing; the value is the
   // same). The microprogram's one TKEY word takes a register as its B, and tools/g3d_sortedge_ucode.py refuses
@@ -540,10 +552,25 @@ module g3d_sortedge #(
       3'd4:    res = {ra_v[32], ra_v[32], ra_v[32:1]};
       3'd5:    res = {ra_v[32], ra_v} & {bv[32], bv};
       3'd7:    res = {2'b00, tkey};
-      default: res = ax + bx + 34'(cin);
+      default: res = sum;
     endcase
   end
-  wire [32:0] wres = x_wrap ? {res[31], res[31:0]} : res[32:0];
+  // THE RESULT'S TOP BIT IN ONE STEP (2026-12-30, for the Pocket build's timing; the value is the same): it comes
+  // last out of the adder, and the choice of the result and the wrap behind it, one after the other, ended a
+  // build's second slowest path (e26n, seed 17, from the record buffer). Both choices are decoded with the fetch.
+  wire        o32  = (x_aop == 3'd4) ? ra_v[32] : (x_aop == 3'd7) ? (x_wrap && tkey[31])
+                   : x_wrap ? (ra_v[31] && bv[31]) : (ra_v[32] && bv[32]);
+  wire [32:0] wres = {(x_s32 && sum[32]) || (x_s31 && sum[31]) || (!x_s32 && !x_s31 && o32), res[31:0]};
+  function automatic logic adds(input logic [2:0] aop);
+    return !(aop == 3'd4 || aop == 3'd5 || aop == 3'd7);
+  endfunction
+`ifndef ALTERA_RESERVED_QIS
+  always @(posedge clk)
+    if (!rst_q && (wres[32] != (x_wrap ? res[31] : res[32]) || x_s32 != (adds(x_aop) && !x_wrap) || x_s31 != (adds(x_aop) && x_wrap))) begin
+      $display("g3d_sortedge: the result's top bit %b of the word before %0d is not the general one", wres[32], pc_f);
+      $stop;
+    end
+`endif
   // WHAT LEAVES THE ALU'S NEIGHBOURHOOD TAKES B ITSELF (2026-12-04, for the Pocket build's timing; the values
   // are the same). The read counter, the group table's address and the pass's digit sit at the memory's side
   // of this module, and the words that set them (RDNR, RDNL, GTA, PKSET) only pass their B through the ALU: a
@@ -567,8 +594,23 @@ module g3d_sortedge #(
   wire        r_z  = (x_aop == 3'd2 || x_aop == 3'd3) ? (ra_v == bv)
                    : (x_aop == 3'd0 || x_aop == 3'd6) ? (bv == 0)
                    : (x_aop == 3'd4) ? (ra_v[32:1] == 0) : ((ra_v & bv) == 0);
-  assign h_wd = (x_spec == SP_HWA) ? 15'd0 : wres[14:0];        // HWA clears
-  assign mwr = bmode && !eng_rst && x_ok && x_spec == SP_MWR;
+  // THE HISTOGRAM'S WORD IS MADE BESIDE THE ALU (2026-12-30, for the Pocket build's timing; the value is the
+  // same): HWA clears; HWR and HWRD write a count plus one (A = ONE, B = hq) or a register (B = SUM). Through
+  // the ALU - its key transformation, the result's selection - the way into the block RAM was a build's slowest
+  // (e24n, seed 7). tools/g3d_sortedge_ucode.py refuses any other form, and the simulation stops at one.
+  assign h_wd = (x_spec == SP_HWA) ? 15'd0 : (x_bsrc == 2'd0) ? rb_v[14:0] : hq + 15'd1;
+`ifndef ALTERA_RESERVED_QIS
+  int h_words = 0;                                   // (how often a test wrote it)
+  always @(posedge clk) if (h_we) begin
+    h_words <= h_words + 1;
+    if (x_spec != SP_HWA && h_wd != wres[14:0]) begin
+      $display("g3d_sortedge: the word before %0d writes %h into the histogram, its result is %h", pc_f, h_wd, wres[14:0]);
+      $stop;
+    end
+  end
+  final $display("g3d_sortedge: %0d histogram words written", h_words);
+`endif
+  assign mwr = bmode && !eng_rst && x_spec == SP_MWR;
   assign mwr_addr = ra_v[23:0];
   assign mwr_data = bv[31:0];
 
@@ -607,27 +649,25 @@ module g3d_sortedge #(
   always_comb begin
     stall = 1'b0;
     stall_pm = 1'b0;
-    if (x_ok) begin
-      if (rd_div || is_div) stall = dv_busy || dv_fin || dv_fin2;   // (q, r: pre-selected a clock later)
-      if (bmode && x_bsrc == 2'd2 && bq_cnt == 0) stall = 1'b1;   // the queue is empty
+    if (rd_div || is_div) stall = dv_busy || dv_fin || dv_fin2;   // (q, r: pre-selected a clock later)
+    if (bmode && x_bsrc == 2'd2 && bq_cnt == 0) stall = 1'b1;   // the queue is empty
+    case (x_spec)
+      SP_WAITREC:      stall = !rec_ok;
+      SP_SPAN:         stall = !ej_free;
+      SP_LNW:          stall = ln_run;
+      SP_MWR:          if (!m_ready) stall = 1'b1;
+      SP_QDRAIN:       stall = !drain_ok;
+      default: ;
+    endcase
+    // the same for a word that takes its B from pm (so not from the queue), which is no MWR and no WAITREC
+    if (x_pm) begin
+      if (rd_div || is_div) stall_pm = dv_busy || dv_fin || dv_fin2;
       case (x_spec)
-        SP_WAITREC:      stall = !rec_ok;
-        SP_SPAN:         stall = !ej_free;
-        SP_LNW:          stall = ln_run;
-        SP_MWR:          if (!m_ready) stall = 1'b1;
-        SP_QDRAIN:       stall = !drain_ok;
+        SP_SPAN:       stall_pm = !ej_free;
+        SP_LNW:        stall_pm = ln_run;
+        SP_QDRAIN:     stall_pm = !drain_ok;
         default: ;
       endcase
-      // the same for a word that takes its B from pm (so not from the queue), which is no MWR and no WAITREC
-      if (x_pm) begin
-        if (rd_div || is_div) stall_pm = dv_busy || dv_fin || dv_fin2;
-        case (x_spec)
-          SP_SPAN:       stall_pm = !ej_free;
-          SP_LNW:        stall_pm = ln_run;
-          SP_QDRAIN:     stall_pm = !drain_ok;
-          default: ;
-        endcase
-      end
     end
   end
 `ifndef ALTERA_RESERVED_QIS
@@ -646,7 +686,17 @@ module g3d_sortedge #(
     end
   end
 `endif
-  assign done_x = !stall && x_ok;                    // the executing word takes effect
+  assign done_x = !stall;                            // the executing word takes effect (its register write: with x_ok)
+`ifndef ALTERA_RESERVED_QIS
+  wire x_nowait = x_spec == SP_SCAN || x_spec == SP_QD || x_spec == SP_PS1DEC || x_spec == SP_PS2INC || x_spec == SP_HRD
+                  || x_spec == SP_HRDS || x_spec == SP_HWR || x_spec == SP_HWRD || x_spec == SP_HWA;
+  always @(posedge clk) if (!eng_rst) begin
+    if (!x_ok && (x_spec != 6'd0 || x_setf || (stall && !rd_div))) begin
+      $display("g3d_sortedge: the word before %0d has a condition and does more than write a register", pc_f); $stop;
+    end
+    if (x_nowait && stall) begin $display("g3d_sortedge: the word before %0d waits and should never", pc_f); $stop; end
+  end
+`endif
   wire emits_x = !eng_rst && !bmode && done_x && x_spec == SP_SPAN && sp_emit;
   wire emits_l = ln_out && ej_free;
   wire emits   = emits_x || emits_l;
@@ -654,7 +704,7 @@ module g3d_sortedge #(
   assign gt_addr = bmode ? gta : cur_g[5:0];
 
   always @(posedge clk)
-    if (!eng_rst && done_x && x_rd != 0) begin
+    if (!eng_rst && done_x && x_ok && x_rd != 0) begin
       rfa[x_rd] <= wres;
       rfb[x_rd] <= wres;
     end
@@ -666,9 +716,14 @@ module g3d_sortedge #(
   wire signed [15:0] ep_c = ra_v[15:0], ep_t = rb_v[15:0];     // EPD: CURY, TGT
 
   always_ff @(posedge clk) begin
-    if (!stall) begin ux <= uw; x_tt <= cond_tt(uw); end
+    if (!stall) begin
+      ux <= uw;
+      x_tt <= cond_tt(uw);
+      x_s32 <= adds(uw[32:30]) && !uw[37];
+      x_s31 <= adds(uw[32:30]) && uw[37];
+    end
     if (gwait != 0) gwait <= gwait - 1'd1;
-    if (!eng_rst && !bmode && x_spec == SP_WAITREC && x_ok && sv[ws] && srdy[ws] && (!gv || sg[ws] != cur_g)) begin
+    if (!eng_rst && !bmode && x_spec == SP_WAITREC && sv[ws] && srdy[ws] && (!gv || sg[ws] != cur_g)) begin
       cur_g <= sg[ws];                               // a new group: its entry is read
       gv <= 1'b1;
       gwait <= 2'd2;
@@ -678,6 +733,35 @@ module g3d_sortedge #(
       q_r <= dv_q;
       if (dv_dst == 2'd1) sl1 <= dv_q;
       if (dv_dst == 2'd2) sl2 <= dv_q;
+    end
+    if (!eng_rst) begin                              // (words that never wait)
+      ps1 <= ps1_n;
+      ps2 <= ps2_n;
+    end
+    if (!eng_rst && x_spec == SP_SCAN) begin
+      if (sc_k == 0) begin
+        pa <= rbq;
+        nd <= 2'd1;
+        ymin <= sc_y;
+        ymax <= sc_y;
+        ymaxc <= (sc_y > cy2) ? cy2 : sc_y;
+        pmin <= 2'd0;
+      end else begin
+        if (rbq != pa) begin
+          if (nd == 2'd1) begin
+            pb <= rbq;
+            nd <= 2'd2;
+          end else if (nd == 2'd2 && rbq != pb) nd <= 2'd3;
+        end
+        if (sc_y < $signed(ymin)) begin
+          ymin <= sc_y;
+          pmin <= sc_k;
+        end
+        if (sc_y > $signed(ymax)) begin
+          ymax <= sc_y;
+          ymaxc <= (sc_y > cy2) ? cy2 : sc_y;
+        end
+      end
     end
     if (!eng_rst && done_x) begin
       if (x_setf) begin
@@ -695,38 +779,10 @@ module g3d_sortedge #(
           dv_dst <= (x_spec == SP_DIV1) ? 2'd1 : (x_spec == SP_DIV2) ? 2'd2 : 2'd0;
         SP_SPAN: yr <= yr + 1'd1;
         SP_YR: yr <= wres[8:0];
-        SP_SCAN:
-          if (sc_k == 0) begin
-            pa <= rbq;
-            nd <= 2'd1;
-            ymin <= sc_y;
-            ymax <= sc_y;
-            ymaxc <= (sc_y > cy2) ? cy2 : sc_y;
-            pmin <= 2'd0;
-          end else begin
-            if (rbq != pa) begin
-              if (nd == 2'd1) begin
-                pb <= rbq;
-                nd <= 2'd2;
-              end else if (nd == 2'd2 && rbq != pb) nd <= 2'd3;
-            end
-            if (sc_y < $signed(ymin)) begin
-              ymin <= sc_y;
-              pmin <= sc_k;
-            end
-            if (sc_y > $signed(ymax)) begin
-              ymax <= sc_y;
-              ymaxc <= (sc_y > cy2) ? cy2 : sc_y;
-            end
-          end
         SP_QD: begin                                 // line, one row, outside, outline
           key <= (nd == 2'd2) ? 2'd0 : (ymin == ymax) ? 2'd1
                : ($signed(ymin) > cy2 || $signed(ymax) <= cy1) ? 2'd2 : 2'd3;
-          ps1 <= pmin;
-          ps2 <= pmin;
         end
-        SP_PS1DEC: ps1 <= ps1 - 1'd1;
-        SP_PS2INC: ps2 <= ps2 + 1'd1;
         SP_KIND: kind <= fl_z ? 2'd0 : fl_n ? 2'd1 : 2'd2;   // both sides, left, right
         SP_EPD: begin                                // below the view, above it, entering it, in it
           key <= (ep_c > cy2) ? 2'd0 : (ep_t <= cy1) ? 2'd1 : (ep_c < cy1) ? 2'd2 : 2'd3;
@@ -757,6 +813,8 @@ module g3d_sortedge #(
       ln_run <= 1'b0;
       ux <= '0;
       x_tt <= 4'b1111;                               // (ux = 0: no condition)
+      x_s32 <= 1'b1;                                 // (and the adder's result)
+      x_s31 <= 1'b0;
       fl_n <= 1'b0;
       fl_z <= 1'b0;
       gwait <= '0;
@@ -834,6 +892,7 @@ module g3d_sortedge #(
     if (emits) sq_wp <= sq_wp + 1'd1;
     if (sq_pop) sq_rp <= sq_rp + 1'd1;
     sq_n <= sq_n + (emits ? 5'd1 : 5'd0) - (sq_pop ? 5'd1 : 5'd0);
+    sq_full <= !sq_pop && (sq_full || (emits && sq_n == 5'd15));   // (a full queue takes none: emits needs ej_free)
     emits_d <= emits;
     emits_dd <= emits_d;
     sq_vis <= sq_vis + (emits_dd ? 5'd1 : 5'd0) - (sq_pop ? 5'd1 : 5'd0);
@@ -841,11 +900,20 @@ module g3d_sortedge #(
       sq_wp <= '0;
       sq_rp <= '0;
       sq_n <= '0;
+      sq_full <= 1'b0;
       sq_vis <= '0;
       emits_d <= 1'b0;
       emits_dd <= 1'b0;
     end
   end
+`ifndef ALTERA_RESERVED_QIS
+  int full_clks = 0;                                 // (how often a test filled the queue)
+  always @(posedge clk) if (!rst_q) begin
+    if (sq_full != (sq_n == 5'd16)) begin $display("g3d_sortedge: sq_full %b with %0d spans", sq_full, sq_n); $stop; end
+    if (sq_full) full_clks <= full_clks + 1;
+  end
+  final $display("g3d_sortedge: the span queue was full for %0d clocks", full_clks);
+`endif
   assign {ej_layer, ej_y, ej_a, ej_b, ej_col, ej_half, ej_moire} = sq_q;
   assign ej_v = (sq_vis != 0);
 

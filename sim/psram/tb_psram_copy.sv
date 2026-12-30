@@ -44,24 +44,22 @@ module tb_psram_copy;
     // ------------------------------------------------------------------ copy, controller, chip
     logic        run = 1'b0;
     wire         done, req_valid, req_ready, wd_take, rd_v;
-    wire  [15:0] blocks;
+    wire  [15:0] blocks = cp.blk;
     wire  [21:0] req_addr;
     wire   [6:0] req_len;
-    wire  [31:0] wdata, ctl_rd, sum_src, sum_back;
-    wire         cp_write;
+    wire  [31:0] wdata, ctl_rd;
     psram_copy cp (
-        .clk(clk), .run(run), .done(done), .blocks(blocks),
+        .clk(clk), .run(run), .done(done),
         .job_valid(job_valid), .job_ready(job_ready), .job_addr(job_addr), .rd_mine(rd_valid), .rd_data(rd_data),
         .req_valid(req_valid), .req_ready(req_ready), .req_addr(req_addr), .req_len(req_len),
-        .wd_take(wd_take), .wdata(wdata), .req_write(cp_write), .ps_rvalid(rd_v), .ps_rdata(ctl_rd),
-        .sum_src(sum_src), .sum_back(sum_back));
+        .wd_take(wd_take), .wdata(wdata));
 
     wire         ck_en, dq_oe, adv_n, cre, ce0_n, ce1_n, oe_n, we_n, ub_n, lb_n, init_done;
     wire [21:16] a;
     wire  [15:0] dq_out, dq_h, dq_l;
     psram_burst ctl (
         .clk(clk), .rst(1'b0), .park(1'b0), .init_done(init_done), .parked(), .cap(3'd1), .wr_adj(2'd0),
-        .req_valid(req_valid), .req_ready(req_ready), .req_write(cp_write), .req_addr(req_addr), .req_len(req_len),
+        .req_valid(req_valid), .req_ready(req_ready), .req_write(1'b1), .req_addr(req_addr), .req_len(req_len),
         .wd_take(wd_take), .wdata(wdata), .rd_valid(rd_v), .rd_data(ctl_rd),
         .ck_en(ck_en), .cram_a(a), .cram_dq_out(dq_out), .cram_dq_oe(dq_oe), .cram_dq_h(dq_h), .cram_dq_l(dq_l),
         .cram_adv_n(adv_n), .cram_cre(cre), .cram_ce0_n(ce0_n), .cram_ce1_n(ce1_n), .cram_oe_n(oe_n),
@@ -87,13 +85,6 @@ module tb_psram_copy;
                  real'(cyc - c1) / (64.0 * (done ? 65536.0 : real'(blocks))));
         repeat (200) @(posedge clk);
         bad = 0;
-        begin
-            logic [31:0] want_sum;
-            want_sum = 32'd0;
-            for (int w = 0; w < (done ? 65536 : nb) * 64; w++) want_sum += src(24'h700000 + 24'(w));
-            $display("sums: from the SDRAM %h, read back %h, want %h: %s", sum_src, sum_back, want_sum,
-                     (done && sum_src == want_sum && sum_back == want_sum) ? "SUMS OK" : "SUMS WRONG");
-        end
         for (int w = 0; w < (done ? 65536 : nb) * 64; w++) begin
             logic [31:0] got;
             got = {b.chip.mem[{w[21], w[20:0], 1'b1}], b.chip.mem[{w[21], w[20:0], 1'b0}]};

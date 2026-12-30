@@ -12,7 +12,7 @@
 //
 //   +prog=FILE    64 KB image; 0000-7FFF is read-only, 8000-FFFF is RAM
 //   +clocks=N     how long (default 4,000,000)
-//   +cen=M        0: an enable every 4th clock (the fastest z80u allows), 1: 16/297 as the I/O
+//   +cen=M        0: an enable every 8th clock (the fastest z80u allows), 1: 16/297 as the I/O
 //                 board, 2: every 4 + random(0..12) clocks with a long stall now and then
 //   +irq=N        mean clocks between interrupt requests (0: none; default 30000)
 //   +glitch=1     the data bus is valid only on the clock tv80 takes it on (the enable ending T2)
@@ -47,7 +47,7 @@ module tb_z80x2;
     cen <= 1'b0;
     if (reset_n) begin
       case (cen_mode)
-        0: begin gap <= gap - 1; if (gap <= 1) begin cen <= 1'b1; gap <= 4; end end
+        0: begin gap <= gap - 1; if (gap <= 1) begin cen <= 1'b1; gap <= 8; end end
         1: begin
           if (acc + 16 >= 297) begin cen <= 1'b1; acc <= acc + 16 - 297; end
           else acc <= acc + 16;
@@ -56,7 +56,7 @@ module tb_z80x2;
           gap <= gap - 1;
           if (gap <= 1) begin
             cen <= 1'b1;
-            gap <= 4 + ((rnd(4) == 0) ? rnd(13) : 0) + ((rnd(400) == 0) ? rnd(300) : 0);
+            gap <= 8 + ((rnd(4) == 0) ? rnd(13) : 0) + ((rnd(400) == 0) ? rnd(300) : 0);
           end
         end
       endcase

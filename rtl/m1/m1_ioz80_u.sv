@@ -2,7 +2,7 @@
 //
 // Written by tools/z80u_board.py from third_party/sega-model1-mister/rtl/io/m1_ioz80.sv: the same
 // board with z80u in place of tv80s (module m1_ioz80_u; its CTC, m1_ctc_u, with channel 1 only). Do not edit.
-// z80u's clock enable must not come more often than every fourth clock.
+// z80u equals tv80s with an enable every eighth clock or fewer; with more it is slower.
 //
 // Sega Model 1 core for MiSTer FPGA
 // Copyright (C) 2026 alphanu1

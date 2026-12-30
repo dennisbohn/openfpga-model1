@@ -23,7 +23,7 @@ board. See [How this core was made](#how-this-core-was-made) and [How the core w
   rows painted just ahead of the display
 - Each game's own settings in the core menu (Free Play, difficulty and more, read from and written to the game's
   EEPROM)
-- Saves: backup RAM and EEPROM settings, per game
+- Saves: backup RAM and EEPROM settings, per game; the save files are created on their own
 - Analog steering, flight sticks and pedals with a docked analog controller; on the d-pad a "Selection Helper" for
   the menus that need a wheel position (course select, name entry)
 - Test button and Reset Game in the core menu
@@ -53,8 +53,7 @@ MAME sets. No ROMs are included in this core.
 
 The plugin finds every file by its CRC, so merged, split and non-merged sets all work and file names do not
 matter. It checks the result and never writes an incomplete file. If something is missing, it names the file,
-its CRC and the ZIP it normally comes in. It also makes each game's empty save files, which the Pocket needs before
-it can save; existing saves are never touched.
+its CRC and the ZIP it normally comes in. Existing saves are never touched.
 
 **Without the plugin:** `build_roms.py` (in the release; Python 3.8 or newer, nothing else to install) does the same
 on a PC. With the card in a card reader and the ZIPs in `Assets/segamodel1/common/`:
@@ -65,6 +64,17 @@ python build_roms.py <SD card>/Assets/segamodel1/common
 
 `python build_roms.py --help` shows the options (other places to look for ROM files, one game only, replacing
 differing images).
+
+### Updating from 1.0.0
+
+Copy the new release over the old one, then run the plugin (or `build_roms.py`) once more. It makes the game files
+smaller (21 to 28 MB instead of 44 MB), so the games load faster; the MAME ZIPs are not needed for this. Game files
+made for 1.0.0 still work, they only load as slowly as before. The smaller files do not work with core 1.0.0.
+
+### Saves
+
+There is nothing to set up. The Pocket writes a game's saves to `Saves/segamodel1/common/` when you leave the game
+with Quit, and creates the files the first time.
 
 ## Controls
 
@@ -79,6 +89,9 @@ differing images).
 | Start / Select | Start / Coin | Start / Coin | Start / Coin | Start / Coin |
 
 The Pocket's controller settings show these names per game.
+
+**In the Dock**, R2 and L2 are also gas and brake in Virtua Racing and Virtua Formula, and throttle + and - in Star
+Wars Arcade and Wing War, on controllers with analog triggers and on those with plain buttons.
 
 **Test menu:** open it with "Test button" in the core menu. In the test menu, B moves the cursor (select) and A
 enters, in every game. Virtua Racing and Virtua Formula change a value with their blue and yellow buttons:
@@ -95,7 +108,7 @@ d-pad left = blue, d-pad right = yellow.
 - **The coprocessor tests report a fault:** Star Wars Arcade's MEMORY TEST ends with "TGP TROUBLE", and Virtua
   Racing's and Virtua Fighter's TGP TEST say "UNABLE TO STOP !!". MAME shows the same. The games play normally.
 - **MAME's known issues** are probably in this core as well (see above).
-- The FPGA is full: the core uses 98 % of the logic and 98 % of the block RAM. Larger additions (for example
+- The FPGA is full: the core uses 97 % of the logic and 98 % of the block RAM. Larger additions (for example
   the link board) do not fit.
 
 ## How this core was made

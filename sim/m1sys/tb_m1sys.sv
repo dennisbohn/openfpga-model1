@@ -806,7 +806,7 @@ module tb_m1sys;
 `endif
       $display("memory %07x-%07x filled with random bytes", jf, jt - 1);
     end
-    repeat (20) @(posedge clk);
+    repeat (100) @(posedge clk);     // (z80u's register file is set in reset: 27 clocks; the Pocket's resets are 255 and more)
 `ifdef REAL_PSRAM
     ps_rst = 1'b0;
     while (ps_init != 2'b11) @(posedge clk);

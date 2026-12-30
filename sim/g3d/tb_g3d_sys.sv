@@ -26,7 +26,8 @@ module tb_g3d_sys;
   // the chain's ports
   logic        a_valid, a_ready, a_write, a_rvalid, a_line, a_ltake;
   logic [31:0] a_ldata;
-  logic [23:0] a_addr;
+  logic [23:0] a_addr, a_wadr;
+  logic        a_p1;
   logic [31:0] a_wdata, a_rdata;
   logic [3:0]  a_mask;
   logic [1:0]        e_valid, e_ready, e_write, e_line, e_rvalid, e_ltake;
@@ -47,7 +48,7 @@ module tb_g3d_sys;
   g3d_top #(.SE_UCODE("rtl/g3d/g3d_sortedge_ucode.mem")) dut (
     .clk, .rst, .p0_free(p0free), .vb, .vd, .flip, .lw0(lw || lwt0), .lw1(lw || lwt1), .list1, .list_top(tb_top), .enabled, .odd, .auto_flip(af), .pal_we, .pal_be(2'b11), .pal_idx, .pal_wd,
     .ln_go, .ln_row, .rd_x, .rd_q, .late, .d_urgent, .overflow, .busy, .pictures, .restart_a(chain_restart), .restart_bc(chain_restart_bc), .e_hi(e_hi), .m_hi(m_hi), .a_hi(a_hi),
-    .a_valid, .a_ready, .a_write, .a_line, .a_ldata, .a_ltake, .a_addr, .a_wdata, .a_mask, .a_rvalid, .a_rdata,
+    .a_valid, .a_ready, .a_write, .a_line, .a_ldata, .a_ltake, .a_addr, .a_p1, .a_wadr, .a_wdata, .a_mask, .a_rvalid, .a_rdata,
     .e_valid, .e_ready, .e_write, .e_line, .e_addr, .e_ldata, .e_ltake, .e_rvalid, .e_rdata,
     .m_valid, .m_ready, .m_write, .m_line, .m_p0, .m_ldata, .m_ltake, .m_addr, .m_wdata, .m_len, .m_rvalid, .m_rdata
   );
@@ -73,7 +74,7 @@ module tb_g3d_sys;
     .c_line({m_line[2], m_line[1], m_line[0], e_line[1], e_line[0], a_line}), .l_data({m_ldata, e_ldata[1], e_ldata[0], a_ldata}), .l_take({m_ltake, e_ltake[1], e_ltake[0], a_ltake}), .s_p0(m_p0),
     .c_addr({m_addr[2], m_addr[1], m_addr[0], e_addr[1], e_addr[0], a_addr}),
     .c_wdata({m_wdata[2], m_wdata[1], m_wdata[0], 32'd0, 32'd0, a_wdata}), .r_len(m_len),
-    .w_mask(a_mask), .c_rvalid, .c_rdata,
+    .w_mask(a_mask), .w_p1(a_p1), .w_adr(a_wadr), .c_rvalid, .c_rdata,
     .s_valid, .s_ready, .s_write, .s_addr, .s_wdata, .s_mask, .s_rvalid, .s_rdata,
     .p_valid, .p_ready, .p_write, .p_addr, .p_len, .p_bskip, .p_take, .p_wdata, .p_rvalid, .p_rdata,
     .mw_valid(1'b0), .mw_addr(24'd0), .mw_data(32'd0), .mw_mask(4'd0), .mw_afull()

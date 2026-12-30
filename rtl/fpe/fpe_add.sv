@@ -90,8 +90,7 @@ module fpe_add #(
   // -------------------------------------------------- order by magnitude
 
   logic a_ge;
-  assign a_ge = (a_e_eff > b_e_eff) ||
-                ((a_e_eff == b_e_eff) && (a_sig >= b_sig));
+  assign a_ge = a[30:0] >= b[30:0];              // (see tools/make_fpe_add.py)
 
   logic [23:0] big_sig, small_sig;
   logic [7:0]  big_exp;
@@ -107,8 +106,11 @@ module fpe_add #(
   logic [4:0] shamt;
   logic       shift_saturated;
 
-  assign exp_diff_full   = {1'b0, a_ge ? a_e_eff : b_e_eff}
-                         - {1'b0, a_ge ? b_e_eff : a_e_eff};
+  // (both differences beside the ordering, not behind it: see tools/make_fpe_add.py)
+  logic [8:0] diff_ab, diff_ba;
+  assign diff_ab         = {1'b0, a_e_eff} - {1'b0, b_e_eff};
+  assign diff_ba         = {1'b0, b_e_eff} - {1'b0, a_e_eff};
+  assign exp_diff_full   = diff_ab[8] ? diff_ba : diff_ab;
   assign shift_saturated = (exp_diff_full > 9'd26);
   assign shamt           = shift_saturated ? 5'd26 : exp_diff_full[4:0];
 

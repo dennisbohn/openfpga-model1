@@ -5,9 +5,9 @@
 // memory image the APF loads, the picture carried over into the dot clock the APF wants, the
 // buttons, and the sound as an I2S stream.
 //
-// LOADING. The APF holds reset_n low and writes the image (tools/make_image.py, one data
-// slot at bridge address 1000_0000) word by word, at least 88 clocks apart; each word is one
-// SDRAM write. The bridge's words are big-endian, the memory's little-endian.
+// LOADING. The APF holds reset_n low and writes the game's image and its other files word by word, at
+// least 88 clocks apart; each word is one SDRAM write (rtl/m1/m1_image.sv). The bridge's words are
+// big-endian, the memory's little-endian.
 //
 // PSRAM. Two psram_burst (rtl/psram), one per chip: PSRAM 0 holds the polygon ROM (the 3D
 // layer's channel 0; for a game whose polygon ROM is 12 MB at most - the description's configuration
@@ -17,7 +17,7 @@
 // PSRAM test build measured on the Pocket. While reset_n is low (loading, leaving the core)
 // both are parked: BCR back to the power-on value, clock stopped.
 // The polygon ROM comes with the image (bytes 1C00000-2BFFFFF) into the SDRAM; when reset_n
-// has risen, the SDRAM is ready and PSRAM 0 configured, psram_copy copies those 16 MB to
+// has risen, the image is whole (m1_image) and PSRAM 0 configured, psram_copy copies those 16 MB to
 // PSRAM 0 (about a quarter of a second). The system stays in reset until the copy is done, so
 // the 3D layer never reads PSRAM 0 before it holds the ROM.
 //
@@ -41,8 +41,8 @@ module m1_pocket (
     input  wire [31:0]  bridge_wr_data,
     output reg  [31:0]  bridge_rd_data = 32'd0,  // SDRAM words of 1000_0000.. (the saves)
     input  wire         docked,             // the Pocket sits in the Dock (APF notice 00B2)
-    // the APF's target command "data slot read" and its table of slots: not used (the core's own loader, which
-    // read the ROM set's files with it, is gone since 2026-11-28)
+    // the APF's target command "data slot read": not used (the core's own loader, which read the ROM set's files
+    // with it, is gone since 2026-11-28)
     output wire         t_read,
     output wire [15:0]  t_id,
     output wire [31:0]  t_off,
@@ -50,8 +50,6 @@ module m1_pocket (
     input  wire         t_ack,
     input  wire         t_done,
     input  wire [2:0]   t_err,
-    output wire [5:0]   dt_addr,
-    input  wire [31:0]  dt_q,
 
     input  wire [31:0]  cont1_key,
     input  wire [31:0]  cont1_joy,          // analog sticks (a docked controller of type 3)
@@ -109,32 +107,28 @@ module m1_pocket (
     output wire         audio_dac
 );
   // ------------------------------------------------------------------ the image
-  reg         ld_valid = 1'b0;
-  reg  [25:2] ld_addr;
-  reg  [31:0] ld_data;
+  // (rtl/m1/m1_image.sv: the two windows of the bridge into the SDRAM, the image's two forms - plain and packed -
+  // and the filling of the memory nobody loads)
+  wire        ld_valid;
+  wire [25:2] ld_addr;
+  wire [31:0] ld_data;
   wire        job_ready;
-  wire        ld_hit = bridge_wr && bridge_addr[31:26] == 6'b000100;
-  // THE GAME'S IMAGE (data slot 7, <game>.bin: the memory 000_0000 - 2BF_FFFF as the loader would leave it,
-  // made on a PC from the MAME set) comes through a window of its own, 1400_0000: the same memory, but what
-  // the Pocket loads from files of their own is left alone - the backup RAM (040_0000 - 040_FFFF, the .sav),
-  // the settings as loaded (140_5000, the .eep) and the input rules (140_6000). So the order in which the
-  // Pocket loads the slots does not matter, and an image can never overwrite a save.
-  wire        ld_img  = bridge_wr && bridge_addr[31:26] == 6'b000101;
-  wire        ld_keep = bridge_addr[25:16] == 10'h040 || bridge_addr[25:12] == 14'h1405 || bridge_addr[25:12] == 14'h1406
-                     || bridge_addr[25:12] == 14'h1407;      // (140_7000: the cheats' rules, data slot 4; 140_7400: the
-                                                               //  settings' table, data slot 6)
-  always @(posedge clk) begin
-    if (ld_hit || (ld_img && !ld_keep)) begin
-      ld_valid <= 1'b1;
-      ld_addr  <= bridge_addr[25:2];
-      ld_data  <= {bridge_wr_data[7:0], bridge_wr_data[15:8], bridge_wr_data[23:16], bridge_wr_data[31:24]};
-    end else if (job_ready) ld_valid <= 1'b0;
-  end
+  wire        clr_job, clr_take, clr_ff;    // a filling write
+  wire [25:2] clr_addr;
+  wire        clr_done;                     // the filling is done
+  wire        img_whole;                    // ... as far as the image goes (the polygon ROM's copy may start)
+  wire        ld_hit = bridge_wr && bridge_addr[31:26] == 6'b000100;    // (a word of a file of its own: rules, tables)
+  m1_image image (
+    .clk(clk), .reset_n(reset_n), .ready(sdram_ready),
+    .bridge_wr(bridge_wr), .bridge_addr(bridge_addr), .bridge_wr_data(bridge_wr_data),
+    .ld_valid(ld_valid), .ld_addr(ld_addr), .ld_data(ld_data), .ld_take(job_ready),
+    .clr_job(clr_job), .clr_addr(clr_addr), .clr_ff(clr_ff), .clr_take(clr_take),
+    .low_done(img_whole), .clr_done(clr_done));
 
   // ------------------------------------------------------------------ the game
   // The APF loads everything itself while reset_n is low: the game's image (data slot 7, above), its
   // description (slot 5, to 13FC_0000; tools/gamefile.py), the saves and the input rules. When reset_n has
-  // risen the clearing, the ROM copy and the EEPROM fix run, and the system leaves reset into the game.
+  // risen the filling, the ROM copy and the EEPROM fix run, and the system leaves reset into the game.
   // Of the description the core takes one word, the game's configuration (the file's third word, low byte;
   // the Pocket sends a file's first byte in a word's top byte): bit 0 the sound board has two program ROMs and
   // 4 MB of samples for each MultiPCM, bit 1 the controls are a stick and three buttons, bit 2 flight
@@ -156,7 +150,6 @@ module m1_pocket (
   assign      t_id = 16'd0;
   assign      t_off = 32'd0;
   assign      t_len = 32'd0;
-  assign      dt_addr = 6'd0;
 
   // ------------------------------------------------------------------ the system
 `ifdef M1_NO_SOUND
@@ -167,8 +160,6 @@ module m1_pocket (
   wire        rom_done;                 // the polygon ROM is in PSRAM 0
   reg         sys_rst = 1'b1;
   wire        t1_fin;                   // the PSRAM 1 self-test is over (diagnostic)
-  wire        clr_done;                 // the memory behind the image is cleared
-  wire        clr_job;                  // ... and a clearing write waits
   wire        ee_done;                  // the settings EEPROM's MONITOR value is set
   wire        ee_job, br_job;           // the EEPROM fix's and the bridge reads' SDRAM jobs
   wire        ch_job, ch_hold;          // the cheats' writes (rtl/m1/m1_cheat.sv), and their pass: the memory is theirs
@@ -208,9 +199,8 @@ module m1_pocket (
 
   // Select: coin, Start: start, B: accelerator, Y: brake (as in Mario Kart), left/right: the
   // wheel, R/L: shift up/down, A: VR1 red, X: VR4 green, up: VR3 yellow, down: VR2 blue (the
-  // test menu's red and green on labelled keys, core/input.json). The test switch: L and R held
-  // together for half a second - or L alone where the game leaves both free (Virtua Fighter).
-  // In a game's test menu X is SERVICE and A the test switch. Below, THE TEST SWITCH.
+  // test menu's red and green on labelled keys, core/input.json). In a game's test menu B selects and
+  // A enters: below, THE TEST MENU'S KEYS.
   wire k_up = cont1_key[0], k_down = cont1_key[1], k_left = cont1_key[2], k_right = cont1_key[3];
   wire k_a = cont1_key[4], k_b = cont1_key[5], k_x = cont1_key[6], k_y = cont1_key[7];
   // in a game's test menu A and B are the menu's "enter" and "select" (m1_testkey, tm_in) and nothing else; every
@@ -231,6 +221,10 @@ module m1_pocket (
   wire [7:0]  stick_x  = cont1_joy[7:0];
   wire        stick_in = stick_x > 8'h70 && stick_x < 8'h90;
   wire [7:0]  ltrig    = cont1_trig[7:0], rtrig = cont1_trig[15:8];
+  // L2 and R2 OF A CONTROLLER WHOSE TRIGGERS ARE PLAIN BUTTONS (2026-12-30): brake and gas, the thrust lever's keys. Only
+  // while the analog value is 0: a trigger that measures sets its button as well, and what it measures counts.
+  wire        k_l2     = cont1_key[10] && ltrig == 8'd0;
+  wire        k_r2     = cont1_key[11] && rtrig == 8'd0;
   // THE INPUT HELPER (m1_inlayer; its table is the file vr_input.bin, loaded to 140_6000, tools/inlayer.py):
   // while it is on, the game's switches come from it, and in the modes with a wheel list (course
   // select, name entry) the wheel too; there the stick counts as left/right once it is more
@@ -317,7 +311,7 @@ module m1_pocket (
   // Player 2's stick (the board's channels 4 and 5): below, PLAYER 2.
   wire        fly = boot_cfg[2];
   wire [7:0]  fly_t;                    // the lever as the board gets it
-  m1_lever lever (.clk, .tick(vb && !il_vb), .open(k_r), .shut(k_l),
+  m1_lever lever (.clk, .tick(vb && !il_vb), .open(k_r || k_r2), .shut(k_l || k_l2),
                   .step((rp_set && lv_rate != 8'd0) ? lv_rate : 8'd4), .spring(rp_set && lv_rest != 8'd0),
                   .rest(lv_rest), .analog(k_analog), .t_open(rtrig), .t_shut(ltrig), .pos(), .out(fly_t));
   // WING WAR (configuration bit 4, with the second I/O board; MAME's wingwar ports): the stick over the whole
@@ -349,8 +343,8 @@ module m1_pocket (
   wire [8:0]  ww_s   = {1'b0, ww_o} + {2'b00, ww_o[7:1]} + 9'd1;
   wire [7:0]  ww_t   = ww_s[8] ? 8'd255 : ww_s[7:0];
 
-  wire [7:0]  accel_b  = g_b ? 8'hff : 8'h30;
-  wire [7:0]  brake_b  = k_y ? 8'hff : 8'h30;
+  wire [7:0]  accel_b  = (g_b || k_r2) ? 8'hff : 8'h30;
+  wire [7:0]  brake_b  = (k_y || k_l2) ? 8'hff : 8'h30;
   wire [7:0]  accel    = (k_analog && rtrig > accel_b) ? rtrig : accel_b;
   wire [7:0]  brake    = (k_analog && ltrig > brake_b) ? ltrig : brake_b;
 
@@ -484,25 +478,8 @@ module m1_pocket (
     .dbg_trap   ( dbg_trap )
   );
 
-  // CLEARING. The memory behind the image (bytes 2C00000-3FFFFFF: the colour RAM, the light
-  // parameters, the polygon RAM, ...) is zero when MAME starts, but the Pocket's SDRAM holds
-  // whatever was there (power-up, the core before), and the game reads parts of it before it
-  // has written them (the first 3D scenes came out as stripes). It is written with zeros once
-  // the image is loaded, before the system leaves reset (about a third of a second, beside the
-  // ROM copy); again after every reset_n low. NOT the last 256 KB (3FC0000-3FFFFFF): the game's
-  // description (data slot 5) lies there.
-  reg  [25:2] clr_addr = 24'hB00000;
-  reg         clr_end = 1'b0;
-  assign      clr_job  = go && sdram_ready && !ld_valid && !clr_end;
-  wire        clr_take = clr_job && job_ready && !cp_job && !br_job;
-  assign clr_done = clr_end;
-  always @(posedge clk) begin
-    if (!go) begin clr_end <= 1'b0; clr_addr <= 24'hB00000; end
-    else if (clr_take) begin
-      clr_addr <= clr_addr + 24'd1;
-      if (clr_addr == 24'hFEFFFF) clr_end <= 1'b1;
-    end
-  end
+  // FILLING: rtl/m1/m1_image.sv (above) asks; its writes come after the ROM copy's reads and the bridge's.
+  assign clr_take = clr_job && job_ready && !cp_job && !br_job;
 
   // THE CORE MENU (core/interact.json, and a game's own: tools/package.sh): a write to 5000_0000 ("Test button")
   // holds the test switch (IN0 bit 2, MAME's "Service Mode") down for a fifth of a second; 5000_0004 ("Aspect
@@ -613,7 +590,7 @@ module m1_pocket (
   end
 
   // jobs: the loader first, then the bridge's reads (tag 6), the ROM copy's line reads (tag 7),
-  // the clearing, the EEPROM fix (tag 6), the system
+  // the filling, the EEPROM fix (tag 6), the system
   wire sel_br  = !ldv && br_job;
   wire sel_cp  = !ldv && !br_job && cp_job;
   wire sel_clr = !ldv && !br_job && !cp_job && clr_job;
@@ -654,7 +631,7 @@ module m1_pocket (
     .job_line      ( sel_cp ),
     .job_addr      ( ld_valid ? ld_addr : sel_br ? br_addr : sel_cp ? cp_addr : sel_clr ? clr_addr :
                      sel_ee ? ee_addr : sel_ch ? {2'b00, ch_addr} : mem_addr ),
-    .job_wdata     ( ld_valid ? ld_data : sel_clr ? 32'd0 : sel_ee ? ee_wdata : sel_ch ? ch_wdata : mem_wdata ),
+    .job_wdata     ( ld_valid ? ld_data : sel_clr ? {32{clr_ff}} : sel_ee ? ee_wdata : sel_ch ? ch_wdata : mem_wdata ),
     .job_mask      ( ld_valid ? 4'b1111 : (sel_clr || sel_ee) ? 4'b1111 : sel_ch ? ch_mask : mem_mask ),
     .job_tag       ( ldv ? 3'd0 : sel_br ? 3'd6 : sel_cp ? 3'd7 : sel_clr ? 3'd0 : sel_ee ? 3'd6 : sel_ch ? 3'd0 : mem_tag ),
     .rd_valid      ( rd_valid ),
@@ -689,15 +666,12 @@ module m1_pocket (
   wire [21:0] cp_paddr;
   wire [6:0]  cp_plen;
   wire [31:0] cp_wdata;
-  wire [15:0] cp_blocks;
-  wire        cp_write;
-  wire [31:0] cp_sum_src, cp_sum_back;
 
   // PSRAM 0: the copy until the ROM is there, then the 3D layer's channel 0
   psram_burst psram0 (
     .clk(clk), .rst(ps_rst), .park(ps_park), .init_done(c0_init), .parked(), .cap(3'd2), .wr_adj(2'd0),
     .req_valid(rom_done ? p_valid[0] : cp_req), .req_ready(c0_ready),
-    .req_write(rom_done ? p_write[0] : cp_write), .req_addr(rom_done ? p_addr[0] : cp_paddr),
+    .req_write(!rom_done || p_write[0]), .req_addr(rom_done ? p_addr[0] : cp_paddr),
     .req_len(rom_done ? p_len[0] : cp_plen), .req_bskip(4'b0000), .wd_take(c0_take), .wdata(rom_done ? p_wdata[0] : cp_wdata),
     .rd_valid(c0_rv), .rd_data(c0_rd),
     .ck_en(cr0_ck_en), .cram_a(cr0_a), .cram_dq_out(cr0_dq_out), .cram_dq_oe(cr0_dq_oe),
@@ -759,16 +733,11 @@ module m1_pocket (
   // the polygon ROM: image bytes 1C00000-2BFFFFF from the SDRAM into PSRAM 0, once the image
   // is loaded; again after every reset_n low
   psram_copy rom_copy (
-    .clk(clk), .run(go && sdram_ready && !ld_valid), .done(rom_done), .blocks(cp_blocks),
+    .clk(clk), .run(go && sdram_ready && !ld_valid && img_whole), .done(rom_done),
     .job_valid(cp_job), .job_ready(job_ready && !ldv && !br_job), .job_addr(cp_addr),
     .rd_mine(rd_valid && cp_tag), .rd_data(mem_rdata),
     .req_valid(cp_req), .req_ready(!rom_done && c0_ready), .req_addr(cp_paddr), .req_len(cp_plen),
-    .wd_take(cp_wtake), .wdata(cp_wdata),
-    .req_write(cp_write), .ps_rvalid(!rom_done && c0_rv), .ps_rdata(c0_rd),
-    .sum_src(cp_sum_src), .sum_back(cp_sum_back));
-  // the sum of Virtua Racing's polygon ROM (image bytes 1C00000-2BFFFFF as 32-bit words, mod
-  // 2^32; a diagnostic of the test builds, other games have other sums)
-  localparam [31:0] ROM_SUM = 32'hDA591680;
+    .wd_take(cp_wtake), .wdata(cp_wdata));
 
   // ------------------------------------------------------------------ the picture
   reg         hs_d = 1'b0, vs_d = 1'b0;

@@ -80,6 +80,10 @@ module g3d_mem #(
     // takes one
     input  logic [3:0][31:0] l_data,
     output logic [3:0]       l_take,
+    // client 0's job is the colour unit's, which reads only the colour RAM and the colour table: PSRAM 1; else it is
+    // the walker's, and w_adr is its address (c_addr[0] before the choice between the two)
+    input  logic             w_p1,
+    input  logic [23:0]      w_adr,
     // client 3's / client 4's job is for PSRAM 0 (else PSRAM 1; client 5's always is)
     input  logic [1:0]       s_p0,
     output logic [5:0]       c_rvalid,
@@ -132,14 +136,17 @@ module g3d_mem #(
   endfunction
   logic [5:0][1:0] tgt;
   always_comb begin
-    for (int c = 0; c < 3; c++) tgt[c] = by_addr(c_addr[c]);
+    // (client 0: the choice between walker and colour unit, then the address, then the memory it is for, then ready
+    // was one of the Pocket build's slowest paths, builds e24n1 and e24n3; the colour unit's memory is known before)
+    tgt[0] = w_p1 ? 2'd2 : by_addr(w_adr);
+    for (int c = 1; c < 3; c++) tgt[c] = by_addr(c_addr[c]);
     tgt[3] = s_p0[0] ? 2'd1 : 2'd2;
     tgt[4] = s_p0[1] ? 2'd1 : 2'd2;
     tgt[5] = 2'd2;
   end
 `ifndef ALTERA_RESERVED_QIS
   always @(posedge clk) if (!rst) begin
-    for (int c = 3; c < 6; c++)
+    for (int c = 0; c < 6; c++)
       if (c_valid[c] && by_addr(c_addr[c]) != tgt[c]) begin
         $display("g3d_mem: client %0d asks for %06x, not in the memory it says", c, c_addr[c]); $stop;
       end

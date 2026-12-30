@@ -143,6 +143,19 @@ class Word:
                 "rd_n takes a register or a pre-selected special (whole or lo), gta and pk a register"
         # g3d_sortedge takes TKEY's operand from the register file itself, not from B's multiplexer
         assert self.op != "TKEY" or bsrc == 0, "TKEY takes a register"
+        # its condition only gates the register write: a word with one does nothing else. It may read a quotient, and
+        # then waits for it whether its condition holds or not (eround: two such words, one of which always holds)
+        waits = (bsrc == 3 and rb in (4, 5, 10, 11)) or b == "qh"       # a quotient; the sort's queue
+        if self.cond is not None and self.seq != "br" and not (self.seq == "jump" and self.cond == "DISP"):
+            assert self.spec is None and not self.setf and b != "qh", "a conditional word only writes a register"
+        # and these special functions do not look at the stall
+        if self.spec in ("SCAN", "QD", "PS1DEC", "PS2INC", "HRD", "HRDS", "HWR", "HWRD", "HWA"):
+            assert not waits, "a word with this special function cannot wait for its B"
+        # ... and makes the histogram's word beside the ALU: a register, or the count plus one
+        if self.spec in ("HWR", "HWRD"):
+            assert (self.op == "B" and bsrc == 0) or \
+                (self.op == "ADD" and ra == SREG["ONE"] and b == "hq" and self.bmod is None and not self.wrap), \
+                "a histogram word is a register (op B) or ONE + hq"
         v = (addr | SEQ[self.seq] << 10 | COND[self.cond] << 12 | rd << 15 | ra << 20 | rb << 25
              | AOP[self.op] << 30 | bsrc << 33 | BMOD[self.bmod] << 35 | int(self.wrap) << 37
              | int(self.setf) << 38 | SPEC[self.spec] << 39)

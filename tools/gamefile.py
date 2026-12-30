@@ -89,12 +89,14 @@ def pack(desc):
     # missing with it): "M1GN", the game's title and the files' names by CRC
     lf = chr(10)
     # the save files the game needs (names as in its instance JSON below, sizes from core/data.json's slots 1 and 2): the
-    # plugin makes them empty where there are none, as the Pocket saves only into files it loaded ("savefile=" lines,
-    # 2026-12-06; the 9th character is no space, so older readers do not take them for file names)
+    # plugin makes them empty where there are none ("savefile=" lines, 2026-12-06: core 1.0.0 needed that; since 1.1.0
+    # the core has the Pocket make them, rtl/m1/m1_savesize.sv, and the lines do no harm; the 9th character is no space, so older readers do not take them for file names)
+    # (behind the title "image=packed": this core takes the packed form of <game>.bin, tools/build_roms.py's pack; a tool
+    # that does not know the line writes the plain form, which it takes too - 2026-12-30)
     slots = {d["id"]: d for d in json.load(open(os.path.join(ROOT, "core", "data.json")))["data"]["data_slots"]}
     saves = "".join(f"savefile={slots[i]['size_maximum']} {desc.get('game', '')}.{slots[i]['extensions'][0]}" + lf
                     for i in (1, 2))
-    text = lf + "M1GN" + lf + "game=" + desc.get("game", "") + lf + saves + "".join(
+    text = lf + "M1GN" + lf + "game=" + desc.get("game", "") + lf + "image=packed" + lf + saves + "".join(
         f"{num(f['crc']):08x} {f['name']}  (MAME: {f.get('in', desc.get('set', '?'))}.zip)" + lf for f in desc["files"]) + "".join(
         f"alt {num(f['crc']):08x} {num(a):08x}" + lf for f in desc["files"] for a in f.get("alt", []))
     return (b"M1G2" + struct.pack("<II", len(e), num(desc.get("config", 0))) +
@@ -165,7 +167,7 @@ def main():
     # named here too (Saves/segamodel1/common/<name>.eep, .sav): without their names the Pocket never
     # wrote a save of this core back (found 2026-11-22; jotego's arcade cores name them the same way).
     title = desc.get("game", game)
-    inst = {"instance": {"magic": "APF_VER_1", "variant_select": {"id": 666, "select": False}, "data_path": "",
+    inst = {"instance": {"magic": "APF_VER_1", "data_path": "",
                          "data_slots": [{"id": 1, "filename": f"{title}.eep"},
                                         {"id": 2, "filename": f"{title}.sav"},
                                         *([{"id": 3, "filename": f"{game}_input.bin"}] if os.path.exists(

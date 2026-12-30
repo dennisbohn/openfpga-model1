@@ -279,9 +279,26 @@ module v60u #(
   // sit in front of the adder (the index shift, the carry). The current operand is the one
   // the word before leaves; a word that changes the operands' sizes themselves (misc 9, or
   // the opcode fetch through the table) is not seen by the word right behind it.
-  wire [1:0] isz_cur = osel ? at_isz2 : at_isz;
+  // (isz_cur is a register of its own since 2026-12-30, for the Pocket build's timing: always osel ? at_isz2 : at_isz,
+  // worked out with those three. The choice stood in front of the immediate's length, the adder and the flags.)
+  logic [1:0] isz_cur;
   wire       osel_n  = (x_misc == 4'd1) ? 1'b0 : (x_misc == 4'd2) ? 1'b1 : osel;
   wire [1:0] isz_n   = osel_n ? at_isz2 : at_isz;
+  wire       osel_nx = adv ? osel_n : osel;                          // osel after this clock
+  always_ff @(posedge clk)
+    if (rst)                             isz_cur <= at_isz;
+    else if (adv && x_misc == 4'd9)      isz_cur <= osel ? x_cb[3:2] : x_cb[1:0];
+    else if (at_new)                     isz_cur <= osel_nx ? at_raw[22:21] : at_raw[12:11];
+    else                                 isz_cur <= osel_nx ? at_isz2 : at_isz;
+`ifndef ALTERA_RESERVED_QIS
+  logic rst_isz = 1'b1;
+  always @(posedge clk) begin
+    rst_isz <= rst;
+    if (!rst && !rst_isz && isz_cur !== (osel ? at_isz2 : at_isz)) begin
+      $display("v60u: isz_cur %0d is not the current operand's size (osel %b, %0d, %0d)", isz_cur, osel, at_isz, at_isz2); $stop;
+    end
+  end
+`endif
   logic [1:0] sz, msz;
   always_ff @(posedge clk) begin
     if (adv || rst) begin

@@ -15,11 +15,15 @@ non-merged sets all work; the I/O board's and other shared files may come from z
 model1io.zip). Nothing is written for a game unless every file it needs was found. The zips are not changed and
 are not needed afterwards: the core reads only the .bin.
 
-Each game whose image is there also gets its empty save files (all FF), where there are none yet: the Pocket
-saves only into files that exist. They go to Saves/segamodel1/common on the same card when FOLDER is a card's
+Each game whose image is there also gets its empty save files (all FF), where there are none yet: core 1.0.0 needs
+them, as the Pocket saved only into files that exist (from 1.1.0 on the core has them made). They go to Saves/segamodel1/common on the same card when FOLDER is a card's
 Assets/segamodel1/common, else to --saves DIR (without it none are made). An existing save is never touched.
 
 Python 3.8 or newer, nothing else. Exit status: 0 all images written or already there, 1 something is missing.
+
+The file is as short as the core takes it: a core whose descriptions say so (from 1.1.0 on) gets the image without
+its empty parts (pack, below), which loads faster. An image an older version of this script made still works; it is
+replaced by the shorter form of itself, also when the MAME zips are no longer there.
 
 The image is the core's memory from 0 to 2BF_FFFF as it must be when the game starts (rtl/m1/m1_sys.sv's
 layout); the description says which file goes where and how its bytes are spread (tools/gamefile.py).
@@ -54,6 +58,8 @@ def read_desc(path):
                 plain = name and not any(c in name for c in "/\\:") and not name.startswith(".")
                 if size.isdigit() and 0 < int(size) <= 1 << 20 and plain:
                     saves.append((name, int(size)))
+            elif line == "image=packed":               # the core of this description takes the packed form (pack)
+                names["packed"] = True
             elif line.startswith("alt ") and len(line) == 21:
                 alts.setdefault(int(line[4:12], 16), []).append(int(line[13:21], 16))
             elif len(line) > 9 and line[8] == " ":
@@ -139,6 +145,42 @@ def build(desc_path, src):
     return title, img, [(c, names.get(c, "?")) for c in missing]
 
 
+PAGE = 0x10000
+P_SAVE, P_IO = 0x040, 0x140     # pages of the memory: the backup RAM (the .sav's), the I/O board's (settings, rules)
+
+
+def pack(img):
+    """the image without its filling, as rtl/m1/m1_image.sv takes it: a head page ("M1PK", version, number of pages
+    that follow; from byte 1000 on 1,024 words: bits 9-0 of word k the memory page of the file's page k, bits 11-10 of
+    word p what fills the memory's page p: 0 nothing, 1 zeros, 2 FF) and the pages that are not all 00 or all FF"""
+    table, pages = [0] * 1024, []
+    for p in range(SIZE // PAGE):
+        data = bytes(img[p * PAGE:(p + 1) * PAGE])
+        if p == P_SAVE:
+            continue                                # (the core never takes it from an image)
+        fill = 0 if p == P_IO else 1 if data == bytes(PAGE) else 2 if data == b"\xff" * PAGE else 0
+        if fill:
+            table[p] |= fill << 10
+        else:
+            pages.append(data)
+            table[len(pages)] |= p
+    head = b"M1PK" + struct.pack("<2I", 1, len(pages))
+    return head.ljust(0x1000, b"\0") + struct.pack("<1024I", *table).ljust(PAGE - 0x1000, b"\0") + b"".join(pages)
+
+
+def unpack(data):
+    """the plain image a packed file stands for (the backup RAM's page, which it does not carry, as FF)"""
+    table = struct.unpack_from("<1024I", data, 0x1000)
+    img = bytearray(b"\xff" * SIZE)
+    for p in range(SIZE // PAGE):
+        if table[p] >> 10 == 1:
+            img[p * PAGE:(p + 1) * PAGE] = bytes(PAGE)
+    for k in range(1, struct.unpack_from("<I", data, 8)[0] + 1):
+        p = table[k] & 0x3FF
+        img[p * PAGE:(p + 1) * PAGE] = data[k * PAGE:(k + 1) * PAGE]
+    return img
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
@@ -176,16 +218,24 @@ def main():
             print(f"{game}: {e}")
             bad += 1
             continue
+        path = os.path.join(out, game + ".bin")
+        packed = read_desc(os.path.join(folder, f))[2].get("packed")
+        there = open(path, "rb").read() if os.path.exists(path) else None
+        old = False                                 # there is the plain form: it works, but loads slower
+        if missing and packed and there and len(there) == SIZE and there[:4] != b"M1PK":
+            missing, img = [], there                # (the sets are gone, but that image has all that is needed)
         if missing:
             print(f"{title}: NOT built, {len(missing)} ROM file(s) not found:")
             for crc, name in missing:
                 print(f"    {name}  (CRC {crc:08x})")
             bad += 1
             continue
-        path = os.path.join(out, game + ".bin")
-        if os.path.exists(path) and open(path, "rb").read() == img:
+        if packed:
+            old = there == img
+            img = pack(img)
+        if there == img:
             print(f"{title}: {game}.bin is already there and right")
-        elif os.path.exists(path) and not force:
+        elif there is not None and not old and not force:
             print(f"{title}: {game}.bin is there but differs - not replaced (use --force)")
             bad += 1
         else:
@@ -193,7 +243,8 @@ def main():
             with open(path + ".tmp", "wb") as o:
                 o.write(img)
             os.replace(path + ".tmp", path)
-            print(f"{title}: {game}.bin written ({len(img) >> 20} MB, CRC {zlib.crc32(img):08x})")
+            print(f"{title}: {game}.bin written ({len(img) >> 20} MB, CRC {zlib.crc32(img):08x})"
+                  + (", in place of the larger one with the same contents" if old else ""))
         # (whichever image is kept, the game can be played: it needs its save files)
         if saves_dir:
             made = []

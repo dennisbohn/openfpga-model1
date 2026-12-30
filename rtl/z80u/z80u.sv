@@ -30,12 +30,17 @@
 //   - the words between two W words run on the clocks between two enables. There are at most
 //     three of them, so
 //
-//         THE CLOCK ENABLE MUST NOT COME MORE OFTEN THAN EVERY FOURTH CLOCK.
+//         THE CLOCK ENABLE MUST NOT COME MORE OFTEN THAN EVERY EIGHTH CLOCK
 //
-//     The I/O board's 16/297 (4 MHz of 74.25) is one in 18.6; m1_ioz80's 1/2 for the second
-//     board cannot be used with z80u, 1/4 can. If an enable comes while a word without W is
-//     current, `late` is raised (and stays): the machine then is no longer equal to tv80s. Fewer
+//     for the machine to be equal to tv80s. The I/O board's 16/297 (4 MHz of 74.25) is one in 18.6,
+//     with a second program one in 9.3. If an enable comes before the current word can take it, `late`
+//     is raised (and stays) and the enable is lost: the T-state is longer, nothing else (the second
+//     board, Wing War's, has its enables at 1/2 and runs like that, still faster than the real one). Fewer
 //     enables (m1_ioz80 holds cen low to wait for the firmware fetch) are never a problem.
+//   - a word that writes the ALU's result into a register byte takes two clocks (`ph`, 2026-12-30;
+//     until then one, and enables could come every fourth clock): the result is registered in its
+//     first clock (p_q) and written in its second. From the microprogram's ROM through the ALU into
+//     the register file in one clock was the path most builds of the core failed timing on.
 //
 // An instruction: the words at FETCH are T1 to T3 of every M1 cycle (PC + 1, the opcode at the
 // end of T2). At the end of T3 the sequencer goes to the opcode's entry (z80u_disp, registered)
@@ -75,7 +80,7 @@
 //
 // Reset: reset_n is asynchronous for the pins and the state flip-flops as in tv80s; the
 // register file's reset values (A, A', SP all ones, PC and I zero, as tv80's) are written by
-// the microprogram while reset_n is low, which takes ten clocks: reset_n must be low that
+// the microprogram while reset_n is low, which takes 16 clocks: reset_n must be low that
 // long with the clock running, or the first enable must leave that time after it (m1_ioz80
 // holds the enable for much longer). BC, DE, HL, IX, IY keep their contents, as tv80's.
 //
@@ -104,7 +109,7 @@
 // context's (cen/di/int_n for 0, cen1/di1/int_n1 for 1); the board outside must look at the strobes only
 // while `ctx` is its own. The enable that ends an instruction's last T-state is one T-state of idle bus
 // (strobes high) for that program before the switch; the reset values are written for both contexts
-// (reset_n low for 22 clocks or more). With DUAL = 0 nothing of this exists: the machine of before.
+// (reset_n low for 34 clocks or more). With DUAL = 0 nothing of this exists: the machine of before.
 module z80u #(
   parameter bit DUAL = 1'b0
 ) (
@@ -145,7 +150,8 @@ module z80u #(
   logic [UAW-1:0] upc = '1, upc_d;   // power-up: outside the reset words, so reset starts them
   // the microword of the next address, registered in the ROM (z80u_urom_r: a block ROM, 2026-11-22)
   logic [27:0]    uw;
-  z80u_urom_r urom (.clk, .en(rst || en), .a(upc_d), .q(uw));
+  logic           adv;               // the next word is taken
+  z80u_urom_r urom (.clk, .en(adv), .a(upc_d), .q(uw));
   wire [4:0] f_ra  = uw[4:0];
   wire [1:0] f_ts  = uw[6:5];
   wire [2:0] f_wr  = uw[9:7];
@@ -178,8 +184,15 @@ module z80u #(
   wire        cen_x   = (DUAL && ctx_r) ? cen1 : cen;
   wire  [7:0] di_x    = (DUAL && ctx_r) ? di1 : di;
   wire        int_n_x = (DUAL && ctx_r) ? int_n1 : int_n;
-  wire fire = cen_x && (!f_skp || skp);
-  wire en  = rst ? (upc < U_RWAIT) : (!isw || fire);
+  // a word that writes an ALU result into a register byte: not in its first clock (p_q is not there yet)
+  logic       ph = 1'b0;
+  wire wrb = (f_wr == WR_RFB);
+  wire rdy = !wrb || ph;
+  wire cen_w = cen_x && isw && rdy;    // the enable, where the word can take it
+  wire fire = cen_w && (!f_skp || skp);
+  wire en  = rst ? (upc < U_RWAIT && rdy) : isw ? fire : rdy;
+  assign adv = rst ? rdy : en;
+  always_ff @(posedge clk) ph <= !adv;
 
   // ------------------------------------------------------------------ what the opcode says
   wire is36   = (iset == 2'd0) && (IR == 8'h36);
@@ -282,7 +295,7 @@ module z80u #(
   wire [15:0] sum = rf_q + kx;
 
   // ------------------------------------------------------------------ ALU
-  // The result is used in the word's own clock; the flags are made from it in the clock after
+  // The result is registered (p_q) and used in the word's second clock; the flags are made from it in the clock after
   // (p_*), so the microprogram never reads F in the word that follows an ALU word.
   logic [7:0] q, fn, p_q;
   logic       inh, both, qz, hf, cf, vf, a_sub;
@@ -294,10 +307,9 @@ module z80u #(
                     .a_sub(p_sub), .T, .F, .zf, .iff2, .fn, .qz);
 
   // ------------------------------------------------------------------ register file write
-  wire        wrb  = (f_wr == WR_RFB);
   wire        we   = en && (wr16 || (wrb && !self && !nowr && !inh));
   wire [3:0]  wa   = (f_wr == WR_PC) ? 4'd10 : (f_wr == WR_SP) ? 4'd11 : (f_wr == WR_WZ) ? 4'd12 : ra;
-  wire [15:0] wd   = {(wrb && (!bs || both)) ? q : sum[15:8], (wrb && (bs || both)) ? q : sum[7:0]};
+  wire [15:0] wd   = {(wrb && (!bs || both)) ? p_q : sum[15:8], (wrb && (bs || both)) ? p_q : sum[7:0]};
   wire  [4:0]  rf_wa = {ctx_r, wa};
   always_ff @(posedge clk) if (we) rf[DUAL ? rf_wa : 5'(wa)] <= wd;
 
@@ -360,7 +372,7 @@ module z80u #(
   // (DUAL: the reset words run twice, for context 0 and then for context 1; rp: the first pass is over)
   assign upc_d = rst ? ((upc < U_RWAIT) ? upc + 1'b1 :
                         (upc == U_RWAIT) ? ((DUAL && !rp) ? U_RESET : U_RWAIT) : U_RESET) : upc_n;
-  always_ff @(posedge clk) if (rst || en) begin
+  always_ff @(posedge clk) if (adv) begin
     upc <= upc_d;
   end
   always_ff @(posedge clk) begin
@@ -382,6 +394,7 @@ module z80u #(
       s_alt <= alt; s_af_alt <= af_alt; s_exdh <= exdh; s_Fp <= Fp;
     end
     if (p_v && p_alu == ALU_DECN) zf <= qz;      // DJNZ: B became 0
+    p_q <= q;                                    // (every clock: the word's second clock writes it, the flags' clock uses it)
     if (en) begin
       if (f_ra != RA_KEEP) begin
         ra <= n_ra; bs <= n_bs; self <= n_self; nowr <= n_nowr;
@@ -393,7 +406,7 @@ module z80u #(
         default: ;
       endcase
       if (wr16 && f_wr == WR_RF16 && !ra[3] && ra[1:0] == 2'd0) zf <= (sum == 16'd0);
-      p_q <= q; p_hf <= hf; p_cf <= cf; p_vf <= vf; p_sub <= a_sub; p_alu <= alu;
+      p_hf <= hf; p_cf <= cf; p_vf <= vf; p_sub <= a_sub; p_alu <= alu;
       if (!isw) begin
         case (f_ns)
           SPC_AFX:  begin af_alt <= !af_alt; Fp <= F; end
@@ -430,11 +443,11 @@ module z80u #(
       mreq_n <= !(bst == NK_RD || bst == NK_WR);
       iorq_n <= !(bst == NK_IOR || bst == NK_IOW || bst == NK_INTA);
       if (cen_x) int_s <= !int_n_x;
-      if (cen_x && !isw) late <= 1'b1;
+      if (cen_x && !cen_w) late <= 1'b1;
       p_v <= 1'b0;
       if (p_v) F <= fn;
-      if (cen_x && isw) skp <= f_skp && !skp;
-      if (cen_x && isw && !fire) begin bst <= 3'd0; halt_n <= halt_n || !halt; end
+      if (cen_w) skp <= f_skp && !skp;
+      if (cen_w && !fire) begin bst <= 3'd0; halt_n <= halt_n || !halt; end
 
       if (en) begin
         // flags and the output register

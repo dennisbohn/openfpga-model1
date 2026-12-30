@@ -23,7 +23,7 @@ cp rtl/m68u/m68u_*.mem "$fpga/"
 python tools/geo_ucode.py > /dev/null
 python tools/g3d_sortedge_ucode.py > /dev/null
 cp build/geo/geo_*.mem build/geo/g3d_div255.mem rtl/g3d/g3d_sortedge_ucode.mem "$fpga/"
-python tools/mpeg_hw.py rtl > /dev/null && cp rtl/dsb/mpeg_tab.mem "$fpga/"
+cp rtl/dsb/mpeg_tab.mem "$fpga/"            # (made by tools/mpeg_hw.py, which needs MAME's mpeg_audio.cpp)
 {
     echo '// Build options of the Model 1 core, written by tools/build_pocket.sh (NOSOUND=1: M1_NO_SOUND).'
     if [ -n "$NOSOUND" ]; then echo '`define M1_NO_SOUND'; fi

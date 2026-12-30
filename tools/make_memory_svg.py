@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_budget_svg import GROUPS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UPDATED = "5 Dec 2026"           # when the regions below were last brought to the core as built
+UPDATED = "30 Dec 2026"           # when the regions below were last brought to the core as built
 WIDTH = 1120
 X0, BW = 40, 1040
 KB, MB = 1024, 1024 * 1024
@@ -24,8 +24,8 @@ KB, MB = 1024, 1024 * 1024
 # memory: (name, size in bytes, facts, regions); region: (start, length, content, group, users, state)
 MEMORIES = [
     ("SDRAM", 64 * MB,
-     "64 MB, shared by the whole system. A game is one image file (<game>.bin, bytes 0 - 2BF FFFF) that the Pocket "
-     "loads into it; saves, settings and input rules come from files of their own and are never overwritten by it.", [
+     "64 MB, shared by the whole system. A game is one image file (<game>.bin) that fills bytes 0 - 2BF FFFF: it holds "
+     "only the 64 KB pages with data, the core fills the others; saves, settings and input rules come from files of their own and are never overwritten by it.", [
          (0x0000000, 0x1000000, "V60 address space: program, boot ROMs, work and backup RAM, display lists, "
           "character RAM, palette, colour table; in two holes of it (0A0 0000, 0C0 0000) the second halves of the "
           "samples of games with 4 MB a MultiPCM", "cpu",
@@ -88,7 +88,7 @@ MEMORIES = [
      ]),
 ]
 
-# block RAM: (blocks, content, group, state), from the last build (the fit report's table by entity; build e22, 2026-12-06: the same as e21)
+# block RAM: (blocks, content, group, state), from the last build (the fit report's table by entity; build e24, 2026-12-30)
 BRAM_TOTAL = 308
 BRAM = [
     (17, "V60: register file, microprogram", "cpu", "built"),
@@ -99,7 +99,7 @@ BRAM = [
     (10, "Music board: MPEG decoder tables and buffers", "snd", "built"),
     (97, "3D layer: microprograms, registers, jobs, tables, 8 line buffers, the edge walk's span cache (21), "
           "small queues", "v3d", "built"),
-    (7, "Pocket frame, PSRAM copy, input rules, cheats, settings table", "frame", "built"),
+    (9, "Pocket frame, PSRAM copy, image pages, input rules, cheats, settings table", "frame", "built"),
 ]
 
 CHAIN = [

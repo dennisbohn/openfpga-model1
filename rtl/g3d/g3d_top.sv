@@ -99,6 +99,8 @@ module g3d_top #(
     output logic [31:0] a_ldata,
     input  logic        a_ltake,
     output logic [23:0] a_addr,
+    output logic        a_p1,             // stage A's job is the colour unit's: PSRAM 1 (g3d_mem's w_p1) ...
+    output logic [23:0] a_wadr,           // ... else the walker's, with this address
     output logic [31:0] a_wdata,
     output logic [3:0]  a_mask,
     input  logic        a_rvalid,
@@ -150,7 +152,7 @@ module g3d_top #(
   g3d_geo #(.REC0_W(REC_BASE[25:2]), .REC1_W(REC_BASE[25:2] + 24'h10000)) geo (
     .clk, .rst, .start(a_start), .list1(list_q), .list_top, .odd(par), .busy(a_busy),
     .pal_we, .pal_be, .pal_idx, .pal_wd,
-    .m_valid(a_valid), .m_ready(a_ready), .m_write(a_write), .m_line(a_line), .m_ldata(a_ldata), .m_ltake(a_ltake), .m_addr(a_addr), .m_wdata(a_wdata),
+    .m_valid(a_valid), .m_ready(a_ready), .m_write(a_write), .m_line(a_line), .m_ldata(a_ldata), .m_ltake(a_ltake), .m_addr(a_addr), .m_p1(a_p1), .m_wadr(a_wadr), .m_wdata(a_wdata),
     .m_mask(a_mask), .m_rvalid(a_rvalid), .m_rdata(a_rdata),
     .e_valid, .e_ready, .e_write, .e_line, .e_addr, .e_ldata, .e_ltake, .e_rvalid, .e_rdata,
     .s_we, .s_adr, .s_wd, .g_we, .g_adr, .g_wd, .n_seg, .n_grp

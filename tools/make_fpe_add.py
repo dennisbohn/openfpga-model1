@@ -7,7 +7,8 @@ third_party/sega-model1-mister/rtl/tgp/fp_add.sv orders its operands by magnitud
 smaller one in ONE stage. From registered operands that is 13.8 ns on the Pocket's
 5CEBA4F23C8, more than a 74.25 MHz clock allows. The copy made here has a register stage
 between the two, and its align shift is a multiplication (one of the FPGA's multiplier blocks in place of
-a barrel shifter in logic cells, 2026-12-03); nothing else is changed, so its results are the original's,
+a barrel shifter in logic cells, 2026-12-03); and the exponents' distance is worked out beside the
+ordering, not behind it, and the ordering is one comparison (2026-12-30); nothing else is changed, so its results are the original's,
 one clock later (sim/fpadd/tb_fpadd_eq.sv, tools/sim_fpadd.sh).
 The source stays in ref/ (GPL-3.0, as this project); this script documents the change exactly.
 """
@@ -112,6 +113,27 @@ NORM = '''  // THE NORMALISE SHIFT IS A MULTIPLICATION TOO (2026-12-03; not in t
 
 '''
 
+# The exponents' distance, not behind the comparison of the whole magnitudes (2026-12-30, for the Pocket build's
+# timing: comparison -> choice -> subtraction -> limit was a build's slowest path, e26n, seed 17). Where the exponents
+# differ they alone decide which operand is the bigger one; where they are equal the distance is 0 either way.
+DIFF_OLD = '''  assign exp_diff_full   = {1'b0, a_ge ? a_e_eff : b_e_eff}
+                         - {1'b0, a_ge ? b_e_eff : a_e_eff};
+'''
+DIFF_NEW = '''  // (both differences beside the ordering, not behind it: see tools/make_fpe_add.py)
+  logic [8:0] diff_ab, diff_ba;
+  assign diff_ab         = {1'b0, a_e_eff} - {1'b0, b_e_eff};
+  assign diff_ba         = {1'b0, b_e_eff} - {1'b0, a_e_eff};
+  assign exp_diff_full   = diff_ab[8] ? diff_ba : diff_ab;
+'''
+
+# The ordering as one comparison of the operands' bits (2026-12-30, the same reason: e27n, seed 3): the bits of two
+# magnitudes compare as the magnitudes do, denormals included, so the effective exponents are not needed for it.
+GE_OLD = '''  assign a_ge = (a_e_eff > b_e_eff) ||
+                ((a_e_eff == b_e_eff) && (a_sig >= b_sig));
+'''
+GE_NEW = '''  assign a_ge = a[30:0] >= b[30:0];              // (see tools/make_fpe_add.py)
+'''
+
 # The normalise shift as a multiplication as well (NORM, FPE_ADD_NORM=1): a reserve, not used. Measured alone
 # (MEASURE_PERF=1 MEASURE_TECH=AREA tools/measure.sh fpe_add), 2026-12-03:
 #     both shifts in logic cells (before)   379 ALM   100.6 MHz
@@ -128,6 +150,10 @@ def main():
     end = s.index("  // ------------------------------------------------- stage B")
     assert "sA_small   <= small_aligned;" in s[start:end]
     s = s[:start] + NEW + s[end:]
+    assert s.count(DIFF_OLD) == 1
+    s = s.replace(DIFF_OLD, DIFF_NEW)
+    assert s.count(GE_OLD) == 1
+    s = s.replace(GE_OLD, GE_NEW)
     if NORM_AS_MUL:
         old = "      shifted  = s1_sum << (lzc - 5'd1);\n"
         assert s.count(old) == 1

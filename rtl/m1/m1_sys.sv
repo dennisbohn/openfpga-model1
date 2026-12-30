@@ -1039,6 +1039,8 @@ module m1_sys #(
     logic [23:0] a_addr;
     logic [31:0] a_wdata, a_rdata;
     logic [3:0]  a_mask;
+    logic              a_p1;
+    logic [23:0]       a_wadr;
     logic [1:0]        e_valid, e_ready, e_write, e_line, e_rvalid, e_ltake;
     logic [1:0][23:0]  e_addr;
     logic [1:0][31:0]  e_ldata, e_rdata;
@@ -1087,7 +1089,7 @@ module m1_sys #(
       .restart_a(g3d_restart_a), .restart_bc(g3d_restart_bc), .e_hi(g3d_e_hi), .m_hi(g3d_m_hi), .a_hi(g3d_a_hi),
       .work_clocks(g3d_work), .budget_clocks(g3d_budget), .work_valid(g3d_work_valid), .missed(g3d_missed), .taken(g3d_taken),
       .vb_restart(g3d_vbrst), .spec_go(g3d_spec), .dbg(g3d_dbg),
-      .a_valid, .a_ready, .a_write, .a_line, .a_ldata, .a_ltake, .a_addr, .a_wdata, .a_mask, .a_rvalid, .a_rdata,
+      .a_valid, .a_ready, .a_write, .a_line, .a_ldata, .a_ltake, .a_addr, .a_p1, .a_wadr, .a_wdata, .a_mask, .a_rvalid, .a_rdata,
       .e_valid, .e_ready, .e_write, .e_line, .e_addr, .e_ldata, .e_ltake, .e_rvalid, .e_rdata,
       .m_valid, .m_ready, .m_write, .m_line, .m_p0, .m_ldata, .m_ltake, .m_addr, .m_wdata, .m_len, .m_rvalid, .m_rdata
     );
@@ -1100,7 +1102,7 @@ module m1_sys #(
       .c_line({m_line[2], m_line[1], m_line[0], e_line[1], e_line[0], a_line}), .l_data({m_ldata, e_ldata[1], e_ldata[0], a_ldata}), .l_take({m_ltake, e_ltake[1], e_ltake[0], a_ltake}), .s_p0(m_p0),
       .c_addr({m_addr[2], m_addr[1], m_addr[0], e_addr[1], e_addr[0], a_addr}),
       .c_wdata({m_wdata[2], m_wdata[1], m_wdata[0], 32'd0, 32'd0, a_wdata}), .r_len(m_len),
-      .w_mask(a_mask), .c_rvalid, .c_rdata,
+      .w_mask(a_mask), .w_p1(a_p1), .w_adr(a_wadr), .c_rvalid, .c_rdata,
       .s_valid(s3_valid), .s_ready(take_3d), .s_write(s3_write), .s_addr(s3_addr),
       .s_wdata(s3_wdata), .s_mask(s3_mask), .s_rvalid(s3_rvalid), .s_rdata(mem_rdata),
       .p_valid, .p_ready, .p_write, .p_addr, .p_len, .p_bskip, .p_take, .p_wdata, .p_rvalid, .p_rdata,

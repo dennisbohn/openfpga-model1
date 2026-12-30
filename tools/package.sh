@@ -15,9 +15,9 @@
 #   Presets/Chainy.Model1/            per game the key names (Input/) and, where it differs, the core menu
 #                                     (Interact/)
 # Copy the contents of build/sdcard/ onto the root of the Pocket's SD card (tools/deploy.sh).
-# RELEASE=1: the release package - no game images (<game>.bin: ROM data, the users make them with the plugin) and no
-# saves (an update unpacked over a card must not replace anybody's; the plugin makes the empty ones, from the
-# descriptions' "savefile=" lines); build/release/Chainy.Model1_<version>.zip with core.json's version.
+# RELEASE=1: the release package - no game images (<game>.bin: ROM data, the users make them with the plugin).
+# RELEASE or not, never any saves (a package copied over a card must not replace anybody's; the core has the Pocket
+# make them, rtl/m1/m1_savesize.sv); build/release/Chainy.Model1_<version>.zip with core.json's version.
 set -e
 root=$(cd "$(dirname "$0")/.." && pwd)
 local=${M1_LOCAL:-$(cd "$root/.." && pwd)/openfpga-model1-local}   # MAME, ROM sets, references (outside the repository)
@@ -39,6 +39,13 @@ mkdir -p "$out/Cores/$name" "$out/Platforms/_images" "$out/Assets/segamodel1/$na
 for f in audio.json core.json data.json input.json interact.json variants.json video.json info.txt updaters.json; do
     cp "$core/$f" "$out/Cores/$name/"
 done
+# (Analogue's limits, core.json docs: the description was 100 characters long until 2026-12-30)
+python -c "
+import json, sys
+m = json.load(open(sys.argv[1], encoding='utf-8'))['core']['metadata']
+for k, n in (('shortname', 31), ('description', 63), ('author', 31), ('url', 63), ('version', 31), ('date_release', 10)):
+    assert len(m[k]) <= n, f'core.json: {k} has {len(m[k])} characters, at most {n} are allowed'
+" "$out/Cores/$name/core.json"
 cp "$core/dist/icon.bin" "$out/Cores/$name/"
 # The core's own menu is what the Pocket shows when it does not take a game's (Wing War, 2026-12-04: the user saw
 # Monitor and Selection Helper there, which do nothing in that game). Every game has its own menu file, so the
@@ -54,7 +61,6 @@ json.dump(d, open(sys.argv[1], 'w', encoding='utf-8'), indent=0)
 cp "$core/output/bitstream.rbf_r" "$out/Cores/$name/"
 cp "$core/dist/platforms/segamodel1.json" "$out/Platforms/"
 cp "$core/dist/platforms/_images/segamodel1.bin" "$out/Platforms/_images/"
-[ -n "$RELEASE" ] || mkdir -p "$out/Saves/segamodel1/common"
 for g in $games; do
     title=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['game'])" "$root/games/$g/roms.json")
     cp "$root/build/image/$title.json" "$out/Assets/segamodel1/$name/"
@@ -145,8 +151,6 @@ assert all(len(v['name']) <= 23 for v in var), 'a name longer than 23 characters
 json.dump(menu, open(sys.argv[5], 'w', encoding='utf-8'), indent=0)
 " "$ctl" "$sjs" "$root/build/image/${sg}_settings.json" "$cjs" "$out/Presets/$name/Interact/segamodel1/$name/$title.json" "$ilj"
     fi
-    # empty saves (all FF), see below
-    [ -n "$RELEASE" ] || python -c "import sys; open(sys.argv[1], 'wb').write(bytes([255]) * 128); open(sys.argv[2], 'wb').write(bytes([255]) * 65536)" "$out/Saves/segamodel1/common/$title.eep" "$out/Saves/segamodel1/common/$title.sav"
 done
 # the input helper's rules for the game (games/vr/input_layer.json), a file of their own
 for g in $games; do
@@ -156,9 +160,8 @@ for g in $games; do
     fi
 done
 python "$root/tools/inlayer.py" > /dev/null         # (the simulation's table, build/image/inlayer.mem: Virtua Racing's)
-# Empty saves (all FF, as MAME's nvram DEFAULT_ALL_1 and an erased EEPROM): the Pocket writes a
-# nonvolatile slot back only into the file it loaded it from, with the size it had (Analogue's data.json
-# docs). The saves' slots have parameter bit 2 clear (0x20), so their names are the ones the instance JSON
+# Saves: the core enters their sizes, so the Pocket makes the files at the first Quit (rtl/m1/m1_savesize.sv; core
+# 1.0.0 needed empty ones). The saves' slots have parameter bit 2 clear (0x20), so their names are the ones the instance JSON
 # gives (tools/gamefile.py), in Saves/segamodel1/common; with bit 2 set the Pocket clones slot 0's name and
 # path (the instance JSON's, in the core's folder) and never found these files (2026-11-22). tools/deploy.sh keeps saves
 # that are already on the card.
@@ -169,6 +172,8 @@ if [ -n "$RELEASE" ]; then
     ver=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['core']['metadata']['version'])" "$core/core.json")
     mkdir -p "$root/build/release"
     zip="$root/build/release/${name}_$ver.zip"
+    # (the zip of a version that is out is never replaced: raise core.json's version, or delete the zip by hand)
+    [ ! -e "$zip" ] || { echo "$zip is there already: not replaced"; exit 1; }
     python - "$out" "$zip" <<'PY'
 import os, sys, zipfile
 src, dst = sys.argv[1], sys.argv[2]

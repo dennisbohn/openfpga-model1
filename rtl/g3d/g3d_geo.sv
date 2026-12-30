@@ -47,6 +47,8 @@ module g3d_geo #(
     output logic [31:0] m_ldata,
     input  logic        m_ltake,
     output logic [23:0] m_addr,
+    output logic        m_p1,           // the job is the colour unit's: PSRAM 1 (g3d_mem's w_p1) ...
+    output logic [23:0] m_wadr,         // ... else the walker's, with this address (m_addr before the choice)
     output logic [31:0] m_wdata,
     output logic [3:0]  m_mask,
     input  logic        m_rvalid,
@@ -304,6 +306,8 @@ module g3d_geo #(
   assign m_write   = !cu_sel && wk_write;
   assign m_line    = wk_valid && wk_line;
   assign m_addr    = cu_sel ? cu_addr  : wk_addr;
+  assign m_p1      = cu_sel;
+  assign m_wadr    = wk_addr;
   assign m_wdata   = wk_wdata;
   assign m_mask    = cu_sel ? 4'hF     : wk_mask;
   assign wk_ready  = m_ready && !cu_sel;

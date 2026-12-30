@@ -15,8 +15,8 @@
 //   +fw=FILE      the firmware (the first 16 KB of the EPROM image are used)
 //   +clocks=N     how long (default 40,000,000)
 //   +io2=1        the second board (needs its own firmware, EPR-16891)
-// Parameters: CEN_NUM/CEN_DEN, the Z80's enables per clock (16/297 on the Pocket; 1/4 is the
-// fastest z80u allows).
+// Parameters: CEN_NUM/CEN_DEN, the Z80's enables per clock (16/297 on the Pocket; 1/8 is the
+// fastest at which z80u equals tv80s).
 `timescale 1ns/1ps
 module tb_ioz80x2 #(
   parameter int unsigned CEN_NUM = 16,
@@ -68,7 +68,7 @@ module tb_ioz80x2 #(
     end
   end
 
-  m1_ioz80 #(.CEN_NUM(CEN_NUM), .CEN_DEN(CEN_DEN), .CEN_NUM2(1), .CEN_DEN2(4)) a (
+  m1_ioz80 #(.CEN_NUM(CEN_NUM), .CEN_DEN(CEN_DEN), .CEN_NUM2(1), .CEN_DEN2(8)) a (
     .clk, .rst_n, .io2, .fw_req(fw_req[0]), .fw_word(fw_word[0]), .fw_we(fw_we[0]), .fw_wdata(fw_wdata[0]),
     .fw_ack(fw_ack[0]), .fw_din(fw_din[0]), .ee_img(1'b1),
     .in0, .in1, .in2, .dsw1, .dsw2, .dsw3, .dp_busy(1'b0), .adc0, .adc1, .adc2, .adc3, .adc4(8'hff), .adc5(8'hff), .adc6(8'hff), .adc7(8'hff),
@@ -77,7 +77,7 @@ module tb_ioz80x2 #(
     .dbg_rd_end(dbg_rd_end[0]), .dbg_ra(dbg_ra[0]), .dbg_rdat(dbg_rdat[0]), .dbg_m1_n(dbg_m1_n[0]),
     .dbg_a(dbg_a[0]), .dbg_last_wr(dbg_last_wr[0]), .dbg_pf(dbg_pf[0]), .dbg_pa(dbg_pa[0]), .dbg_seccnt(dbg_seccnt[0])
   );
-  m1_ioz80_u #(.CEN_NUM(CEN_NUM), .CEN_DEN(CEN_DEN), .CEN_NUM2(1), .CEN_DEN2(4)) b (
+  m1_ioz80_u #(.CEN_NUM(CEN_NUM), .CEN_DEN(CEN_DEN), .CEN_NUM2(1), .CEN_DEN2(8)) b (
     .clk, .rst_n, .io2, .fw_req(fw_req[1]), .fw_word(fw_word[1]), .fw_we(fw_we[1]), .fw_wdata(fw_wdata[1]),
     .fw_ack(fw_ack[1]), .fw_din(fw_din[1]), .ee_img(1'b1),
     .in0, .in1, .in2, .dsw1, .dsw2, .dsw3, .dp_busy(1'b0), .adc0, .adc1, .adc2, .adc3, .adc4(8'hff), .adc5(8'hff), .adc6(8'hff), .adc7(8'hff),

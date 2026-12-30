@@ -379,11 +379,19 @@ end
 // bridge data slot access
 // synchronous to clk_74a
 
-    wire    [5:0]   m1_dt_addr;
-    wire    [9:0]   datatable_addr = {4'd0, m1_dt_addr};
-    wire            datatable_wren = 0;
-    wire    [31:0]  datatable_data = 0;
+    wire    [9:0]   datatable_addr;
+    wire            datatable_wren;
+    wire    [31:0]  datatable_data;
     wire    [31:0]  datatable_q;
+
+// the sizes of the two saves (core/data.json: Settings, Backup RAM), so that the Pocket makes their files
+m1_savesize savesize (
+    .clk                ( clk_74a ),
+    .reset_n            ( reset_n ),
+    .dt_addr            ( datatable_addr ),
+    .dt_we              ( datatable_wren ),
+    .dt_data            ( datatable_data )
+);
 
 core_bridge_cmd icb (
 
@@ -591,8 +599,6 @@ m1_pocket m1 (
     .t_ack              ( target_dataslot_ack ),
     .t_done             ( target_dataslot_done ),
     .t_err              ( target_dataslot_err ),
-    .dt_addr            ( m1_dt_addr ),
-    .dt_q               ( datatable_q ),
     .cont1_key          ( cont1_key ),
     .cont1_joy          ( cont1_joy ),
     .cont1_trig         ( cont1_trig ),

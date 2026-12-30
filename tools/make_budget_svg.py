@@ -51,8 +51,8 @@ MEASURED = [
     # (the core's own ROM loader, m1_boot, went on 2026-11-28: a game comes as its memory image)
     ("Input rules (menu help, camera key), EEPROM fix", "frame", [M1 + "|m1_inlayer:inlayer", M1 + "|m1_stats:stats",
                                                                   M1 + "|m1_eefix:eefix"]),
-    ("PSRAM controllers, ROM copy", "frame", [M1 + "|psram_burst:psram0", M1 + "|psram_burst:psram1",
-                                              M1 + "|psram_copy:rom_copy"]),
+    ("PSRAM controllers, ROM copy, image unpacking", "frame", [M1 + "|psram_burst:psram0", M1 + "|psram_burst:psram1",
+                                              M1 + "|psram_copy:rom_copy", M1 + "|m1_image:image"]),
 ]
 SYS_REST = ("Bus, interrupts, memory arbiter", "io")
 FRAME_REST = ("Analogue frame (bridge, PLLs, video out)", "frame")

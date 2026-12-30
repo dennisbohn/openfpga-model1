@@ -9,8 +9,8 @@ as m1_ioz80_u with z80u (rtl/z80u/z80u.sv) in its place, and its CTC as m1_ctc_u
 boards can be in one build (tools/sim_ioz80u.sh compares them) - with channel 1 only, the one the board's
 program uses (CTC_SLIM below). Nothing else is changed (GPL-3.0, alphanu1/sega-model1-mister).
 
-z80u needs its clock enable no more often than every fourth clock: CEN_NUM/CEN_DEN (and
-CEN_NUM2/CEN_DEN2 for the second board, whose default 1/2 is too fast) must be 1/4 or less.
+z80u equals tv80s when its clock enable comes every eighth clock or less often (rtl/z80u/z80u.sv). With more it
+loses enables and is slower, as on the second board, whose default is 1/2.
 """
 import os
 
@@ -181,7 +181,7 @@ s = s[:i] + CTC_SLIM + s[j:]
 
 head = ("// Written by tools/z80u_board.py from third_party/sega-model1-mister/rtl/io/m1_ioz80.sv: the same\n"
         "// board with z80u in place of tv80s (module m1_ioz80_u; its CTC, m1_ctc_u, with channel 1 only). Do not edit.\n"
-        "// z80u's clock enable must not come more often than every fourth clock.\n//\n")
+        "// z80u equals tv80s with an enable every eighth clock or fewer; with more it is slower.\n//\n")
 i = s.index("// SPDX-License-Identifier")
 j = s.index("\n", i) + 1
 s = s[:j] + "//\n" + head.rstrip("/\n") + "\n" + s[j:]
