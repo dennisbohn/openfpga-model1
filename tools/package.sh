@@ -6,7 +6,7 @@
 #   Platforms/segamodel1.json             platform definition
 #   Platforms/_images/segamodel1.bin      platform image
 #   Assets/segamodel1/Chainy.Model1/      per game "<name>.json" (what the file browser shows: which files the
-#                                     game takes)
+#                                     game takes) and "<name>.mra" (how <game>.bin is made from the MAME set)
 #   Assets/segamodel1/common/             per game <game>.m1g (the description: which ROM file goes where, the
 #                                     game's configuration; tools/gamefile.py), <game>_input.bin (the input
 #                                     rules, where the game has some) and <game>.bin, the game's memory image
@@ -64,6 +64,7 @@ cp "$core/dist/platforms/_images/segamodel1.bin" "$out/Platforms/_images/"
 for g in $games; do
     title=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['game'])" "$root/games/$g/roms.json")
     cp "$root/build/image/$title.json" "$out/Assets/segamodel1/$name/"
+    cp "$root/mra/$title.mra" "$out/Assets/segamodel1/$name/"       # (tools/mra.py: for tools that build ROMs from MRAs)
     cp "$root/build/image/$g.m1g" "$out/Assets/segamodel1/common/"
     # the game's image <game>.bin (tools/build_roms.py, the tool the users get, here from the unpacked sets; a
     # variant's other files are its parent's).

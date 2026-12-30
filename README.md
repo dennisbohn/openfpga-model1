@@ -43,7 +43,8 @@ The core does not load MAME ZIPs directly. Each game is one file, `<game>.bin`, 
 MAME sets. No ROMs are included in this core.
 
 1. Copy your MAME ZIPs to `Assets/segamodel1/common/` on the SD card: the game's set and the sets in the table at the
-   top (`model1io.zip`, for Wing War `model1io2.zip`; for Virtua Formula also `vr.zip`).
+   top (`model1io.zip`, for Wing War `model1io2.zip`; for Virtua Formula also `vr.zip`). Star Wars Arcade and Wing War
+   need the sets of MAME 0.289 or newer, see [below](#star-wars-arcade-and-wing-war-mame-0289-or-newer).
 2. Run the [**Sega Model 1 ROMs**](https://github.com/dennisbohn/pocket-plugin-model1) plugin in
    [pupdate](https://github.com/mattpannella/pupdate) or in Pocket Sync. To add it:
    - pupdate: Plugins → Install from GitHub..., then enter `dennisbohn/pocket-plugin-model1`
@@ -65,11 +66,29 @@ python build_roms.py <SD card>/Assets/segamodel1/common
 `python build_roms.py --help` shows the options (other places to look for ROM files, one game only, replacing
 differing images).
 
+**With the Arcade ROM Builder:** every game comes with an MRA file (in `Assets/segamodel1/Chainy.Model1/`), so the
+[Arcade ROM Builder](https://github.com/mattpannella/pocket-plugin-rom-builder) plugin from pupdate's plugin catalog
+can build the game files too. It uses your own MAME folder if you set one, and gets missing files from an online
+source. Please read the next section for Star Wars Arcade and Wing War.
+
+### Star Wars Arcade and Wing War: MAME 0.289 or newer
+
+Both games need `315-5711.bin` (in `swa.zip` and `wingwar.zip`), the program of the 3D coprocessor. MAME sets up to
+0.288 contain a faulty dump of it with two wrong bits (CRC `c5ddb8fc`); MAME 0.289
+[corrected it](https://github.com/mamedev/mame/commit/baf9dd2fb3f1a21d58bdb3177eaf595db9ef5098) (CRC `6a21f304`). With
+the faulty file, the machine gun in Wing War does no damage.
+
+- The Sega Model 1 ROMs plugin and `build_roms.py` accept only the correct file and otherwise report it as missing.
+- The Arcade ROM Builder uses the faulty file too, with the warning `315-5711.bin has crc c5ddb8fc, not 6a21f304`. If you
+  see it, set a MAME folder with the newer sets in the plugin, delete `swa.bin` and `wingwar.bin` from
+  `Assets/segamodel1/common/` and run it again.
+
 ### Updating from 1.0.0
 
-Copy the new release over the old one, then run the plugin (or `build_roms.py`) once more. It makes the game files
-smaller (21 to 28 MB instead of 44 MB), so the games load faster; the MAME ZIPs are not needed for this. Game files
-made for 1.0.0 still work, they only load as slowly as before. The smaller files do not work with core 1.0.0.
+Copy the new release over the old one, then run the Sega Model 1 ROMs plugin (version 1.1.0 or newer) or the new
+`build_roms.py` once more. It makes the game files smaller (21 to 28 MB instead of 44 MB), so the games load faster;
+the MAME ZIPs are not needed for this. Game files made for 1.0.0 still work, they only load as slowly as before. The
+smaller files do not work with core 1.0.0.
 
 ### Saves
 
